@@ -1,0 +1,208 @@
+{
+  "benchmarks": [
+    {
+      "label": "CARLA (CoRL 2017)",
+      "title": "CARLA: An Open Urban Driving Simulator",
+      "paper_url": "https://arxiv.org/abs/1711.03938",
+      "venue": "CoRL 2017",
+      "publication_url": "https://proceedings.mlr.press/v78/dosovitskiy17a.html",
+      "first_public_month": "2017-11",
+      "first_public_source": "https://arxiv.org/abs/1711.03938v1",
+      "task": "Drive to a goal in a simulated town",
+      "metric": "Route success, distance between infractions",
+      "scope": "Autonomous driving · four simulated driving tasks in the original CoRL protocol."
+    },
+    {
+      "label": "Procgen",
+      "title": "Leveraging Procedural Generation to Benchmark Reinforcement Learning",
+      "paper_url": "https://arxiv.org/abs/1912.01588",
+      "venue": "ICML 2020",
+      "publication_url": "https://proceedings.mlr.press/v119/cobbe20a.html",
+      "first_public_month": "2019-12",
+      "first_public_source": "https://arxiv.org/abs/1912.01588v1",
+      "task": "Play unseen levels of procedural games",
+      "metric": "Mean normalized return on test levels",
+      "scope": "Games · generalization from training levels to unseen procedurally generated levels."
+    },
+    {
+      "label": "CityLearn 2020",
+      "title": "The CityLearn Challenge 2020",
+      "paper_url": "https://doi.org/10.1145/3408308.3431122",
+      "venue": "BuildSys 2020",
+      "publication_url": "https://doi.org/10.1145/3408308.3431122",
+      "first_public_month": "2020-01",
+      "first_public_source": "https://onebuilding.org/archive-part2/bldg-sim-onebuilding.org/2020-January/000964.html",
+      "task": "Coordinate energy storage across buildings",
+      "metric": "District load cost relative to rule-based control",
+      "scope": "Built environments · the 2020 district energy challenge and its rule-based baseline."
+    },
+    {
+      "label": "WeatherBench",
+      "title": "WeatherBench: A Benchmark Data Set for Data-Driven Weather Forecasting",
+      "paper_url": "https://arxiv.org/abs/2002.00469",
+      "venue": "JAMES 2020",
+      "publication_url": "https://doi.org/10.1029/2020MS002203",
+      "first_public_month": "2020-02",
+      "first_public_source": "https://arxiv.org/abs/2002.00469v1",
+      "task": "Forecast global atmospheric fields",
+      "metric": "Latitude-weighted RMSE by lead time",
+      "scope": "Science · gridded forecasts evaluated against atmospheric reanalysis."
+    },
+    {
+      "label": "nuPlan",
+      "title": "Towards Learning-Based Planning: The nuPlan Benchmark for Real-World Autonomous Driving",
+      "paper_url": "https://arxiv.org/abs/2403.04133",
+      "venue": "ICRA 2024",
+      "publication_url": "https://ieeexplore.ieee.org/document/10610077",
+      "first_public_month": "2021-06",
+      "first_public_source": "https://arxiv.org/abs/2106.11810v1",
+      "task": "Plan a route in closed-loop traffic",
+      "metric": "At-fault collisions, progress, comfort",
+      "scope": "Autonomous driving · closed-loop planning in simulated traffic."
+    },
+    {
+      "label": "Melting Pot",
+      "title": "Scalable Evaluation of Multi-Agent Reinforcement Learning with Melting Pot",
+      "paper_url": "https://arxiv.org/abs/2107.06857",
+      "venue": "ICML 2021",
+      "publication_url": "https://proceedings.mlr.press/v139/leibo21a.html",
+      "first_public_month": "2021-07",
+      "first_public_source": "https://arxiv.org/abs/2107.06857v1",
+      "task": "Interact with unfamiliar agent populations",
+      "metric": "Mean return of the evaluated agents",
+      "scope": "Social and multi-agent systems · unfamiliar combinations of partners and opponents."
+    },
+    {
+      "label": "CALVIN",
+      "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "paper_url": "https://arxiv.org/abs/2112.03227",
+      "venue": "IEEE RA-L 2022",
+      "publication_url": "https://ieeexplore.ieee.org/document/9788026",
+      "first_public_month": "2021-12",
+      "first_public_source": "https://arxiv.org/abs/2112.03227v1",
+      "task": "Follow a chain of manipulation commands",
+      "metric": "Consecutive tasks completed",
+      "scope": "Robotics · long-horizon language-conditioned tabletop manipulation."
+    },
+    {
+      "label": "PDEBench",
+      "title": "PDEBench: An Extensive Benchmark for Scientific Machine Learning",
+      "paper_url": "https://arxiv.org/abs/2210.07182",
+      "venue": "NeurIPS 2022",
+      "publication_url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0a9747136d411fb83f0cf81820d44afb-Abstract-Datasets_and_Benchmarks.html",
+      "first_public_month": "2022-06",
+      "first_public_source": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/DARUS-2987&version=1.0",
+      "task": "Predict fields governed by physical equations",
+      "metric": "Normalized RMSE, boundary error",
+      "scope": "Science · numerical fields on a suite of parametrized differential equations."
+    },
+    {
+      "label": "LIBERO",
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+      "paper_url": "https://arxiv.org/abs/2306.03310",
+      "venue": "NeurIPS 2023",
+      "publication_url": "https://papers.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html",
+      "first_public_month": "2023-06",
+      "first_public_source": "https://arxiv.org/abs/2306.03310v1",
+      "task": "Learn a sequence of robot manipulation tasks",
+      "metric": "Task success, forgetting",
+      "scope": "Robotics · transfer across manipulation tasks and retention across a task sequence."
+    },
+    {
+      "label": "WebArena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "paper_url": "https://arxiv.org/abs/2307.13854",
+      "venue": "ICLR 2024",
+      "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/4410c0711e9154a7a2d26f9b3816d1ef-Abstract-Conference.html",
+      "first_public_month": "2023-07",
+      "first_public_source": "https://arxiv.org/abs/2307.13854v1",
+      "task": "Complete tasks on functional websites",
+      "metric": "End-to-end task success",
+      "scope": "Software agents · final task state in functional self-hosted websites."
+    },
+    {
+      "label": "SOTOPIA",
+      "title": "SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents",
+      "paper_url": "https://arxiv.org/abs/2310.11667",
+      "venue": "ICLR 2024",
+      "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b3075b88e583a0e98d8b24338a613060-Abstract-Conference.html",
+      "first_public_month": "2023-10",
+      "first_public_source": "https://arxiv.org/abs/2310.11667v1",
+      "task": "Pursue social goals in dialogue",
+      "metric": "Goal achievement, relationship change",
+      "scope": "Social and multi-agent systems · role-play in interactive social scenarios."
+    },
+    {
+      "label": "OSWorld",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "paper_url": "https://arxiv.org/abs/2404.07972",
+      "venue": "NeurIPS 2024",
+      "publication_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
+      "first_public_month": "2024-04",
+      "first_public_source": "https://arxiv.org/abs/2404.07972v1",
+      "task": "Operate real desktop applications",
+      "metric": "Execution-checked task success",
+      "scope": "Software agents · final desktop or application state checked by task-specific evaluators."
+    },
+    {
+      "label": "RoboTwin",
+      "title": "RoboTwin: Dual-Arm Robot Benchmark with Generative Digital Twins",
+      "paper_url": "https://arxiv.org/abs/2504.13059",
+      "venue": "CVPR 2025",
+      "publication_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Mu_RoboTwin_Dual-Arm_Robot_Benchmark_with_Generative_Digital_Twins_CVPR_2025_paper.html",
+      "first_public_month": "2024-09",
+      "first_public_source": "https://arxiv.org/abs/2409.02920v1",
+      "task": "Manipulate objects with two robot arms",
+      "metric": "Task success rate",
+      "scope": "Robotics · simulated bimanual manipulation with generative digital twins."
+    },
+    {
+      "label": "RoboTwin 2.0",
+      "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+      "paper_url": "https://arxiv.org/abs/2506.18088",
+      "venue": "ICML 2026",
+      "publication_url": "https://proceedings.mlr.press/v306/chen26j.html",
+      "first_public_month": "2025-06",
+      "first_public_source": "https://arxiv.org/abs/2506.18088v1",
+      "task": "Manipulate objects under scene changes",
+      "metric": "Success under clean and randomized conditions",
+      "scope": "Robotics · report the clean and domain-randomized test conditions separately.",
+      "project_url": "https://robotwin-platform.github.io/"
+    },
+    {
+      "label": "RoboDojo",
+      "title": "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies",
+      "paper_url": "https://arxiv.org/abs/2607.04434",
+      "venue": "arXiv preprint",
+      "publication_url": "https://arxiv.org/abs/2607.04434",
+      "first_public_month": "2026-07",
+      "first_public_source": "https://arxiv.org/abs/2607.04434v1",
+      "task": "Execute manipulation tasks in simulation and on hardware",
+      "metric": "Task success, partial progress",
+      "scope": "Robotics · progress and completion across simulated and physical manipulation tasks.",
+      "project_url": "https://robodojo-benchmark.com/"
+    },
+    {
+      "label": "WorldOlympiad 2.0",
+      "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+      "paper_url": "https://arxiv.org/abs/2611.41757",
+      "venue": "arXiv preprint",
+      "publication_url": "https://arxiv.org/abs/2611.41757",
+      "first_public_month": "2026-11",
+      "first_public_source": "https://arxiv.org/abs/2611.41757v1",
+      "task": "Reconstruct motions from generated rollouts",
+      "metric": "Path fidelity, timing agreement",
+      "scope": "Embodied world models · continuous motion in generated video rollouts."
+    }
+  ],
+  "tools": [
+    {
+      "label": "LeRobot",
+      "paper": "LeRobot: An Open-Source Library for End-to-End Robot Learning",
+      "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c702175bc31584c52c28cc20731db371-Abstract-Conference.html",
+      "venue": "ICLR 2026",
+      "docs": "https://huggingface.co/docs/lerobot/en/robotwin",
+      "description": "Robot-learning software for training policies and running benchmark evaluations. For RoboTwin 2.0, record the task set, clean or randomized condition, number of episodes, and LeRobot version."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Rebuild the GitHub reading lists from the two JSON files (Python 3)."""
+"""Rebuild the GitHub reading lists and benchmark supplement from data/ (Python 3)."""
 
 import json
 import re
@@ -348,16 +348,41 @@ def build():
     notes = [
         "## Data and maintenance",
         "正文的比较表、专题讨论和研究路线图提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。",
-        "To update the reading lists, edit the two JSON files and run `python tools/build_index.py`.",
+        "Edit the paper and classification records in `data/` to update the reading lists. Additional application benchmarks and evaluation software are in [the benchmark supplement](data/benchmark_supplement.json). Rebuild with `python tools/build_index.py`.",
     ]
-    benchmarks = ["## General benchmarks",
-                  "第 9.3 节的通用评测基准按论文首次公开年月排列。各行给出基准的测试任务、评分方式及结果的适用范围。",
-                  "| First public | Benchmark / paper | Task | Metric | Scope |\n|---|---|---|---|---|"]
-    for p in sorted_papers(p for p in papers if p.get("benchmark")):
+    supplement = json.loads((ROOT / "data/benchmark_supplement.json").read_text(encoding="utf-8"))
+    benchmark_rows = []
+    for p in papers:
+        if not p.get("benchmark"):
+            continue
         b = p["benchmark"]
-        date = f"[{public_month(p)}]({p['first_public_source']})"
         name = f"[{cell(b['label'])}]({b['project_url']}) · {paper_link(p)}"
-        benchmarks[-1] += f"\n| {date} | {name} | {cell(b['task'])} | {cell(b['metric'])} | {cell(b['caveat'])} |"
+        benchmark_rows.append((public_month(p), b["label"], p["first_public_source"],
+                               name, b["task"], b["metric"], b["caveat"]))
+    for b in supplement["benchmarks"]:
+        label = cell(b["label"])
+        if b.get("project_url"):
+            label = f"[{label}]({b['project_url']})"
+        name = f"**{label}** · [{cell(b['title'])}]({b['paper_url']})"
+        if b["publication_url"] != b["paper_url"]:
+            name += f" · [{cell(b['venue'])}]({b['publication_url']})"
+        else:
+            name += f" · {cell(b['venue'])}"
+        benchmark_rows.append((b["first_public_month"], b["label"], b["first_public_source"],
+                               name, b["task"], b["metric"], b["scope"]))
+    assert len({row[1] for row in benchmark_rows}) == len(benchmark_rows)
+    table = ["| Year/Month | Benchmark / paper | Task | Metric | Scope |", "|---|---|---|---|---|"]
+    for month, label, source, name, task, metric, scope in sorted(benchmark_rows):
+        table.append(f"| [{month}]({source}) | {name} | {cell(task)} | {cell(metric)} | {cell(scope)} |")
+    benchmarks = [
+        "## General benchmarks",
+        f"第 9.3 节列出 {len(benchmark_rows)} 项评测，涵盖通用世界模型任务和七个应用领域。日期链接指向相应版本最早可核实的论文、公告或数据发布。正式发表记录见论文链接。",
+        "\n".join(table), "### Evaluation software",
+    ]
+    for tool in supplement["tools"]:
+        benchmarks.append(f"**{cell(tool['label'])}** · {tool['description']} "
+                          f"[{cell(tool['paper'])} ({cell(tool['venue'])})]({tool['publication_url']}) · "
+                          f"[Evaluation guide]({tool['docs']})")
     write("README.md", intro + taxonomy + applications + notes + benchmarks)
 
 
