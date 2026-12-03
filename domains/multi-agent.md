@@ -11,7 +11,7 @@ From inferring another agent’s state to simulating the response of a populatio
 | Survey section | Task | Papers discussed |
 |---|---|---|
 | §8.7.1 | Cooperative control and partially observed games | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) · [PIANIST: Learning Partially Observable World Models with LLMs for Multi-Agent Decision Making](https://arxiv.org/abs/2411.15998) · [GAWM: Global-Aware World Model for Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2501.10116) · [Djaffal et al.](https://arxiv.org/abs/2611.14419) |
-| §8.7.2 | Others’ states and social interaction | [Social World Models](https://arxiv.org/abs/2509.00559) · [MetaMind](https://arxiv.org/abs/2603.00808) · [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) |
+| §8.7.2 | Others’ states and social interaction | [MetaMind](https://arxiv.org/abs/2603.00808) · [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) · [Social World Models](https://arxiv.org/abs/2509.00559) |
 | §8.7.3 | Population response and social mechanisms | [SWM-AP](https://arxiv.org/abs/2510.19270) · [SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users](https://arxiv.org/abs/2504.10157) |
 
 ## Encode
@@ -20,9 +20,9 @@ From inferring another agent’s state to simulating the response of a populatio
 |---|---|---|
 | 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Latent Code](../taxonomy/encode.md#latent-code) |
 | 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | — |
-| 2024 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Token Embedding](../taxonomy/encode.md#token-embedding) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Token Embedding](../taxonomy/encode.md#token-embedding) |
 | 2025 | [GAWM: Global-Aware World Model for Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2501.10116) | [Latent Code](../taxonomy/encode.md#latent-code) |
-| 2025 | [Social World Models](https://arxiv.org/abs/2509.00559) | — |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | — |
 
 ## Envision
 
@@ -31,14 +31,14 @@ From inferring another agent’s state to simulating the response of a populatio
 | 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Forecasting](../taxonomy/envision.md#forecasting) |
 | 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Forecasting](../taxonomy/envision.md#forecasting) |
 | 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2024 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Simulation](../taxonomy/envision.md#simulation) |
 | 2025 | [Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective](https://arxiv.org/abs/2505.20922) | [Simulation](../taxonomy/envision.md#simulation) |
 | 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2025 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Simulation](../taxonomy/envision.md#simulation) |
 | 2025 | [SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users](https://arxiv.org/abs/2504.10157) | [Simulation](../taxonomy/envision.md#simulation) |
 | 2025 | [Transformer World Model for Sample Efficient Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2506.18537) | [Simulation](../taxonomy/envision.md#simulation) |
 | 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Forecasting](../taxonomy/envision.md#forecasting) · [Simulation](../taxonomy/envision.md#simulation) |
 | 2026 | [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) | [Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Simulation](../taxonomy/envision.md#simulation) |
 
 ## Evoke
 
@@ -49,19 +49,19 @@ From inferring another agent’s state to simulating the response of a populatio
 | 2024 | [Co-Learning Empirical Games & World Models](https://rlj.cs.umass.edu/2024/papers/Paper2.html) | [Reasoning](../taxonomy/evoke.md#reasoning) |
 | 2024 | [Grounded Answers for Multi-agent Decision-making Problem through Generative World Model](https://arxiv.org/abs/2410.02664) | [Reasoning](../taxonomy/evoke.md#reasoning) |
 | 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2025 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Reasoning](../taxonomy/evoke.md#reasoning) |
 | 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Reasoning](../taxonomy/evoke.md#reasoning) |
 | 2026 | [MetaMind: General and Cognitive World Models in Multi-Agent Systems by Meta-Theory of Mind](https://arxiv.org/abs/2603.00808) | [Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Reasoning](../taxonomy/evoke.md#reasoning) |
 
 ## Evaluate
 
 | Year | Paper | Subcategory |
 |---|---|---|
 | 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2024 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
 | 2024 | [PIANIST: Learning Partially Observable World Models with LLMs for Multi-Agent Decision Making](https://arxiv.org/abs/2411.15998) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
 | 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2025 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
 
 ## Additional domain reading
 

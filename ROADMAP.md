@@ -1,8 +1,8 @@
-# Figure 2 · 研究路线图
+# 研究路线图 · Survey roadmap
 
 [首页 · Home](README.md) · [全部文献 · Complete catalog](CATALOG.md)
 
-Figure 2 groups methods by their principal role and first-public date. The six companion diagnostic studies examine where the evidence for a model’s decision value holds. I-JEPA and V-JEPA are representation-learning precursors.
+The roadmap groups methods by their principal role and first-public date. The six companion diagnostic studies examine where the evidence for a model’s decision value holds. I-JEPA and V-JEPA are representation-learning precursors.
 
 ## Encode
 

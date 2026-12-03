@@ -81,7 +81,7 @@ def cell(text):
 
 SOURCE_GROUPS = {
     "manuscript": "正文引用 · Cited in the survey text",
-    "roadmap": "路线图补充 · Additional works in the Figure 2 index",
+    "roadmap": "路线图补充 · Additional works in the survey roadmap",
     "supplement": "调研补充 · Additional works from the bibliography and research notes",
 }
 
@@ -110,6 +110,20 @@ def paper_link(paper):
     return f"{prefix}[{title}]({paper['url']})" if paper["url"] else prefix + title
 
 
+def venue_link(paper):
+    venue = paper.get("venue") or urlsplit(paper["url"]).hostname or "—"
+    status = paper.get("venue_status")
+    if status == "preprint_record":
+        return f"{cell(venue)} preprint"
+    if status == "author_reported":
+        edition = paper.get("venue_year")
+        if edition and edition != paper["year"]:
+            venue += f" {edition}"
+        venue += " (author-reported)"
+    source = paper.get("publication_url") or paper.get("venue_evidence_url")
+    return f"[{cell(venue)}]({source})" if source else cell(venue)
+
+
 def rows(papers, classes, view, function=None):
     column = {"function": "Application domain", "domain": "Subcategory", "all": "4E function / domain"}[view]
     lines = [f"| Year | Paper | {column} |", "|---|---|---|"]
@@ -128,6 +142,8 @@ def rows(papers, classes, view, function=None):
             link += " · " + join_labels(c["context"])
         if view == "all" and p.get("alternate_titles"):
             link += "<br>Earlier title: " + join_labels(p["alternate_titles"])
+        if view == "all" and p.get("publication_title"):
+            link += "<br>Venue lists “" + cell(p["publication_title"]) + "”"
         lines.append(f"| {p['year'] or '—'} | {link} | {' · '.join(tags) or '—'} |")
     return "\n".join(lines)
 
@@ -139,8 +155,7 @@ def homepage_table(papers):
         if author.count(", ") == 1:
             family, given = author.split(", ")
             author = f"{given} {family}"
-        venue = paper.get("venue") or urlsplit(paper["url"]).hostname or "—"
-        lines.append(f"| {paper['year'] or '—'} | {paper_link(paper)} | {cell(author)} | {cell(venue)} |")
+        lines.append(f"| {paper['year'] or '—'} | {paper_link(paper)} | {cell(author)} | {venue_link(paper)} |")
     return "\n".join(lines)
 
 
@@ -226,8 +241,11 @@ def build():
         taxonomy += ["### Background and evaluation", "这里收录提供理论基础、领域综述或诊断评测的工作。", homepage_table(contextual)]
 
     coverage = Counter(source_group(p) for p in papers)
+    venue_counts = Counter(p.get("venue_status") for p in papers)
+    latest_year = max(p["year"] for p in papers if p["year"])
+    latest_counts = Counter(p["venue_status"] for p in papers if p["year"] == latest_year)
     catalog = ["# 全部文献 · Complete catalog", "[首页 · Home](README.md) · [入门导读 · Reading guide](START-HERE.md)",
-               f"{len(papers)} unique records. Use your browser’s Find command for a title or acronym. Each work appears once in this list. The year is the recorded publication year where available, the first posting for arXiv-only records, or the year in the survey collection. Figure 2 uses its own first-public or release dates."]
+               f"{len(papers)} unique records. Use your browser’s Find command for a title or acronym. Years follow the conference edition or journal record when known, otherwise the first public posting. Forthcoming editions are identified separately. The survey roadmap follows first-public or release dates."]
     for group, label in SOURCE_GROUPS.items():
         catalog += [f"## {label}", rows([p for p in papers if source_group(p) == group], classes, "all")]
     write("CATALOG.md", catalog)
@@ -244,8 +262,8 @@ def build():
         for item in p["roadmap"]:
             role = item["role"] if item["role"] in FUNCTIONS else "Diagnostics"
             tracks[role].append((item, p))
-    roadmap = ["# Figure 2 · 研究路线图", "[首页 · Home](README.md) · [全部文献 · Complete catalog](CATALOG.md)",
-               "Figure 2 groups methods by their principal role and first-public date. The six companion diagnostic studies examine where the evidence for a model’s decision value holds. I-JEPA and V-JEPA are representation-learning precursors."]
+    roadmap = ["# 研究路线图 · Survey roadmap", "[首页 · Home](README.md) · [全部文献 · Complete catalog](CATALOG.md)",
+               "The roadmap groups methods by their principal role and first-public date. The six companion diagnostic studies examine where the evidence for a model’s decision value holds. I-JEPA and V-JEPA are representation-learning precursors."]
     for track, group in tracks.items():
         lines = ["| First public / release | Figure label | Paper |", "|---|---|---|"]
         for item, p in sorted(group, key=lambda pair: pair[0]["date"]):
@@ -257,19 +275,22 @@ def build():
         "# World Models for Decision-Making: A Cross-Domain Survey",
         f"**{len(papers)} papers · 4 functions · 11 subcategories · 7 application domains**",
         "一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。",
-        "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [Figure 2 路线图](ROADMAP.md) · [去重总目录](CATALOG.md)",
+        "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [研究路线图](ROADMAP.md) · [去重总目录](CATALOG.md)",
         "## Contents",
         "点击功能、子类或领域名称可跳到本页对应的论文列表。每组按年份从早到晚排列，同年按题名字母顺序排列。Follow a function or application to browse papers from earliest to latest. Select a title to read the paper.",
         "\n".join(navigation),
         "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
         "[背景与评测论文](#background-and-evaluation) · [跨领域阅读](#cross-domain-reading)",
-        f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，Figure 2 路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
-        "Years follow the recorded publication or preprint year. Venue / source identifies the outlet or source recorded for that work. The first author is shown for quick identification.",
+        f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，综述路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
+        f"**发表记录（2026-12-03）**　{venue_counts['documented']} 篇有可追溯的会刊、会议日程或书目记录，{venue_counts['author_reported']} 篇采用作者披露的会场信息，{venue_counts['preprint_record']} 篇目前仅核实到预印本。点击会刊名可查看依据。",
+        "**年份**　会议采用举办年份，期刊采用所引正式版本的年份。只有作者接收公告时采用已知的会议或接收年份。只有预印本记录时采用首次公开年份。已接收但会议尚在未来年份的条目采用首次公开年份，并在会名旁注明届次。Workshop 和 Findings 单独标明。",
+        f"{latest_year} 年的 {sum(latest_counts.values())} 篇中，{latest_counts['documented']} 篇有会刊、会议日程或书目记录，{latest_counts['author_reported']} 篇有作者披露的会场信息，{latest_counts['preprint_record']} 篇目前仅核实到预印本。",
+        "Select a paper title for the version used in the survey, or a venue name for the publication record, conference program or acceptance evidence. *Author-reported* marks a venue documented by the authors. A preprint label means this index has yet to verify a formal venue. The first author corresponds to the linked manuscript.",
     ]
     notes = [
         "## Data and maintenance",
-        "正文的比较表、专题讨论和 Figure 2 提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。",
+        "正文的比较表、专题讨论和研究路线图提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。",
         "To update the reading lists, edit the two JSON files and run `python tools/build_index.py`.",
     ]
     write("README.md", intro + taxonomy + applications + notes)
