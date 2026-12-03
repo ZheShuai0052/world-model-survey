@@ -49,6 +49,21 @@
       "scope": "Science · gridded forecasts evaluated against atmospheric reanalysis."
     },
     {
+      "label": "CausalWorld",
+      "title": "CausalWorld: A Robotic Manipulation Benchmark for Causal Structure and Transfer Learning",
+      "paper_url": "https://arxiv.org/abs/2010.04296",
+      "venue": "ICLR 2021",
+      "publication_url": "https://openreview.net/forum?id=SK7A5pdrgov",
+      "first_public_month": "2020-10",
+      "first_public_source": "https://ossamaahmed.github.io/project/causal_world/",
+      "task": "Manipulate blocks under controlled interventions",
+      "metric": "Final fractional success by intervention",
+      "scope": "Robotics · in simulation the authors vary object or scene properties and measure final target-shape occupancy. This tests transfer under controlled changes.",
+      "metric_source": "https://openreview.net/pdf?id=SK7A5pdrgov",
+      "evidence": "Sections 2, 3: 12 intervention protocols and mean final fractional success over 200 simulated episodes.",
+      "first_documented_benchmark_date": "2020-10-08"
+    },
+    {
       "label": "nuPlan",
       "title": "Towards Learning-Based Planning: The nuPlan Benchmark for Real-World Autonomous Driving",
       "paper_url": "https://arxiv.org/abs/2403.04133",
@@ -157,6 +172,36 @@
       "scope": "Robotics · simulated bimanual manipulation with generative digital twins."
     },
     {
+      "label": "Physics-IQ",
+      "title": "Do generative video models understand physical principles?",
+      "paper_url": "https://arxiv.org/abs/2501.09038",
+      "venue": "WACV 2026",
+      "publication_url": "https://doi.org/10.1109/WACV61042.2026.00099",
+      "first_public_month": "2025-01",
+      "first_public_source": "https://arxiv.org/abs/2501.09038v1",
+      "task": "Continue videos of physical experiments",
+      "metric": "Motion-mask IoU, pixel MSE",
+      "scope": "Physical reasoning · measured motion in real video provides the reference for predicted continuations across five areas of physics.",
+      "metric_source": "https://arxiv.org/html/2501.09038v3",
+      "evidence": "Motion masks: spatial IoU, space-time IoU, weighted spatial IoU and MSE, compared with repetitions of physical experiments.",
+      "first_documented_benchmark_date": "2025-01-14"
+    },
+    {
+      "label": "WorldGym",
+      "title": "WorldGym: World Model as An Environment for Policy Evaluation",
+      "paper_url": "https://arxiv.org/abs/2506.00613",
+      "venue": "ICLR 2026",
+      "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7f5e909ac0324db03506b380c695ffaf-Abstract-Conference.html",
+      "first_public_month": "2025-05",
+      "first_public_source": "https://arxiv.org/abs/2506.00613v1",
+      "task": "Evaluate robot policies in a learned simulator",
+      "metric": "Correlation with real task success",
+      "scope": "Robotics · policy-conditioned video rollouts use a learned reward. Per-policy, per-task success rates are compared with real trials.",
+      "metric_source": "https://arxiv.org/html/2506.00613v3",
+      "evidence": "Section 4.1: Pearson correlation of simulated and real policy success. Section 4.2 additionally tests rankings across training variants.",
+      "first_documented_benchmark_date": "2025-05-31"
+    },
+    {
       "label": "RoboTwin 2.0",
       "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
       "paper_url": "https://arxiv.org/abs/2506.18088",
@@ -168,6 +213,21 @@
       "metric": "Success under clean and randomized conditions",
       "scope": "Robotics · report the clean and domain-randomized test conditions separately.",
       "project_url": "https://robotwin-platform.github.io/"
+    },
+    {
+      "label": "ScratchWorld",
+      "title": "ScratchWorld: Evaluating If World Models Compute Executable Consequences",
+      "paper_url": "https://arxiv.org/abs/2606.31689",
+      "venue": "arXiv 2026",
+      "publication_url": "https://arxiv.org/abs/2606.31689",
+      "first_public_month": "2026-06",
+      "first_public_source": "https://zenodo.org/records/20581179",
+      "task": "Predict which program fields change and how",
+      "metric": "Value-aware changed-field F1",
+      "scope": "Software and virtual worlds · benchmark labels come from deterministic Scratch VM replay and separate persistent fields from executed changes.",
+      "metric_source": "https://arxiv.org/html/2606.31689v2",
+      "evidence": "Section 6: credit requires identifying a changed field and its value. Use no-op accuracy on empty deltas. The public benchmark audit dataset preceded the June 30 paper.",
+      "first_documented_benchmark_date": "2026-06-07"
     },
     {
       "label": "RoboDojo",
@@ -183,6 +243,21 @@
       "project_url": "https://robodojo-benchmark.com/"
     },
     {
+      "label": "LongWM-Bench",
+      "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+      "paper_url": "https://arxiv.org/abs/2611.36088",
+      "venue": "arXiv 2026",
+      "publication_url": "https://arxiv.org/abs/2611.36088",
+      "first_public_month": "2026-11",
+      "first_public_source": "https://arxiv.org/abs/2611.36088v1",
+      "task": "Return to previously visited viewpoints",
+      "metric": "Global and local revisit memory scores",
+      "scope": "Interactive generation · visual similarity is measured against the initial view and across successive revisits in controlled navigation sequences.",
+      "metric_source": "https://arxiv.org/html/2611.36088v1",
+      "evidence": "Section 3 and Appendix D.1.3: elapsed-time-weighted feature similarity to the original view versus between later successive revisits. Does not directly verify 3D geometry.",
+      "first_documented_benchmark_date": "2026-11-26"
+    },
+    {
       "label": "WorldOlympiad 2.0",
       "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
       "paper_url": "https://arxiv.org/abs/2611.41757",
@@ -193,6 +268,51 @@
       "task": "Reconstruct motions from generated rollouts",
       "metric": "Path fidelity, timing agreement",
       "scope": "Embodied world models · continuous motion in generated video rollouts."
+    },
+    {
+      "label": "WorldPhy",
+      "title": "WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics",
+      "paper_url": "https://arxiv.org/abs/2611.34130",
+      "venue": "arXiv 2026",
+      "publication_url": "https://arxiv.org/abs/2611.34130",
+      "first_public_month": "2026-11",
+      "first_public_source": "https://arxiv.org/abs/2611.34130v1",
+      "task": "Generate robot videos from a frame and instruction",
+      "metric": "Six physics scores, instruction following",
+      "scope": "Robotics · an evaluator trained on human ratings scores visible properties of generated robot videos and separately rates instruction following. A physical execution test addresses robot task success separately.",
+      "metric_source": "https://arxiv.org/html/2611.34130v2",
+      "evidence": "300 image-and-instruction tasks. The six physical dimensions and the separate instruction-following dimension are judgments of generated videos. Physical robot task success is not measured.",
+      "first_documented_benchmark_date": "2026-11-25"
+    },
+    {
+      "label": "ContextWorld",
+      "title": "ContextWorld: Benchmarking In-Context Dynamics Adaptation in Latent World Models",
+      "paper_url": "https://arxiv.org/abs/2612.01530",
+      "venue": "arXiv 2026",
+      "publication_url": "https://arxiv.org/abs/2612.01530",
+      "first_public_month": "2026-12",
+      "first_public_source": "https://arxiv.org/abs/2612.01530v1",
+      "task": "Distinguish dynamics from interaction history",
+      "metric": "Adaptation accuracy, history win rate",
+      "scope": "Latent prediction · tasks pair current observations and future actions while the history reveals which dynamics regime generated the outcome.",
+      "metric_source": "https://arxiv.org/html/2612.01530v1",
+      "evidence": "Section 3: future-selection accuracy and correct-history win rate on paired tasks, distinguished from unconditional predictive error.",
+      "first_documented_benchmark_date": "2026-12-01"
+    },
+    {
+      "label": "ShiftWM-Bench",
+      "title": "ShiftWM-Bench: Planning with Frozen Latent World Models under Hidden Within-Episode Dynamics Shifts",
+      "paper_url": "https://arxiv.org/abs/2612.01237",
+      "venue": "arXiv 2026",
+      "publication_url": "https://arxiv.org/abs/2612.01237",
+      "first_public_month": "2026-12",
+      "first_public_source": "https://arxiv.org/abs/2612.01237v1",
+      "task": "Replan after a hidden dynamics change",
+      "metric": "Task success and post-trigger success",
+      "scope": "Robotics · freeze the latent world model and evaluate four simulated manipulation or navigation tasks after within-episode regime changes.",
+      "metric_source": "https://arxiv.org/html/2612.01237v1",
+      "evidence": "System success spans four tasks; selected controlled triggered handoff tests isolate recovery from reaching the trigger. Post-trigger claims apply only where measured.",
+      "first_documented_benchmark_date": "2026-12-01"
     }
   ],
   "tools": [

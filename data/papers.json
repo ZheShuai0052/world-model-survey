@@ -26,6 +26,35 @@
     "first_public_note": "ICML Austin, June 21–23, 1990."
   },
   {
+    "id": "kaelbling1998planning",
+    "citation_keys": [
+      "kaelbling1998planning"
+    ],
+    "title": "Planning and Acting in Partially Observable Stochastic Domains",
+    "year": 1998,
+    "url": "https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf",
+    "url_type": "source",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Leslie Pack Kaelbling",
+      "Michael L. Littman",
+      "Anthony R. Cassandra"
+    ],
+    "venue": "Artificial Intelligence",
+    "doi": "10.1016/S0004-3702(98)00023-X",
+    "publication_url": "https://doi.org/10.1016/S0004-3702(98)00023-X",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "documented",
+    "first_public_date": "1996-02",
+    "first_public_source": "https://cs.brown.edu/research/pubs/techreports/reports/96/cs96-08.pdf",
+    "first_public_kind": "Technical report",
+    "first_public_note": "Brown University Technical Report CS-96-08 is dated February 1996. Artificial Intelligence published the journal version in May 1998."
+  },
+  {
     "id": "work-8288616f7c30",
     "citation_keys": [],
     "title": "Predictive Representations of State",
@@ -263,6 +292,38 @@
     "first_public_source": "https://arxiv.org/abs/1707.03497v1",
     "first_public_kind": "arXiv v1",
     "first_public_note": "Version 1 submission date of the matching paper."
+  },
+  {
+    "id": "dosovitskiy2017carla",
+    "citation_keys": [
+      "dosovitskiy2017carla"
+    ],
+    "title": "CARLA: An Open Urban Driving Simulator",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1711.03938",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Alexey Dosovitskiy",
+      "German Ros",
+      "Felipe Codevilla",
+      "Antonio Lopez",
+      "Vladlen Koltun"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "CoRL",
+    "venue_status": "documented",
+    "first_public_date": "2017-11-10",
+    "first_public_source": "https://arxiv.org/abs/1711.03938v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.mlr.press/v78/dosovitskiy17a.html",
+    "arxiv_id": "1711.03938",
+    "arxiv_first_posted": "2017-11-10",
+    "evaluation_resource": "CARLA (CoRL 2017)"
   },
   {
     "id": "arxiv180207740",
@@ -1251,6 +1312,37 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "cobbe2020procgen",
+    "citation_keys": [
+      "cobbe2020procgen"
+    ],
+    "title": "Leveraging Procedural Generation to Benchmark Reinforcement Learning",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/1912.01588",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Karl Cobbe",
+      "Christopher Hesse",
+      "Jacob Hilton",
+      "John Schulman"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICML",
+    "venue_status": "documented",
+    "first_public_date": "2019-12-03",
+    "first_public_source": "https://arxiv.org/abs/1912.01588v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.mlr.press/v119/cobbe20a.html",
+    "arxiv_id": "1912.01588",
+    "arxiv_first_posted": "2019-12-03",
+    "evaluation_resource": "Procgen"
+  },
+  {
     "id": "pmlr-v120-jain20a",
     "citation_keys": [
       "pmlr-v120-jain20a"
@@ -1315,6 +1407,40 @@
     "first_public_date": "2020-02-21",
     "first_public_source": "https://arxiv.org/abs/2002.09405v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "rasp2020weatherbench",
+    "citation_keys": [
+      "rasp2020weatherbench"
+    ],
+    "title": "WeatherBench: A Benchmark Data Set for Data-Driven Weather Forecasting",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2002.00469",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Stephan Rasp",
+      "Peter D. Dueben",
+      "Sebastian Scher",
+      "Jonathan A. Weyn",
+      "Soukayna Mouatadid",
+      "Nils Thuerey"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "JAMES",
+    "venue_status": "documented",
+    "first_public_date": "2020-02-02",
+    "first_public_source": "https://arxiv.org/abs/2002.00469v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://doi.org/10.1029/2020MS002203",
+    "arxiv_id": "2002.00469",
+    "arxiv_first_posted": "2020-02-02",
+    "doi": "10.1029/2020MS002203",
+    "evaluation_resource": "WeatherBench"
   },
   {
     "id": "song2020pip",
@@ -1438,6 +1564,43 @@
     "first_public_date": "2020-05-12",
     "first_public_source": "https://arxiv.org/abs/2005.05960v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "ahmed2021causalworld",
+    "citation_keys": [
+      "ahmed2021causalworld"
+    ],
+    "title": "CausalWorld: A Robotic Manipulation Benchmark for Causal Structure and Transfer Learning",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2010.04296v1",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Ossama Ahmed",
+      "Frederik Träuble",
+      "Anirudh Goyal",
+      "Alexander Neitz",
+      "Manuel Wüthrich",
+      "Yoshua Bengio",
+      "Bernhard Schölkopf",
+      "Stefan Bauer"
+    ],
+    "venue": "ICLR",
+    "venue_year": 2021,
+    "arxiv_id": "2010.04296",
+    "arxiv_first_posted": "2020-10-08",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "documented",
+    "publication_url": "https://openreview.net/forum?id=SK7A5pdrgov",
+    "first_public_date": "2020-10-08",
+    "first_public_source": "https://arxiv.org/abs/2010.04296v1",
+    "first_public_kind": "arXiv v1",
+    "first_public_note": "The linked v1 and the conference bibliography place Manuel Wüthrich fifth.",
+    "evaluation_resource": "CausalWorld"
   },
   {
     "id": "arxiv201008895",
@@ -1564,6 +1727,37 @@
     "first_public_date": "2020-11-12",
     "first_public_source": "https://arxiv.org/abs/2011.06619v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "vazquezcanteli2020citylearn",
+    "citation_keys": [
+      "vazquezcanteli2020citylearn"
+    ],
+    "title": "The CityLearn Challenge 2020",
+    "year": 2020,
+    "url": "https://doi.org/10.1145/3408308.3431122",
+    "url_type": "DOI",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "José R. Vázquez-Canteli",
+      "Sourav Dey",
+      "Gregor Henze",
+      "Zoltan Nagy"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "BuildSys",
+    "venue_status": "documented",
+    "first_public_date": "2020-11-18",
+    "first_public_source": "https://doi.org/10.1145/3408308.3431122",
+    "first_public_kind": "publisher record",
+    "publication_url": "https://doi.org/10.1145/3408308.3431122",
+    "doi": "10.1145/3408308.3431122",
+    "first_public_note": "The organizer announced sign-up for this edition on 2020-01-07. The cited BuildSys paper was published on 2020-11-18.",
+    "evaluation_resource": "CityLearn 2020"
   },
   {
     "id": "arxiv201103506",
@@ -1865,6 +2059,43 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "leibo2021meltingpot",
+    "citation_keys": [
+      "leibo2021meltingpot"
+    ],
+    "title": "Scalable Evaluation of Multi-Agent Reinforcement Learning with Melting Pot",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2107.06857",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Joel Z. Leibo",
+      "Edgar Duéñez-Guzmán",
+      "Alexander Sasha Vezhnevets",
+      "John P. Agapiou",
+      "Peter Sunehag",
+      "Raphael Koster",
+      "Jayd Matyas",
+      "Charles Beattie",
+      "Igor Mordatch",
+      "Thore Graepel"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICML",
+    "venue_status": "documented",
+    "first_public_date": "2021-07-14",
+    "first_public_source": "https://arxiv.org/abs/2107.06857v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.mlr.press/v139/leibo21a.html",
+    "arxiv_id": "2107.06857",
+    "arxiv_first_posted": "2021-07-14",
+    "evaluation_resource": "Melting Pot"
+  },
+  {
     "id": "yu2022mbom",
     "citation_keys": [
       "yu2022mbom"
@@ -2030,6 +2261,37 @@
     "first_public_date": "2021-10-30",
     "first_public_source": "https://arxiv.org/abs/2111.00210v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "mees2022calvin",
+    "citation_keys": [
+      "mees2022calvin"
+    ],
+    "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2112.03227",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Oier Mees",
+      "Lukas Hermann",
+      "Erick Rosete-Beas",
+      "Wolfram Burgard"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "IEEE RA-L",
+    "venue_status": "documented",
+    "first_public_date": "2021-12-06",
+    "first_public_source": "https://arxiv.org/abs/2112.03227v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://ieeexplore.ieee.org/document/9788026",
+    "arxiv_id": "2112.03227",
+    "arxiv_first_posted": "2021-12-06",
+    "evaluation_resource": "CALVIN"
   },
   {
     "id": "liu2022navidroid",
@@ -2493,6 +2755,42 @@
     "first_public_note": "Version 1 submission date of the matching paper."
   },
   {
+    "id": "takamoto2022pdebench",
+    "citation_keys": [
+      "takamoto2022pdebench"
+    ],
+    "title": "PDEBench: An Extensive Benchmark for Scientific Machine Learning",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2210.07182",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Makoto Takamoto",
+      "Timothy Praditia",
+      "Raphael Leiteritz",
+      "Daniel MacKinlay",
+      "Francesco Alesiani",
+      "Dirk Pflüger",
+      "Mathias Niepert"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "NeurIPS",
+    "venue_status": "documented",
+    "first_public_date": "2022-10-13",
+    "first_public_source": "https://arxiv.org/abs/2210.07182v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0a9747136d411fb83f0cf81820d44afb-Abstract-Datasets_and_Benchmarks.html",
+    "arxiv_id": "2210.07182",
+    "arxiv_first_posted": "2022-10-13",
+    "doi": "10.52202/068431-0117",
+    "first_public_note": "The first public benchmark model files were published on 2022-06-21, followed by data on 2022-07-26. The public manuscript date is 2022-10-13.",
+    "evaluation_resource": "PDEBench"
+  },
+  {
     "id": "lam2023graphcastlearningskillfulmediumrange",
     "citation_keys": [
       "lam2023graphcastlearningskillfulmediumrange"
@@ -2906,6 +3204,41 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "liu2023libero",
+    "citation_keys": [
+      "liu2023libero"
+    ],
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2306.03310",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Bo Liu",
+      "Yifeng Zhu",
+      "Chongkai Gao",
+      "Yihao Feng",
+      "Qiang Liu",
+      "Yuke Zhu",
+      "Peter Stone"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "NeurIPS",
+    "venue_status": "documented",
+    "first_public_date": "2023-06-05",
+    "first_public_source": "https://arxiv.org/abs/2306.03310v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://papers.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html",
+    "arxiv_id": "2306.03310",
+    "arxiv_first_posted": "2023-06-05",
+    "doi": "10.52202/075280-1939",
+    "evaluation_resource": "LIBERO"
+  },
+  {
     "id": "arxiv230810901",
     "citation_keys": [],
     "title": "Structured World Models from Human Videos",
@@ -2938,6 +3271,45 @@
     "first_public_source": "https://doi.org/10.15607/rss.2023.xix.012",
     "first_public_kind": "Publisher published-online",
     "first_public_note": "Earliest verified publisher bibliographic record."
+  },
+  {
+    "id": "zhou2024webarena",
+    "citation_keys": [
+      "zhou2024webarena"
+    ],
+    "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2307.13854",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Shuyan Zhou",
+      "Frank F. Xu",
+      "Hao Zhu",
+      "Xuhui Zhou",
+      "Robert Lo",
+      "Abishek Sridhar",
+      "Xianyi Cheng",
+      "Tianyue Ou",
+      "Yonatan Bisk",
+      "Daniel Fried",
+      "Uri Alon",
+      "Graham Neubig"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICLR",
+    "venue_status": "documented",
+    "first_public_date": "2023-07-25",
+    "first_public_source": "https://arxiv.org/abs/2307.13854v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/4410c0711e9154a7a2d26f9b3816d1ef-Abstract-Conference.html",
+    "arxiv_id": "2307.13854",
+    "arxiv_first_posted": "2023-07-25",
+    "evaluation_resource": "WebArena"
   },
   {
     "id": "min2023uniworldautonomousdrivingpretraining",
@@ -3238,6 +3610,44 @@
     "first_public_source": "https://openreview.net/forum?id=rPpRyGVVnt",
     "first_public_kind": "OpenReview",
     "first_public_note": "First public posting on OpenReview (odate)."
+  },
+  {
+    "id": "zhou2024sotopia",
+    "citation_keys": [
+      "zhou2024sotopia"
+    ],
+    "title": "SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2310.11667",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Xuhui Zhou",
+      "Hao Zhu",
+      "Leena Mathur",
+      "Ruohong Zhang",
+      "Haofei Yu",
+      "Zhengyang Qi",
+      "Louis-Philippe Morency",
+      "Yonatan Bisk",
+      "Daniel Fried",
+      "Graham Neubig",
+      "Maarten Sap"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICLR",
+    "venue_status": "documented",
+    "first_public_date": "2023-10-18",
+    "first_public_source": "https://arxiv.org/abs/2310.11667v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b3075b88e583a0e98d8b24338a613060-Abstract-Conference.html",
+    "arxiv_id": "2310.11667",
+    "arxiv_first_posted": "2023-10-18",
+    "evaluation_resource": "SOTOPIA"
   },
   {
     "id": "zhang2023stormefficientstochastictransformer",
@@ -3922,6 +4332,45 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "karnchanachari2024nuplan",
+    "citation_keys": [
+      "karnchanachari2024nuplan"
+    ],
+    "title": "Towards Learning-Based Planning: The nuPlan Benchmark for Real-World Autonomous Driving",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2403.04133",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Napat Karnchanachari",
+      "Dimitris Geromichalos",
+      "Kok Seang Tan",
+      "Nanxiang Li",
+      "Christopher Eriksen",
+      "Shakiba Yaghoubi",
+      "Noushin Mehdipour",
+      "Gianmarco Bernasconi",
+      "Whye Kit Fong",
+      "Yiluan Guo",
+      "Holger Caesar"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICRA",
+    "venue_status": "documented",
+    "first_public_date": "2024-03-07",
+    "first_public_source": "https://arxiv.org/abs/2403.04133v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://ieeexplore.ieee.org/document/10610077",
+    "arxiv_id": "2403.04133",
+    "arxiv_first_posted": "2024-03-07",
+    "first_public_note": "The cited evaluation paper first appeared in March 2024. Caesar et al. announced the named benchmark in June 2021 in a separate paper (arXiv:2106.11810).",
+    "evaluation_resource": "nuPlan"
+  },
+  {
     "id": "arxiv240418400",
     "citation_keys": [],
     "title": "LLM-SR: Scientific Equation Discovery via Programming with Large Language Models",
@@ -3952,6 +4401,51 @@
     "first_public_date": "2024-04-29",
     "first_public_source": "https://arxiv.org/abs/2404.18400v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "xie2024osworld",
+    "citation_keys": [
+      "xie2024osworld"
+    ],
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.07972",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Tianbao Xie",
+      "Danyang Zhang",
+      "Jixuan Chen",
+      "Xiaochuan Li",
+      "Siheng Zhao",
+      "Ruisheng Cao",
+      "Toh Jing Hua",
+      "Zhoujun Cheng",
+      "Dongchan Shin",
+      "Fangyu Lei",
+      "Yitao Liu",
+      "Yiheng Xu",
+      "Shuyan Zhou",
+      "Silvio Savarese",
+      "Caiming Xiong",
+      "Victor Zhong",
+      "Tao Yu"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "NeurIPS",
+    "venue_status": "documented",
+    "first_public_date": "2024-04-11",
+    "first_public_source": "https://arxiv.org/abs/2404.07972v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
+    "arxiv_id": "2404.07972",
+    "arxiv_first_posted": "2024-04-11",
+    "doi": "10.52202/079017-1650",
+    "evaluation_resource": "OSWorld"
   },
   {
     "id": "arxiv240412377",
@@ -4735,6 +5229,48 @@
     "first_public_date": "2024-09-05",
     "first_public_source": "https://arxiv.org/abs/2409.03272v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "mu2025robotwin",
+    "citation_keys": [
+      "mu2025robotwin"
+    ],
+    "title": "RoboTwin: Dual-Arm Robot Benchmark with Generative Digital Twins",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.13059",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Yao Mu",
+      "Tianxing Chen",
+      "Zanxin Chen",
+      "Shijia Peng",
+      "Zhiqian Lan",
+      "Zeyu Gao",
+      "Zhixuan Liang",
+      "Qiaojun Yu",
+      "Yude Zou",
+      "Mingkun Xu",
+      "Lunkai Lin",
+      "Zhiqiang Xie",
+      "Mingyu Ding",
+      "Ping Luo"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "CVPR",
+    "venue_status": "documented",
+    "first_public_date": "2024-09-04",
+    "first_public_source": "https://arxiv.org/abs/2409.02920v1",
+    "first_public_kind": "early paper version",
+    "publication_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Mu_RoboTwin_Dual-Arm_Robot_Benchmark_with_Generative_Digital_Twins_CVPR_2025_paper.html",
+    "arxiv_id": "2504.13059",
+    "arxiv_first_posted": "2025-04-17",
+    "first_public_note": "The authors explicitly label arXiv:2409.02920 as the early version of this work. The manuscript used for the CVPR publication is arXiv:2504.13059, posted 2025-04-17.",
+    "evaluation_resource": "RoboTwin"
   },
   {
     "id": "wang2025adawmadaptiveworldmodel",
@@ -6001,7 +6537,8 @@
     "venue_evidence_url": "https://dblp.org/rec/conf/wacv/MotamedCSJG26",
     "first_public_date": "2025-01-14",
     "first_public_source": "https://arxiv.org/abs/2501.09038v1",
-    "first_public_kind": "arXiv v1"
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "Physics-IQ"
   },
   {
     "id": "arxiv250101895",
@@ -7381,6 +7918,40 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "quevedo2026worldgym",
+    "citation_keys": [
+      "quevedo2026worldgym"
+    ],
+    "title": "WorldGym: World Model as An Environment for Policy Evaluation",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.00613",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Julian Quevedo",
+      "Ansh Kumar Sharma",
+      "Yixiang Sun",
+      "Varad Suryavanshi",
+      "Percy Liang",
+      "Sherry Yang"
+    ],
+    "venue": "ICLR",
+    "venue_year": 2026,
+    "arxiv_id": "2506.00613",
+    "arxiv_first_posted": "2025-05-31",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "documented",
+    "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7f5e909ac0324db03506b380c695ffaf-Abstract-Conference.html",
+    "first_public_date": "2025-05-31",
+    "first_public_source": "https://arxiv.org/abs/2506.00613v1",
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "WorldGym"
+  },
+  {
     "id": "arxiv250803645",
     "citation_keys": [],
     "title": "DiWA: Diffusion Policy Adaptation with World Models",
@@ -7649,6 +8220,59 @@
     "first_public_date": "2025-06-29",
     "first_public_source": "https://arxiv.org/abs/2506.23135v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "chen2026robotwin2",
+    "citation_keys": [
+      "chen2026robotwin2"
+    ],
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2506.18088",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Tianxing Chen",
+      "Zanxin Chen",
+      "Baijun Chen",
+      "Zijian Cai",
+      "Yibin Liu",
+      "Zixuan Li",
+      "Qiwei Liang",
+      "Xianliang Lin",
+      "Yiheng Ge",
+      "Zhenyu Gu",
+      "Weiliang Deng",
+      "Yubin Guo",
+      "Tian Nian",
+      "Xuanbing Xie",
+      "Qiangyu Chen",
+      "Kailun Su",
+      "Tianling Xu",
+      "Guodong Liu",
+      "Mengkang Hu",
+      "Huan-ang Gao",
+      "Kaixuan Wang",
+      "Zhixuan Liang",
+      "Yusen Qin",
+      "Xiaokang Yang",
+      "Ping Luo",
+      "Yao Mu"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICML",
+    "venue_status": "documented",
+    "first_public_date": "2025-06-22",
+    "first_public_source": "https://arxiv.org/abs/2506.18088v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.mlr.press/v306/chen26j.html",
+    "arxiv_id": "2506.18088",
+    "arxiv_first_posted": "2025-06-22",
+    "evaluation_resource": "RoboTwin 2.0"
   },
   {
     "id": "deihim2025transformerworldmodelsample",
@@ -10455,6 +11079,51 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "cadene2026lerobot",
+    "citation_keys": [
+      "cadene2026lerobot"
+    ],
+    "title": "LeRobot: An Open-Source Library for End-to-End Robot Learning",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.22818",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Remi Cadene",
+      "Simon Aliberts",
+      "Francesco Capuano",
+      "Michel Aractingi",
+      "Adil Zouitine",
+      "Pepijn Kooijmans",
+      "Jade Choghari",
+      "Martino Russi",
+      "Caroline Pascal",
+      "Steven Palma",
+      "Mustafa Shukor",
+      "Jess Moss",
+      "Alexander Soare",
+      "Dana Aubakirova",
+      "Quentin Lhoest",
+      "Quentin Gallouédec",
+      "Thomas Wolf"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "ICLR",
+    "venue_status": "documented",
+    "first_public_date": "2026-02-26",
+    "first_public_source": "https://arxiv.org/abs/2602.22818v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c702175bc31584c52c28cc20731db371-Abstract-Conference.html",
+    "arxiv_id": "2602.22818",
+    "arxiv_first_posted": "2026-02-26",
+    "first_public_note": "This date is for the library paper. The software has a separate release history.",
+    "evaluation_resource": "LeRobot"
+  },
+  {
     "id": "wang2026metamind",
     "citation_keys": [
       "wang2026metamind"
@@ -11787,6 +12456,73 @@
     "venue_evidence_url": "https://iv.ee.hm.edu/projects/worldvlm/",
     "first_public_date": "2026-03-15",
     "first_public_source": "https://arxiv.org/abs/2603.14497v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "survey260422748",
+    "citation_keys": [
+      "survey260422748"
+    ],
+    "title": "Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.22748",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Chu, Meng",
+      "Zhang, Xuan Billy",
+      "Lin, Kevin Qinghong",
+      "Kong, Lingdong",
+      "Zhang, Jize",
+      "Tu, Teng",
+      "Ma, Weijian",
+      "Huang, Ziqi",
+      "Yang, Senqiao",
+      "Huang, Wei",
+      "Jin, Yeying",
+      "Rao, Zhefan",
+      "Ye, Jinhui",
+      "Lin, Xinyu",
+      "Zhang, Xichen",
+      "Hu, Qisheng",
+      "Yang, Shuai",
+      "Shen, Leyang",
+      "Chow, Wei",
+      "Dong, Yifei",
+      "Wu, Fengyi",
+      "Long, Quanyu",
+      "Xia, Bin",
+      "Yu, Shaozuo",
+      "Zhu, Mingkang",
+      "Zhang, Wenhu",
+      "Huang, Jiehui",
+      "Gui, Haokun",
+      "Che, Haoxuan",
+      "Chen, Long",
+      "Chen, Qifeng",
+      "Zhang, Wenxuan",
+      "Wang, Wenya",
+      "Qi, Xiaojuan",
+      "Deng, Yang",
+      "Li, Yanwei",
+      "Shou, Mike Zheng",
+      "Cheng, Zhi-Qi",
+      "Ng, See-Kiong",
+      "Liu, Ziwei",
+      "Torr, Philip",
+      "Jia, Jiaya"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2604.22748",
+    "arxiv_first_posted": "2026-04-24",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-04-24",
+    "first_public_source": "https://arxiv.org/abs/2604.22748v1",
     "first_public_kind": "arXiv v1"
   },
   {
@@ -14083,7 +14819,8 @@
     "venue_status": "preprint_record",
     "first_public_date": "2026-06-30",
     "first_public_source": "https://arxiv.org/abs/2606.31689v1",
-    "first_public_kind": "arXiv v1"
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "ScratchWorld"
   },
   {
     "id": "arxiv260630639",
@@ -14648,6 +15385,76 @@
     "first_public_date": "2026-07-03",
     "first_public_source": "https://arxiv.org/abs/2607.03198v1",
     "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "chen2026robodojo",
+    "citation_keys": [
+      "chen2026robodojo"
+    ],
+    "title": "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.04434",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Tianxing Chen",
+      "Yue Chen",
+      "Zixuan Li",
+      "Junyuan Tang",
+      "Kailun Su",
+      "Haoran Lu",
+      "Weijie Wan",
+      "Baijun Chen",
+      "Songling Liu",
+      "Haowen Yan",
+      "Honghao Su",
+      "Zhiyang Dou",
+      "Kaixuan Wang",
+      "Dandan Zhang",
+      "Yunze Liu",
+      "Yan Qin",
+      "Qiwei Liang",
+      "Qiwei Wu",
+      "Zijian Lin",
+      "Wenwei Lin",
+      "Yuran Wang",
+      "Minghua He",
+      "Tianshu Wu",
+      "Ruihai Wu",
+      "Jingquan Zhou",
+      "Kai-Chong Lei",
+      "Haibao Yu",
+      "Yuanfeng Ji",
+      "Weiyang Jin",
+      "Guanyu Lin",
+      "Xiaofan Li",
+      "Qi Xiong",
+      "Renjing Xu",
+      "Zhongyu Li",
+      "Wenhao Chai",
+      "Enze Xie",
+      "Ziwei Wang",
+      "Yao Mu",
+      "Hao Dong",
+      "Wojciech Matusik",
+      "Mingyu Ding",
+      "Wenbo Ding",
+      "Ping Luo",
+      "Masayoshi Tomizuka"
+    ],
+    "database_tags": [],
+    "roadmap": [],
+    "venue": "arXiv",
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-07-05",
+    "first_public_source": "https://arxiv.org/abs/2607.04434v1",
+    "first_public_kind": "arXiv v1",
+    "arxiv_id": "2607.04434",
+    "arxiv_first_posted": "2026-07-05",
+    "evaluation_resource": "RoboDojo"
   },
   {
     "id": "arxiv260706559",
@@ -16036,6 +16843,67 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "chen2026codewam",
+    "citation_keys": [
+      "chen2026codewam"
+    ],
+    "title": "CodeWAM: A Code World Action Model for End-to-End Autonomous Driving",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.32483",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Chen, Zhisheng",
+      "Wang, Jinpeng",
+      "Lou, Beicheng",
+      "Xie, Zhengwei",
+      "Wu, Hao",
+      "Qian, Rui",
+      "Wang, Kun",
+      "Wong, Vivian W. H."
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.32483",
+    "arxiv_first_posted": "2026-11-24",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-24",
+    "first_public_source": "https://arxiv.org/abs/2611.32483v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "balestriero2026counterfactualwm",
+    "citation_keys": [
+      "balestriero2026counterfactualwm"
+    ],
+    "title": "Counterfactual World Models: JEPAs That Reason About \"What If\"",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.24778",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Balestriero, Randall",
+      "LeCun, Yann",
+      "Varaku, Kerda"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.24778",
+    "arxiv_first_posted": "2026-11-18",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-18",
+    "first_public_source": "https://arxiv.org/abs/2611.24778v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
     "id": "arxiv261132654",
     "citation_keys": [
       "arxiv261132654"
@@ -16114,6 +16982,35 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "mi2026economic",
+    "citation_keys": [
+      "mi2026economic"
+    ],
+    "title": "Economic World Model",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.32663",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Mi, Qirui",
+      "Ming, Yujia",
+      "Li, Bo",
+      "Zhang, Haifeng"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.32663",
+    "arxiv_first_posted": "2026-11-24",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-24",
+    "first_public_source": "https://arxiv.org/abs/2611.32663v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
     "id": "arxiv261141351",
     "citation_keys": [
       "arxiv261141351"
@@ -16156,6 +17053,64 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "zhao2026fane",
+    "citation_keys": [
+      "zhao2026fane"
+    ],
+    "title": "FANE: Function-Aligned Neural Engine for Rule-Consistent Video Game Simulation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.37049",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Zhao, Ziyuan",
+      "Wu, Yuxuan",
+      "Xia, Gus"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.37049",
+    "arxiv_first_posted": "2026-11-27",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-27",
+    "first_public_source": "https://arxiv.org/abs/2611.37049v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "tong2026playsmith",
+    "citation_keys": [
+      "tong2026playsmith"
+    ],
+    "title": "From Watching to Playing: Auto-Playing Video Games with a Self-Constructed Code World Model",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.35702",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Tong, Yao",
+      "Qi, Jiaxin",
+      "Cui, Yan",
+      "Zheng, Yuhua",
+      "Huang, Jianqiang"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.35702",
+    "arxiv_first_posted": "2026-11-26",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-26",
+    "first_public_source": "https://arxiv.org/abs/2611.35702v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
     "id": "arxiv261133764",
     "citation_keys": [
       "arxiv261133764"
@@ -16193,6 +17148,33 @@
     "venue_status": "preprint_record",
     "first_public_date": "2026-11-25",
     "first_public_source": "https://arxiv.org/abs/2611.33764v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "lee2026cia",
+    "citation_keys": [
+      "lee2026cia"
+    ],
+    "title": "Learning World Models through Contrastive Identification of Actions",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.32776",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Lee, Hayeong",
+      "Lee, Youngjun Suh. Byung-Jun"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.32776",
+    "arxiv_first_posted": "2026-11-24",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-24",
+    "first_public_source": "https://arxiv.org/abs/2611.32776v1",
     "first_public_kind": "arXiv v1"
   },
   {
@@ -16240,6 +17222,42 @@
     "venue_status": "preprint_record",
     "first_public_date": "2026-11-26",
     "first_public_source": "https://arxiv.org/abs/2611.36088v1",
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "LongWM-Bench"
+  },
+  {
+    "id": "wu2026mwam",
+    "citation_keys": [
+      "wu2026mwam"
+    ],
+    "title": "M-WAM: Motion-Centric World Action Model",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.37674",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Wu, Guangyang",
+      "Zhao, Dingyi",
+      "Liu, Xiaohong",
+      "Song, Xiufeng",
+      "Li, Qi",
+      "Shen, Qiuhong",
+      "Li, Guangzhao",
+      "Lyu, Yueming",
+      "Zhai, Guangtao",
+      "Wang, Xinchao"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.37674",
+    "arxiv_first_posted": "2026-11-27",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-27",
+    "first_public_source": "https://arxiv.org/abs/2611.37674v1",
     "first_public_kind": "arXiv v1"
   },
   {
@@ -16407,6 +17425,525 @@
     "first_public_kind": "arXiv v1"
   },
   {
+    "id": "huang2026websimulated",
+    "citation_keys": [
+      "huang2026websimulated"
+    ],
+    "title": "WebWorld: Web-Simulated World Model",
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.aacl-long.162/",
+    "url_type": "source",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Ting Huang",
+      "Zeyu Zhang",
+      "Hao Tang"
+    ],
+    "venue": "IJCNLP–AACL",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "documented",
+    "first_public_date": "2026-11",
+    "first_public_source": "https://aclanthology.org/2026.aacl-long.162/",
+    "first_public_kind": "Proceedings",
+    "publication_url": "https://aclanthology.org/2026.aacl-long.162/",
+    "first_public_note": "ACL Anthology lists November 2026. The IJCNLP–AACL conference ran November 6–10. An earlier public version was not verified.",
+    "affiliation": "School of Computer Science, Peking University"
+  },
+  {
+    "id": "mao2026worldmodelerrors",
+    "citation_keys": [
+      "mao2026worldmodelerrors"
+    ],
+    "title": "Which World-Model Errors Matter for Training Language Agents?",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.36982",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Mao, Yuchen",
+      "Wen, Zhihao",
+      "Zhao, Yiwen",
+      "Dong, Sijie",
+      "Wang, Yimin",
+      "Wang, Pan",
+      "Wang, Hang",
+      "Lin, Yitong",
+      "Hu, Yihao",
+      "Yang, Jiang-Ming",
+      "Wu, Wei"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.36982",
+    "arxiv_first_posted": "2026-11-27",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-27",
+    "first_public_source": "https://arxiv.org/abs/2611.36982v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "survey261141757",
+    "citation_keys": [
+      "survey261141757"
+    ],
+    "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.41757",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Wang, Chengzhi",
+      "Zhao, Yuke",
+      "Huang, Zanyang",
+      "Zhang, Zeyu",
+      "Zhang, Shiyuan",
+      "Wang, Weijie",
+      "Liu, Akide",
+      "Tang, Jiasheng",
+      "Yu, Yinghao",
+      "Zhuang, Bohan"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.41757",
+    "arxiv_first_posted": "2026-11-30",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-30",
+    "first_public_source": "https://arxiv.org/abs/2611.41757v1",
+    "first_public_kind": "arXiv v1",
+    "benchmark": {
+      "label": "WorldOlympiad 2.0",
+      "project_url": "https://alibaba-damo-academy.github.io/WorldOlympiad/#v2",
+      "task": "Evaluate embodied world-model rollouts from RGB video.",
+      "metric": "Continuous Action Evaluation compares path fidelity and time-aligned velocity fidelity.",
+      "caveat": "Trajectory reconstruction and comparison do not measure physical execution by the generated actions."
+    }
+  },
+  {
+    "id": "chu2026worldphy",
+    "citation_keys": [
+      "chu2026worldphy"
+    ],
+    "title": "WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.34130",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Chu, Ziyuan",
+      "Zheng, Mingzhi",
+      "Zhang, Kaiyue",
+      "Zhang, Jinan",
+      "Zhu, Linchao"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2611.34130",
+    "arxiv_first_posted": "2026-11-25",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-11-25",
+    "first_public_source": "https://arxiv.org/abs/2611.34130v1",
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "WorldPhy"
+  },
+  {
+    "id": "xie2026calico",
+    "citation_keys": [
+      "xie2026calico"
+    ],
+    "title": "CALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.03945",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Xie, Hengjie",
+      "Chen, Qiang",
+      "Liu, Hui",
+      "Xu, Yi",
+      "Guo, Hao",
+      "Su, Xiu",
+      "Chen, Yi"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.03945",
+    "arxiv_first_posted": "2026-12-02",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-02",
+    "first_public_source": "https://arxiv.org/abs/2612.03945v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "xiao2026cohereworld",
+    "citation_keys": [
+      "xiao2026cohereworld"
+    ],
+    "title": "CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02452",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Xiao, Junyuan",
+      "Shao, Yawen",
+      "Ren, Siyu",
+      "Zhou, Xin",
+      "Tian, Jingqi",
+      "Chen, Cheng",
+      "Nan, Kepan",
+      "Zhao, Chen",
+      "Chen, Zhennan",
+      "Kan, Zhehan",
+      "Liu, Yanlin",
+      "Chen, FengJiao",
+      "Cao, Xuezhi",
+      "Yang, Wenming",
+      "Liang, Dingkang"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.02452",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.02452v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "wald2026competing",
+    "citation_keys": [
+      "wald2026competing"
+    ],
+    "title": "Competing Event World Models: Autoregressive Generation Under Interventions on When and What to Do",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04199",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Wald, Yoav",
+      "Gao, Xiang",
+      "Chopra, Sumit",
+      "Lee, Juho",
+      "Ranganath, Rajesh"
+    ],
+    "venue": "NeurIPS",
+    "arxiv_id": "2612.04199",
+    "arxiv_first_posted": "2026-12-02",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "documented",
+    "first_public_date": "2026-12-02",
+    "first_public_source": "https://arxiv.org/abs/2612.04199v1",
+    "first_public_kind": "arXiv v1",
+    "publication_url": "https://neurips.cc/virtual/2026/poster/150873",
+    "publication_title": "Competing Event Models: Autoregressive Generation Under Interventions on When and What to Do",
+    "first_public_note": "Date refers to the expanded five-author arXiv manuscript with the MIMIC-IV result. An earlier three-author OpenReview precursor (xGNbVNiyBX), Competing Event Models: Next Event Prediction Under Interventions, reported simulation experiments."
+  },
+  {
+    "id": "akbari2026contactwam",
+    "citation_keys": [
+      "akbari2026contactwam"
+    ],
+    "title": "Contact-WAM: Unifying Geometry and Touch in World Action Models",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01086",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Akbari, Arman",
+      "Zhang, Fan",
+      "Hazard, Christopher",
+      "Li, Haoming",
+      "Bhatt, Mahimana",
+      "Fei, Cheng",
+      "Ding, Yu",
+      "Zheng, Jian"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.01086",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.01086v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "survey261201530",
+    "citation_keys": [
+      "survey261201530"
+    ],
+    "title": "ContextWorld: Benchmarking In-Context Dynamics Adaptation in Latent World Models",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01530",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "An, Guo",
+      "Yan, Yuhao",
+      "Wu, Zijing",
+      "Dong, Honghua",
+      "Ling, Yurong"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.01530",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.01530v1",
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "ContextWorld"
+  },
+  {
+    "id": "ning2026evogauss",
+    "citation_keys": [
+      "ning2026evogauss"
+    ],
+    "title": "EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.00716",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Ning, Kanglin",
+      "Wang, Xingtao",
+      "Li, Wenrui",
+      "Dong, Kaiyuan",
+      "Gong, Yu",
+      "Fan, Xiaopeng"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.00716",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.00716v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "mao2026w2p",
+    "citation_keys": [
+      "mao2026w2p"
+    ],
+    "title": "From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.03548",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Mao, Peng-zhe",
+      "Zhan, Yu-Wei",
+      "Pan, Qihe",
+      "Liu, Xiao-Qian",
+      "Chen, Zhen-Duo",
+      "Luo, Xin",
+      "Chen, Wenzheng",
+      "Xu, Xin-Shun"
+    ],
+    "venue": "arXiv",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-02",
+    "first_public_source": "https://arxiv.org/abs/2612.03548v1",
+    "first_public_kind": "arXiv v1",
+    "arxiv_id": "2612.03548",
+    "arxiv_first_posted": "2026-12-02"
+  },
+  {
+    "id": "yang2026groundedpolicy",
+    "citation_keys": [
+      "yang2026groundedpolicy"
+    ],
+    "title": "Grounded Policy Learning for Computer Use Agents",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04357",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Yang, Hyunseo",
+      "Jeon, Byungwoo",
+      "Baek, Jinheon",
+      "Shin, Jinwoo"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.04357",
+    "arxiv_first_posted": "2026-12-02",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-02",
+    "first_public_source": "https://arxiv.org/abs/2612.04357v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "platnick2026socialjepa",
+    "citation_keys": [
+      "platnick2026socialjepa"
+    ],
+    "title": "Imagine, Don't Narrate: The Generative Bottleneck in World Models of Interaction Dynamics",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01242",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Platnick, Daniel",
+      "Alirezaie, Marjan",
+      "Rahnama, Hossein"
+    ],
+    "venue": "NeurIPS",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "documented",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.01242v1",
+    "first_public_kind": "arXiv v1",
+    "arxiv_id": "2612.01242",
+    "arxiv_first_posted": "2026-12-01",
+    "publication_url": "https://neurips.cc/virtual/2026/poster/150345"
+  },
+  {
+    "id": "hardygas2026observation",
+    "citation_keys": [
+      "hardygas2026observation"
+    ],
+    "title": "Observation-space verification of AI weather models in JEDI",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02723",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Gas, Clémentine Hardy",
+      "Trémolet, Yannick",
+      "Hébert, François",
+      "Adams, Liam",
+      "Diniz, Fábio",
+      "Vahl, Steven",
+      "Auligné, Thomas",
+      "Barker, Dale M."
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.02723",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.02723v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "li2026thermalwaam",
+    "citation_keys": [
+      "li2026thermalwaam"
+    ],
+    "title": "Predictive-reactive digital twin for thermal-aware scheduling in multi-part wire arc additive manufacturing",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04040",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Li, Xiaohan",
+      "Denoréaz, Thomas",
+      "Bambach, Markus",
+      "Afrasiabi, Mohamadreza"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.04040",
+    "arxiv_first_posted": "2026-12-02",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-02",
+    "first_public_source": "https://arxiv.org/abs/2612.04040v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "survey261201237",
+    "citation_keys": [
+      "survey261201237"
+    ],
+    "title": "ShiftWM-Bench: Planning with Frozen Latent World Models under Hidden Within-Episode Dynamics Shifts",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01237",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Ye, Xu-Jing",
+      "Wang, Yuan-Gen"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.01237",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.01237v1",
+    "first_public_kind": "arXiv v1",
+    "evaluation_resource": "ShiftWM-Bench"
+  },
+  {
     "id": "arxiv261200814",
     "citation_keys": [
       "arxiv261200814"
@@ -16438,6 +17975,36 @@
     "venue_status": "preprint_record",
     "first_public_date": "2026-12-01",
     "first_public_source": "https://arxiv.org/abs/2612.00814v1",
+    "first_public_kind": "arXiv v1"
+  },
+  {
+    "id": "jiang2026ssilwam",
+    "citation_keys": [
+      "jiang2026ssilwam"
+    ],
+    "title": "World Action Models Are Strong Semi-Supervised Imitation Learners",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02020",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Jiang, Jiachen",
+      "Mai, Zheda",
+      "Zhu, Huminhao",
+      "Yao, Yifei",
+      "Zhu, Zhihui"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2612.02020",
+    "arxiv_first_posted": "2026-12-01",
+    "database_tags": [],
+    "roadmap": [],
+    "venue_status": "preprint_record",
+    "first_public_date": "2026-12-01",
+    "first_public_source": "https://arxiv.org/abs/2612.02020v1",
     "first_public_kind": "arXiv v1"
   }
 ]

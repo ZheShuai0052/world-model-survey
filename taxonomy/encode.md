@@ -4,7 +4,7 @@
 
 What information about the present does the agent keep?
 
-105 distinct works. Jump to a subcategory to compare papers that share a mechanism.
+109 distinct works. Jump to a subcategory to compare papers that share a mechanism.
 
 [Latent Code](#latent-code) · [Feature Map](#feature-map) · [Token Embedding](#token-embedding)
 
@@ -12,9 +12,10 @@ What information about the present does the agent keep?
 
 潜在编码 · Compress observations and history into an updatable state.
 
-| First public | Paper | Application task / cross-domain topic |
+| First public | Paper | Application task |
 |---|---|---|
-| 2001-12 | [Predictive Representations of State](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf) · Foundations and theory | [Predictive representations](../README.md#predictive-representations) |
+| 1996-02 | [Planning and Acting in Partially Observable Stochastic Domains](https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf) · Foundations and theory | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) |
+| 2001-12 | [Predictive Representations of State](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf) · Foundations and theory |  |
 | 2018-02 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Others’ states and social interaction](../domains/multi-agent.md#others-states-and-social-interaction) |
 | 2018-03 | [World Models](https://arxiv.org/abs/1803.10122) | [Model-assisted game learning and search](../domains/games.md#model-assisted-game-learning-and-search) |
 | 2018-11 | **PlaNet** · [Learning Latent Dynamics for Planning from Pixels](https://proceedings.mlr.press/v97/hafner19a.html) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) |
@@ -48,6 +49,7 @@ What information about the present does the agent keep?
 | 2026-04 | [Sonata: A Hybrid World Model for Inertial Kinematics under Clinical Data Scarcity](https://arxiv.org/abs/2604.18058) | [Living systems and clinical trajectories](../domains/science.md#living-systems-and-clinical-trajectories) |
 | 2026-05 | [Chreode: A Cell World Model for One-Step Temporal Dynamics and Perturbation Prediction](https://arxiv.org/abs/2605.28111) | [Living systems and clinical trajectories](../domains/science.md#living-systems-and-clinical-trajectories) |
 | 2026-05 | [ChronoMedicalWorld: A Medical World Model for Learning Patient Trajectories from Longitudinal Care Data](https://arxiv.org/abs/2605.21963) | [Living systems and clinical trajectories](../domains/science.md#living-systems-and-clinical-trajectories) |
+| 2026-05 | [Earth-o1: A Grid-free Observation-native Atmospheric World Model](https://arxiv.org/abs/2605.06337) | [Natural-system forecasting and conditional response](../domains/science.md#natural-system-forecasting-and-conditional-response) |
 | 2026-05 | [ECG-WM: A Physiology-Informed ECG World Model for Clinical Intervention Simulation](https://arxiv.org/abs/2605.17580) | [Living systems and clinical trajectories](../domains/science.md#living-systems-and-clinical-trajectories) |
 | 2026-05 | [Learning Visual Feature-Based World Models via Residual Latent Action](https://arxiv.org/abs/2605.07079) | [Multi-task manipulation and action generation](../domains/robotics.md#multi-task-manipulation-and-action-generation) · [Policy improvement through imagination](../domains/robotics.md#policy-improvement-through-imagination) |
 | 2026-05 | [PH-Dreamer: A Physics-Driven World Model via Port-Hamiltonian Generative Dynamics](https://arxiv.org/abs/2605.18303) | [Policy improvement through imagination](../domains/robotics.md#policy-improvement-through-imagination) |
@@ -60,18 +62,19 @@ What information about the present does the agent keep?
 | 2026-09 | [Adaptive Latent Capacity for World Models](https://arxiv.org/abs/2609.32921) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) |
 | 2026-09 | [MM-Future: Multi-Mode Joint World–Action Modeling for Autonomous Driving](https://arxiv.org/abs/2609.20377) | [Planning and driving policies](../domains/driving.md#planning-and-driving-policies) |
 | 2026-09 | [Semigroup-JEPA: Latent Dynamics Consistency for Zero-Shot Physics Generalization](https://arxiv.org/abs/2609.10464) | [Multi-task manipulation and action generation](../domains/robotics.md#multi-task-manipulation-and-action-generation) |
+| 2026-11 | [Learning World Models through Contrastive Identification of Actions](https://arxiv.org/abs/2611.32776) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) |
 
 ## Feature Map
 
 特征图 · Keep spatial correspondence between the representation and the scene.
 
-| First public | Paper | Application task / cross-domain topic |
+| First public | Paper | Application task |
 |---|---|---|
 | 2022-06 | **MWM** · [Masked World Models for Visual Control](https://proceedings.mlr.press/v205/seo23a.html) | [Policy improvement through imagination](../domains/robotics.md#policy-improvement-through-imagination) |
-| 2023-01 | **I-JEPA（表征学习先驱）** · [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243) · Representation precursor | [Predictive representations](../README.md#predictive-representations) |
+| 2023-01 | **I-JEPA（表征学习先驱）** · [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243) · Representation precursor |  |
 | 2023-02 | [Multi-View Masked World Models for Visual Robotic Manipulation](https://proceedings.mlr.press/v202/seo23a.html) | [Policy improvement through imagination](../domains/robotics.md#policy-improvement-through-imagination) |
 | 2023-08 | [UniWorld: Autonomous Driving Pre-training via World Models](https://arxiv.org/abs/2308.07234) | [Traffic state and multi-agent motion](../domains/driving.md#traffic-state-and-multi-agent-motion) |
-| 2024-02 | **V-JEPA（表征学习先驱）** · [Revisiting Feature Prediction for Learning Visual Representations from Video](https://openreview.net/forum?id=QaCCuDfBk2) · Representation precursor | [Predictive representations](../README.md#predictive-representations) |
+| 2024-02 | **V-JEPA（表征学习先驱）** · [Revisiting Feature Prediction for Learning Visual Representations from Video](https://openreview.net/forum?id=QaCCuDfBk2) · Representation precursor |  |
 | 2024-05 | [DriveWorld: 4D Pre-trained Scene Understanding via World Models for Autonomous Driving](https://arxiv.org/abs/2405.04390) | [Traffic state and multi-agent motion](../domains/driving.md#traffic-state-and-multi-agent-motion) |
 | 2024-10 | [DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning](https://proceedings.mlr.press/v267/zhou25t.html) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) |
 | 2024-12 | [DINO-Foresight: Looking into the Future with DINO](https://arxiv.org/abs/2412.11673) | [Traffic state and multi-agent motion](../domains/driving.md#traffic-state-and-multi-agent-motion) |
@@ -96,12 +99,13 @@ What information about the present does the agent keep?
 | 2026-08 | [JEPA-WAM: Learning Vision-Language-Action Policies with Joint-Embedding World Modeling](https://arxiv.org/abs/2608.09381) | [Multi-task manipulation and action generation](../domains/robotics.md#multi-task-manipulation-and-action-generation) |
 | 2026-09 | [Programmable World Model](https://arxiv.org/abs/2609.10540) | [Game rules and long-term state](../domains/games.md#game-rules-and-long-term-state) |
 | 2026-11 | **E2EWAM** · [Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models](https://arxiv.org/abs/2611.41351) | [Multi-task manipulation and action generation](../domains/robotics.md#multi-task-manipulation-and-action-generation) |
+| 2026-12 | [Grounded Policy Learning for Computer Use Agents](https://arxiv.org/abs/2612.04357) · Diagnostic study · Measured capability | [Action selection and risk control](../domains/software-agents.md#action-selection-and-risk-control) |
 
 ## Token Embedding
 
 词元嵌入 · Represent patches, objects or visual codes as separately addressable units.
 
-| First public | Paper | Application task / cross-domain topic |
+| First public | Paper | Application task |
 |---|---|---|
 | 2018-02 | **NRI** · [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Natural-system forecasting and conditional response](../domains/science.md#natural-system-forecasting-and-conditional-response) · [Others’ states and social interaction](../domains/multi-agent.md#others-states-and-social-interaction) |
 | 2018-06 | [Graph networks as learnable physics engines for inference and control](https://arxiv.org/abs/1806.01242) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) |
@@ -141,6 +145,7 @@ What information about the present does the agent keep?
 
 | Paper | Subcategory | 归类依据 · Rationale |
 |---|---|---|
+| [Planning and Acting in Partially Observable Stochastic Domains](https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf) | [Latent Code](#latent-code) | Belief-state sufficiency supplies a theoretical reference for what a learned representation may need to preserve under partial observability. [Section 4.3, belief-space control](https://doi.org/10.1016/S0004-3702(98)00023-X) |
 | [Predictive Representations of State](https://papers.neurips.cc/paper/1983-predictive-representations-of-state.pdf) | [Latent Code](#latent-code) | 用一组核心动作–观测测试的成功概率概括历史。每收到新的动作和观测，概率向量即可递归更新。将其归为紧凑状态编码的理论先驱。 [原文 §1，式 (1)–(3)](https://proceedings.neurips.cc/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf#page=5) |
 | **NRI** · [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Token Embedding](#token-embedding) | 从轨迹推断每一对对象的离散关系类型，解码器按边类型选择消息函数。整张潜在关系图由这些可分别访问的边构成。 [原文 §§3.1–3.3，图 3](https://proceedings.mlr.press/v80/kipf18a/kipf18a.pdf) |
 | **NRI** · [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Token Embedding](#token-embedding) | Infers discrete edge types between objects from trajectories and uses the inferred graph to predict coupled physical motion. [§§3–4, Fig. 3; experiments on interacting physical systems.](https://proceedings.mlr.press/v80/kipf18a/kipf18a.pdf) |
@@ -152,4 +157,9 @@ What information about the present does the agent keep?
 | [Latent Action Pretraining from Videos](https://arxiv.org/abs/2410.11758) | [Token Embedding](#token-embedding) | 用向量量化把帧对间的变化编码成离散动作 token 序列，并训练视觉语言模型预测这些 token。这是动作表征的例子。 [原文 §§3.1–3.2](https://arxiv.org/html/2410.11758#S3.SS1) |
 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Token Embedding](#token-embedding) | S³AP 把叙述解析成环境状态、按主体索引的观察和动作字段。它是可分别访问的结构化文本，按独立表征单元近似归入此类。 [原文 §3.2，图 2](https://arxiv.org/html/2509.00559#S3.SS2) |
 | [Scaling Cross-Embodiment World Models for Dexterous Manipulation](https://arxiv.org/abs/2511.01177) | [Token Embedding](#token-embedding) | 把不同机械手和被操作物体统一为三维粒子节点，并分别编码各粒子与相邻边。共享坐标用于表达几何及接触关系。 [原文 §§III-A–III-C](https://arxiv.org/html/2511.01177#S3) |
+| [MobileDreamer: Generative Sketch World Model for GUI Agent](https://arxiv.org/abs/2601.04035) | [Token Embedding](#token-embedding) | Each current GUI observation is encoded as a structured text sequence of visible element labels, internal text and bounding boxes. The predictor uses this token sequence as the present state. [Section 3.1, Textual Sketch Representation](https://arxiv.org/html/2601.04035#S3.SS1) |
+| [Code2World: A GUI World Model via Renderable Code Generation](https://arxiv.org/abs/2602.09856) | [Token Embedding](#token-embedding) | The simulator uses a generated sequence of structured HTML tokens as an intermediate representation of the successor GUI, preserving explicit elements and layout dependencies for rendering. [Section 3, Equation 1](https://arxiv.org/html/2602.09856#S3) |
+| [Earth-o1: A Grid-free Observation-native Atmospheric World Model](https://arxiv.org/abs/2605.06337) | [Latent Code](#latent-code) | Modality-specific tokenization and masked autoencoding fuse ungridded satellite and in-situ observations into the shared Latent Observation Space. This continuous latent atmospheric state supports reconstruction, temporal prediction, and modality-specific decoding. [Sections 4.1–4.3 and Figure 1](https://arxiv.org/html/2605.06337#S4.SS2) |
 | [MolWorld: Molecule World Models for Actionable Molecular Optimization](https://arxiv.org/abs/2605.08954) | [Token Embedding](#token-embedding) | 图编码器联合学习分子节点表示和多个图级 token，并加多样性约束，让不同 token 保有互补的结构信息。 [原文 §3.3，式 (6)](https://arxiv.org/html/2605.08954#S3.SS3) |
+| [Learning World Models through Contrastive Identification of Actions](https://arxiv.org/abs/2611.32776) | [Latent Code](#latent-code) | Contrastive action identification tests whether next-state latents preserve information relevant to goal-conditioned planning, including a frozen-feature probe in PushT. [Representation and planning experiments](https://arxiv.org/abs/2611.32776v1) |
+| [Grounded Policy Learning for Computer Use Agents](https://arxiv.org/abs/2612.04357) | [Feature Map](#feature-map) | Tests whether the current screenshot contributes spatial interface information to the next action using matched visual states and interactive tasks. [CUASense and OSWorld-Verified experiments](https://arxiv.org/abs/2612.04357v1) |

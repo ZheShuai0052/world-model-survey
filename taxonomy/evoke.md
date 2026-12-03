@@ -4,7 +4,7 @@
 
 What can the agent infer, revise or retrieve about the task?
 
-73 distinct works. Jump to a subcategory to compare papers that share a mechanism.
+74 distinct works. Jump to a subcategory to compare papers that share a mechanism.
 
 [Reasoning](#reasoning) · [Reflecting](#reflecting) · [Enriching](#enriching)
 
@@ -12,11 +12,11 @@ What can the agent infer, revise or retrieve about the task?
 
 推理 · Derive plans, rules or explanations from information about the world.
 
-| First public | Paper | Application task / cross-domain topic |
+| First public | Paper | Application task |
 |---|---|---|
 | 2007-07 | [Learning Symbolic Models of Stochastic Domains](https://homes.cs.washington.edu/~lsz/papers/pzk-jair07.pdf) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) · [Game rules and long-term state](../domains/games.md#game-rules-and-long-term-state) |
 | 2018-02 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Others’ states and social interaction](../domains/multi-agent.md#others-states-and-social-interaction) |
-| 2019-09 | [CLEVRER: CoLlision Events for Video REpresentation and Reasoning](https://arxiv.org/abs/1910.01442) · Diagnostic study | [Visual reasoning about physical systems](../domains/science.md#visual-reasoning-about-physical-systems) |
+| 2019-09 | [CLEVRER: CoLlision Events for Video REpresentation and Reasoning](https://arxiv.org/abs/1910.01442) · Diagnostic study · Measured capability | [Visual reasoning about physical systems](../domains/science.md#visual-reasoning-about-physical-systems) |
 | 2021-07 | [Human-Level Reinforcement Learning through Theory-Based Modeling, Exploration, and Planning](https://arxiv.org/abs/2107.12544) | [Model-assisted game learning and search](../domains/games.md#model-assisted-game-learning-and-search) · [Game rules and long-term state](../domains/games.md#game-rules-and-long-term-state) |
 | 2021-08 | **MBOM** · [Model-Based Opponent Modeling](https://arxiv.org/abs/2108.01843) | [Others’ states and social interaction](../domains/multi-agent.md#others-states-and-social-interaction) |
 | 2022-01 | **NaviDroid** · [Guided Bug Crush: Assist Manual GUI Testing of Android Apps via Hint Moves](https://arxiv.org/abs/2201.12085) · Model-based UI testing precursor | [Action selection and risk control](../domains/software-agents.md#action-selection-and-risk-control) |
@@ -28,7 +28,7 @@ What can the agent infer, revise or retrieve about the task?
 | 2024-02 | [WorldCoder, a Model-Based LLM Agent: Building World Models by Writing Code and Interacting with the Environment](https://proceedings.neurips.cc/paper_files/paper/2024/hash/820c61a0cd419163ccbd2c33b268816e-Abstract-Conference.html) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) · [Model-assisted game learning and search](../domains/games.md#model-assisted-game-learning-and-search) |
 | 2024-04 | [LLM-SR: Scientific Equation Discovery via Programming with Large Language Models](https://arxiv.org/abs/2404.18400) | [Knowledge state in the research process](../domains/science.md#knowledge-state-in-the-research-process) |
 | 2024-05 | [Generating Code World Models with Large Language Models Guided by Monte Carlo Tree Search](https://arxiv.org/abs/2405.15383) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) · [Model-assisted game learning and search](../domains/games.md#model-assisted-game-learning-and-search) · [Game rules and long-term state](../domains/games.md#game-rules-and-long-term-state) |
-| 2024-05 | [Probing Multimodal LLMs as World Models for Driving](https://arxiv.org/abs/2405.05956) · Diagnostic study | [Traffic state and multi-agent motion](../domains/driving.md#traffic-state-and-multi-agent-motion) |
+| 2024-05 | [Probing Multimodal LLMs as World Models for Driving](https://arxiv.org/abs/2405.05956) · Diagnostic study · Measured capability | [Traffic state and multi-agent motion](../domains/driving.md#traffic-state-and-multi-agent-motion) |
 | 2024-09 | [OccLLaMA: An Occupancy-Language-Action Generative World Model for Autonomous Driving](https://arxiv.org/abs/2409.03272) | [Traffic state and multi-agent motion](../domains/driving.md#traffic-state-and-multi-agent-motion) · [Planning and driving policies](../domains/driving.md#planning-and-driving-policies) |
 | 2024-10 | [Grounded Answers for Multi-agent Decision-making Problem through Generative World Model](https://arxiv.org/abs/2410.02664) | [Cooperative control and partially observed games](../domains/multi-agent.md#cooperative-control-and-partially-observed-games) |
 | 2024-12 | [Doe-1: Closed-Loop Autonomous Driving with Large World Model](https://arxiv.org/abs/2412.09627) | [Controllable generation and safety testing](../domains/driving.md#controllable-generation-and-safety-testing) · [Planning and driving policies](../domains/driving.md#planning-and-driving-policies) |
@@ -55,15 +55,16 @@ What can the agent infer, revise or retrieve about the task?
 | 2026-07 | [OPINE-World: Programmatic World Modeling with Ontology-error-Prioritized Interactive Exploration for ARC-AGI-3](https://arxiv.org/abs/2607.01531) | [Game rules and long-term state](../domains/games.md#game-rules-and-long-term-state) |
 | 2026-07 | [PhiZero: A World Model Built Around Physical Language](https://arxiv.org/abs/2607.28624) | [Visual reasoning about physical systems](../domains/science.md#visual-reasoning-about-physical-systems) |
 | 2026-08 | [S2-HWM: Sparse Event-Structured Hierarchical World Model for Long-Horizon Surgical Robot Manipulation](https://arxiv.org/abs/2608.13103) | [State maintenance and recovery in long tasks](../domains/robotics.md#state-maintenance-and-recovery-in-long-tasks) |
-| 2026-09 | **Djaffal et al.** · [Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning](https://arxiv.org/abs/2611.14419) · Diagnostic study | [Cooperative control and partially observed games](../domains/multi-agent.md#cooperative-control-and-partially-observed-games) |
+| 2026-09 | **Djaffal et al.** · [Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning](https://arxiv.org/abs/2611.14419) · Diagnostic study · Measured capability | [Cooperative control and partially observed games](../domains/multi-agent.md#cooperative-control-and-partially-observed-games) |
 | 2026-09 | [Programmable World Model](https://arxiv.org/abs/2609.10540) | [Game rules and long-term state](../domains/games.md#game-rules-and-long-term-state) |
 | 2026-10 | **AW-0** · [Agentic World Action Models](https://arxiv.org/abs/2610.30136) | [Multi-task manipulation and action generation](../domains/robotics.md#multi-task-manipulation-and-action-generation) · [State maintenance and recovery in long tasks](../domains/robotics.md#state-maintenance-and-recovery-in-long-tasks) |
+| 2026-11 | [WebWorld: Web-Simulated World Model](https://aclanthology.org/2026.aacl-long.162/) | [Long tasks and interaction experience](../domains/software-agents.md#long-tasks-and-interaction-experience) |
 
 ## Reflecting
 
 反思 · Revise an existing account when new feedback exposes a mismatch.
 
-| First public | Paper | Application task / cross-domain topic |
+| First public | Paper | Application task |
 |---|---|---|
 | 2023-04 | [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | [Others’ states and social interaction](../domains/multi-agent.md#others-states-and-social-interaction) |
 | 2024-02 | [WorldCoder, a Model-Based LLM Agent: Building World Models by Writing Code and Interacting with the Environment](https://proceedings.neurips.cc/paper_files/paper/2024/hash/820c61a0cd419163ccbd2c33b268816e-Abstract-Conference.html) | [Visual planning and goal-conditioned control](../domains/robotics.md#visual-planning-and-goal-conditioned-control) · [Model-assisted game learning and search](../domains/games.md#model-assisted-game-learning-and-search) |
@@ -90,7 +91,7 @@ What can the agent infer, revise or retrieve about the task?
 
 知识补充 · Retrieve experience or external knowledge relevant to the current task.
 
-| First public | Paper | Application task / cross-domain topic |
+| First public | Paper | Application task |
 |---|---|---|
 | 2023-04 | [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | [Others’ states and social interaction](../domains/multi-agent.md#others-states-and-social-interaction) |
 | 2024-06 | [Citygpt: Empowering urban spatial cognition of large language models](https://arxiv.org/abs/2406.13948) | [Understanding and predicting urban space](../domains/digital-twins.md#understanding-and-predicting-urban-space) |
@@ -121,3 +122,4 @@ What can the agent infer, revise or retrieve about the task?
 | [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | [Reasoning](#reasoning) | Residents use memories and reflections to construct and update plans for their activities. [Article](https://arxiv.org/abs/2304.03442) |
 | [Probing Multimodal LLMs as World Models for Driving](https://arxiv.org/abs/2405.05956) | [Reasoning](#reasoning) | 诊断驾驶视频中的跨帧推理，考察模型能否推断自车动态、交通参与者之间的关系并解释场景。 [原文 · Paper](https://arxiv.org/abs/2405.05956) |
 | **Djaffal et al.** · [Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning](https://arxiv.org/abs/2611.14419) | [Reasoning](#reasoning) | 基准要求语言模型从自然语言场景推导部分可观测随机博弈，再检验所推导的规则和结构是否忠实于原问题。 [原文 · Paper](https://arxiv.org/abs/2611.14419) |
+| [WebWorld: Web-Simulated World Model](https://aclanthology.org/2026.aacl-long.162/) | [Reasoning](#reasoning) | Combines web evidence, spatial observations and intermediate plans to solve hierarchical reasoning tasks. The benchmark checks reasoning, geolocation and trip planning. [Structured reasoning and WebWorldBench evaluation](https://aclanthology.org/2026.aacl-long.162.pdf) |

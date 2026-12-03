@@ -8,9 +8,13 @@
       "Simulation",
       "Outer-Loop Self-Improvement"
     ],
-    "domains": [],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
     "sections": [],
-    "application_topics": [],
+    "application_topics": [
+      "8.1.1"
+    ],
     "context": [
       "Foundations and theory"
     ],
@@ -26,9 +30,16 @@
         "location": "C19",
         "function": "Evaluate",
         "subcategory": "Outer-Loop Self-Improvement"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Dyna-PI navigation experiment",
+        "url": "https://doi.org/10.1016/B978-1-55860-141-3.50030-4",
+        "rationale": "A simulated route-learning task tests planning and concurrent model learning with the agent collecting its own experience.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
       }
-    ],
-    "cross_domain_topic": "Model learning and planning"
+    ]
   },
   "work-8288616f7c30": {
     "functions": [
@@ -65,8 +76,7 @@
         "url": "https://proceedings.neurips.cc/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf#page=5",
         "rationale": "用一组核心动作–观测测试的成功概率概括历史。每收到新的动作和观测，概率向量即可递归更新。将其归为紧凑状态编码的理论先驱。"
       }
-    ],
-    "cross_domain_topic": "Predictive representations"
+    ]
   },
   "work-c440b3a747ba": {
     "functions": [
@@ -252,7 +262,7 @@
       "Envision"
     ],
     "subcategories": [
-      "Forecasting"
+      "Simulation"
     ],
     "domains": [
       "Games and Virtual Environments"
@@ -272,19 +282,19 @@
       },
       {
         "source": "Primary paper review",
-        "location": "原文 · Paper",
-        "function": "Envision",
-        "subcategory": "Forecasting",
-        "url": "https://proceedings.mlr.press/v70/silver17a/silver17a.pdf",
-        "rationale": "Predictron 将抽象马尔可夫奖励过程向前展开，在不同深度累计预测回报，训练目标是迷宫和台球任务中的实际价值。"
-      },
-      {
-        "source": "Primary paper review",
         "location": "Application task",
         "url": "https://proceedings.mlr.press/v70/silver17a/silver17a.pdf",
         "rationale": "The Predictron rolls an abstract reward process forward to estimate values in random mazes and simulated pool. Its experiments measure value prediction.",
         "domain": "Games and Virtual Environments",
         "application_topic": "8.4.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Internal model rollout",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://proceedings.mlr.press/v70/silver17a/silver17a.pdf",
+        "rationale": "Unrolls an internal model to accumulate predicted rewards and values for value prediction under the task process."
       }
     ]
   },
@@ -317,8 +327,7 @@
         "url": "https://proceedings.mlr.press/v54/farahmand17a/farahmand17a.pdf",
         "rationale": "将下游价值函数纳入转移模型的训练损失，使学到的模型保留随后求解决策问题时重要的差异。"
       }
-    ],
-    "cross_domain_topic": "Model learning and planning"
+    ]
   },
   "work-043ee1d72084": {
     "functions": [
@@ -502,8 +511,7 @@
         "function": "Evaluate",
         "subcategory": "Outer-Loop Self-Improvement"
       }
-    ],
-    "cross_domain_topic": "Model learning and planning"
+    ]
   },
   "arxiv181001566": {
     "functions": [
@@ -1445,10 +1453,12 @@
   },
   "kaiser2024modelbasedreinforcementlearningatari": {
     "functions": [
-      "Envision"
+      "Envision",
+      "Evaluate"
     ],
     "subcategories": [
-      "Simulation"
+      "Simulation",
+      "Outer-Loop Self-Improvement"
     ],
     "domains": [
       "Games and Virtual Environments"
@@ -1481,6 +1491,22 @@
         "location": "8.4.1",
         "domain": "Games and Virtual Environments",
         "application_topic": "8.4.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3 and Algorithm 1",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/1903.00374#S3",
+        "rationale": "A learned video transition model simulates new frames and rewards from a frame stack and a policy action in Atari games."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3 and Algorithm 1",
+        "function": "Evaluate",
+        "subcategory": "Outer-Loop Self-Improvement",
+        "url": "https://arxiv.org/html/1903.00374#S3",
+        "rationale": "SimPLe alternates fitting the Atari model from collected interactions and updating the reusable policy with model-free reinforcement learning inside the simulator. The learned policy then collects real environment transitions."
       }
     ]
   },
@@ -1493,9 +1519,15 @@
       "Simulation",
       "Inner-Loop Assessment and Optimization"
     ],
-    "domains": [],
+    "domains": [
+      "Games and Virtual Environments",
+      "Robotics and Embodied AI"
+    ],
     "sections": [],
-    "application_topics": [],
+    "application_topics": [
+      "8.4.1",
+      "8.1.1"
+    ],
     "context": [
       "Foundations and theory"
     ],
@@ -1511,9 +1543,32 @@
         "location": "C07",
         "function": "Evaluate",
         "subcategory": "Inner-Loop Assessment and Optimization"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5, Figure 4 and Appendix A.2",
+        "url": "https://arxiv.org/html/2011.03506#S5",
+        "rationale": "Linear and nonlinear model comparisons include Catch and simulated cart-pole control. These experiments test the value-equivalence principle on both task types.",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5, Figure 4 and Appendix A.2",
+        "url": "https://arxiv.org/html/2011.03506#S5",
+        "rationale": "Linear and nonlinear model comparisons include Catch and simulated cart-pole control. These experiments test the value-equivalence principle on both task types.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5, Figure 4",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2011.03506",
+        "rationale": "Compares planning decisions using a model trained to preserve Bellman updates, with simulated Catch and cart-pole as evaluation examples."
       }
-    ],
-    "cross_domain_topic": "Model learning and planning"
+    ]
   },
   "deng2021dreamerproreconstructionfreemodelbasedreinforcement": {
     "functions": [
@@ -2161,10 +2216,12 @@
   },
   "pmlr-v205-wu23c": {
     "functions": [
-      "Envision"
+      "Envision",
+      "Evaluate"
     ],
     "subcategories": [
-      "Simulation"
+      "Simulation",
+      "Outer-Loop Self-Improvement"
     ],
     "domains": [
       "Robotics and Embodied AI"
@@ -2195,6 +2252,22 @@
         "function": "Envision",
         "subcategory": "Simulation",
         "domain": "Robotics and Embodied AI"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 2 and Figure 3",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://proceedings.mlr.press/v205/wu23c/wu23c.pdf#page=3",
+        "rationale": "The recurrent dynamics model advances the robot latent state under actions and predicts rewards for imagined trajectories."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 2, Actor Critic Learning",
+        "function": "Evaluate",
+        "subcategory": "Outer-Loop Self-Improvement",
+        "url": "https://proceedings.mlr.press/v205/wu23c/wu23c.pdf#page=4",
+        "rationale": "Predicted rewards and value estimates update an actor–critic policy in imagined latent rollouts. The updated policy is deployed on physical robots and generates additional replay data for subsequent updates."
       }
     ]
   },
@@ -2818,8 +2891,7 @@
         "url": "https://arxiv.org/html/2301.08243#S3",
         "rationale": "用可见区域预测图像中被遮蔽区域的特征，训练损失逐 patch 与相同空间位置对齐。归类强调图像位置对应，ViT patch token 是实现方式。"
       }
-    ],
-    "cross_domain_topic": "Predictive representations"
+    ]
   },
   "zhang2023stormefficientstochastictransformer": {
     "functions": [
@@ -3335,7 +3407,8 @@
       "Envision"
     ],
     "subcategories": [
-      "Forecasting"
+      "Forecasting",
+      "Simulation"
     ],
     "domains": [
       "Autonomous Driving and Transportation"
@@ -3369,6 +3442,22 @@
         "rationale": "DOME forecasts future 3D occupancy on nuScenes and uses trajectory resampling to steer the generated occupancy sequence.",
         "domain": "Autonomous Driving and Transportation",
         "application_topic": "8.2.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Trajectory conditioning and nuScenes evaluation",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/abs/2410.10429",
+        "rationale": "An ego-trajectory input controls future occupancy generation. The paper reports occupancy forecasting as well as trajectory-controlled variants."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "nuScenes occupancy prediction",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2410.10429",
+        "rationale": "Future occupancy rollouts are also compared to recorded occupancy at specified horizons."
       }
     ]
   },
@@ -4608,7 +4697,8 @@
         "domain": "Autonomous Driving and Transportation",
         "application_topic": "8.2.1"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "bardes2024vjepa": {
     "functions": [
@@ -4649,8 +4739,7 @@
         "url": "https://arxiv.org/html/2404.08471#S3.SS2",
         "rationale": "位置编码标明被遮蔽的时空块，预测器输出这些位置各自的特征。与 I-JEPA 一起作为保留空间对应的表征学习先驱。"
       }
-    ],
-    "cross_domain_topic": "Predictive representations"
+    ]
   },
   "arxiv240412377": {
     "functions": [
@@ -5349,7 +5438,8 @@
         "domain": "Robotics and Embodied AI",
         "application_topic": "8.1.1"
       }
-    ]
+    ],
+    "function_basis": "analysis"
   },
   "wang2025adawmadaptiveworldmodel": {
     "functions": [
@@ -5956,8 +6046,17 @@
         "rationale": "Physics-IQ tests whether generated continuations of observed physical experiments respect mechanics, optics and other physical principles.",
         "domain": "Scientific Discovery and Engineering",
         "application_topic": "science.physical-reasoning"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Physics-IQ task and metric",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/html/2501.09038v3",
+        "rationale": "Motion masks: spatial IoU, space-time IoU, weighted spatial IoU and MSE, compared with repetitions of physical experiments."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv241214957": {
     "functions": [
@@ -8492,12 +8591,24 @@
     "subcategories": [
       "Forecasting"
     ],
-    "domains": [],
+    "domains": [
+      "Games and Virtual Environments",
+      "Robotics and Embodied AI",
+      "Autonomous Driving and Transportation",
+      "Digital Twins, Smart Cities, and Built Environments",
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
     "sections": [
       "1",
       "3.1"
     ],
-    "application_topics": [],
+    "application_topics": [
+      "8.4.2",
+      "8.1.1",
+      "8.2.3",
+      "8.6.1",
+      "8.7.3"
+    ],
     "context": [
       "Survey or perspective"
     ],
@@ -8516,9 +8627,49 @@
         "subcategory": "Forecasting",
         "url": "https://doi.org/10.1145/3746449",
         "rationale": "这篇跨领域综述把未来状态预测列为两条主线之一，比较不同模型据当前信息预测后续动态的方式。"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5 application-domain review",
+        "url": "https://arxiv.org/html/2411.14499#S5",
+        "rationale": "The survey separately reviews game intelligence, embodied intelligence, autonomous driving, urban analytics, and social simulations.",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5 application-domain review",
+        "url": "https://arxiv.org/html/2411.14499#S5",
+        "rationale": "The survey separately reviews game intelligence, embodied intelligence, autonomous driving, urban analytics, and social simulations.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5 application-domain review",
+        "url": "https://arxiv.org/html/2411.14499#S5",
+        "rationale": "The survey separately reviews game intelligence, embodied intelligence, autonomous driving, urban analytics, and social simulations.",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5 application-domain review",
+        "url": "https://arxiv.org/html/2411.14499#S5",
+        "rationale": "The survey separately reviews game intelligence, embodied intelligence, autonomous driving, urban analytics, and social simulations.",
+        "domain": "Digital Twins, Smart Cities, and Built Environments",
+        "application_topic": "8.6.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 5 application-domain review",
+        "url": "https://arxiv.org/html/2411.14499#S5",
+        "rationale": "The survey separately reviews game intelligence, embodied intelligence, autonomous driving, urban analytics, and social simulations.",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.3"
       }
     ],
-    "cross_domain_topic": "Cross-domain surveys"
+    "function_basis": "analysis"
   },
   "arxiv250402792": {
     "functions": [
@@ -8941,9 +9092,11 @@
   },
   "luo2025vimogenerativevisualgui": {
     "functions": [
+      "Envision",
       "Evaluate"
     ],
     "subcategories": [
+      "Simulation",
       "Inner-Loop Assessment and Optimization"
     ],
     "domains": [
@@ -8975,6 +9128,22 @@
         "function": "Evaluate",
         "subcategory": "Inner-Loop Assessment and Optimization",
         "domain": "GUI, Web, and Software Agents"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Sections 3.1 and 3.3, Algorithm 1",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/2504.13936#S3.SS3",
+        "rationale": "The model queries each proposed user action from the same current screenshot. It combines a diffusion-predicted screen layout and predicted text to render each immediate successor."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.3, Algorithm 1",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/html/2504.13936#S3.SS3",
+        "rationale": "The agent judges candidate actions using their simulated next screens and a task goal, then selects one action before execution."
       }
     ]
   },
@@ -9653,6 +9822,22 @@
         "rationale": "A manufacturing digital twin supports retraining and selecting controllers as plant equipment and production conditions change.",
         "domain": "Digital Twins, Smart Cities, and Built Environments",
         "application_topic": "8.6.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Policy selection and model lifecycle",
+        "function": "Evaluate",
+        "subcategory": "Outer-Loop Self-Improvement",
+        "url": "https://arxiv.org/abs/2609.22701",
+        "rationale": "The deployed controller and digital twin are selected and refreshed from manufacturing data in repeated lifecycle updates."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Process model and training",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/abs/2609.22701",
+        "rationale": "The physics twin rolls the process dynamics forward under control inputs during controller training."
       }
     ]
   },
@@ -9996,10 +10181,12 @@
   },
   "zheng2026code2worldguiworldmodel": {
     "functions": [
-      "Encode"
+      "Encode",
+      "Envision"
     ],
     "subcategories": [
-      "Token Embedding"
+      "Token Embedding",
+      "Simulation"
     ],
     "domains": [
       "GUI, Web, and Software Agents"
@@ -10030,6 +10217,22 @@
         "function": "Encode",
         "subcategory": "Token Embedding",
         "domain": "GUI, Web, and Software Agents"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 4.2, Equations 6–8",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/2602.09856#S4.SS2",
+        "rationale": "For each executable candidate action, the model generates the next interface as structured HTML and renders it to a screenshot for one-step look-ahead and action selection."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3, Equation 1",
+        "function": "Encode",
+        "subcategory": "Token Embedding",
+        "url": "https://arxiv.org/html/2602.09856#S3",
+        "rationale": "The simulator uses a generated sequence of structured HTML tokens as an intermediate representation of the successor GUI, preserving explicit elements and layout dependencies for rendering."
       }
     ]
   },
@@ -10551,7 +10754,8 @@
         "url": "https://arxiv.org/abs/2611.24840",
         "rationale": "在既定自车动作下预测未来的语义分割图，并用替换动作和无动作输入对照来检验预测是否真正依赖动作。"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260206949": {
     "functions": [
@@ -10868,9 +11072,11 @@
   },
   "gong2026eartho1gridfreeobservationnativeatmospheric": {
     "functions": [
+      "Encode",
       "Envision"
     ],
     "subcategories": [
+      "Latent Code",
       "Forecasting"
     ],
     "domains": [
@@ -10902,6 +11108,22 @@
         "function": "Envision",
         "subcategory": "Forecasting",
         "domain": "Scientific Discovery and Engineering"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Sections 4.1–4.3 and Figure 1",
+        "function": "Encode",
+        "subcategory": "Latent Code",
+        "url": "https://arxiv.org/html/2605.06337#S4.SS2",
+        "rationale": "Modality-specific tokenization and masked autoencoding fuse ungridded satellite and in-situ observations into the shared Latent Observation Space. This continuous latent atmospheric state supports reconstruction, temporal prediction, and modality-specific decoding."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 4.3, Forecast module",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/html/2605.06337#S4.SS3",
+        "rationale": "A Transformer advances the shared latent atmospheric state through time and decodes future observation signals without requiring a gridded analysis as input."
       }
     ]
   },
@@ -11157,7 +11379,8 @@
         "url": "https://arxiv.org/abs/2611.14419",
         "rationale": "基准要求语言模型从自然语言场景推导部分可观测随机博弈，再检验所推导的规则和结构是否忠实于原问题。"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260316666": {
     "functions": [
@@ -11309,7 +11532,7 @@
       "Envision"
     ],
     "subcategories": [
-      "Simulation"
+      "Forecasting"
     ],
     "domains": [],
     "sections": [],
@@ -11317,21 +11540,21 @@
     "context": [],
     "evidence": [
       {
-        "source": "Survey database",
-        "location": "Reading-list classification",
-        "function": "Envision",
-        "subcategory": "Simulation",
-        "domain": "Scientific Discovery and Engineering"
-      },
-      {
         "source": "Primary paper review",
         "location": "Application task",
         "url": "https://arxiv.org/abs/2603.21315",
         "rationale": "FluidWorld uses a reaction–diffusion predictor, but its evaluation is unconditional video prediction on UCF-101 human-action clips.",
         "reassessed_domain": "Scientific Discovery and Engineering"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "UCF-101 ablation",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2603.21315",
+        "rationale": "Advances generic videos from observed history without an action query. The reaction-diffusion equations implement the predictor."
       }
-    ],
-    "cross_domain_topic": "Visual dynamics and video prediction"
+    ]
   },
   "arxiv260217259": {
     "functions": [
@@ -11406,7 +11629,8 @@
         "url": "https://arxiv.org/abs/2611.03690",
         "rationale": "用学到的托卡马克动力学训练 PPO 策略，再用参考求解器检验训练所得策略能否完成闭环控制。"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv250100296": {
     "functions": [
@@ -11632,7 +11856,8 @@
         "url": "https://arxiv.org/abs/2609.00048",
         "rationale": "GUI-CC 按动作连续推进生成界面，并让探测智能体在其中操作，检验模拟环境能否持续保留任务状态。"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260807619": {
     "functions": [
@@ -12001,8 +12226,7 @@
         "url": "https://arxiv.org/abs/2605.15960",
         "rationale": "理论分析比较候选策略在模型中和真实环境中的排序，给出规划者何时会选错及其安全规划长度的条件。"
       }
-    ],
-    "cross_domain_topic": "Model learning and planning"
+    ]
   },
   "arxiv261133764": {
     "functions": [
@@ -12753,8 +12977,17 @@
         "rationale": "LongWM-Bench revisits previously seen locations after long interactions to test memory, persistence and causal consistency in virtual worlds.",
         "domain": "Games and Virtual Environments",
         "application_topic": "8.4.3"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "LongWM-Bench task and metric",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/2611.36088v1",
+        "rationale": "Section 3 and Appendix D.1.3: elapsed-time-weighted feature similarity to the original view versus between later successive revisits. Does not directly verify 3D geometry."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "rahimi2026madmotionappearancedecoupling": {
     "functions": [
@@ -12830,7 +13063,8 @@
         "domain": "Robotics and Embodied AI",
         "application_topic": "8.1.1"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260618960": {
     "functions": [
@@ -13174,10 +13408,12 @@
   },
   "cao2026mobiledreamergenerativesketchworld": {
     "functions": [
-      "Encode"
+      "Encode",
+      "Envision"
     ],
     "subcategories": [
-      "Token Embedding"
+      "Token Embedding",
+      "Simulation"
     ],
     "domains": [
       "GUI, Web, and Software Agents"
@@ -13208,6 +13444,22 @@
         "function": "Encode",
         "subcategory": "Token Embedding",
         "domain": "GUI, Web, and Software Agents"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.2 and Figure 2",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/2601.04035#S3.SS2",
+        "rationale": "The textual sketch model predicts an element-level successor for each candidate GUI action. Predicted sketches are reused recursively as inputs to branch over multiple actions."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.1, Textual Sketch Representation",
+        "function": "Encode",
+        "subcategory": "Token Embedding",
+        "url": "https://arxiv.org/html/2601.04035#S3.SS1",
+        "rationale": "Each current GUI observation is encoded as a structured text sequence of visible element labels, internal text and bounding boxes. The predictor uses this token sequence as the present state."
       }
     ]
   },
@@ -13450,7 +13702,8 @@
         "domain": "Games and Virtual Environments",
         "application_topic": "8.4.1"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260220119": {
     "functions": [
@@ -13947,7 +14200,8 @@
         "url": "https://arxiv.org/abs/2608.13552",
         "rationale": "PlayWorld 让智能体在生成的游戏世界中追逐长时目标，用动作引起的变化和离开视野后的演化检验持续模拟。"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260103782": {
     "functions": [
@@ -14171,7 +14425,8 @@
         "domain": "Digital Twins, Smart Cities, and Built Environments",
         "application_topic": "8.6.2"
       }
-    ]
+    ],
+    "function_basis": "analysis"
   },
   "lewis2026reinforcement": {
     "functions": [
@@ -14640,8 +14895,17 @@
         "rationale": "ScratchWorld replays executable Scratch projects to check which state fields actually change after an action.",
         "domain": "GUI, Web, and Software Agents",
         "application_topic": "8.3.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "ScratchWorld task and metric",
+        "function": "Envision",
+        "subcategory": "Counterfactual",
+        "url": "https://arxiv.org/html/2606.31689v2",
+        "rationale": "Section 6: credit requires identifying a changed field and its value. Use no-op accuracy on empty deltas. The public benchmark audit dataset preceded the June 30 paper."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260219372": {
     "functions": [
@@ -15066,7 +15330,8 @@
         "domain": "Games and Virtual Environments",
         "application_topic": "8.4.1"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "luo2026worldmodelingphysiologicalsignals": {
     "functions": [
@@ -15206,7 +15471,8 @@
         "domain": "Scientific Discovery and Engineering",
         "application_topic": "8.5.3"
       }
-    ]
+    ],
+    "function_basis": "analysis"
   },
   "arxiv250701424": {
     "functions": [
@@ -15626,7 +15892,8 @@
         "domain": "Robotics and Embodied AI",
         "application_topic": "8.1.1"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260916644": {
     "functions": [
@@ -15886,7 +16153,8 @@
         "domain": "Robotics and Embodied AI",
         "application_topic": "8.1.3"
       }
-    ]
+    ],
+    "function_basis": "analysis"
   },
   "zhou2026world": {
     "functions": [
@@ -16320,7 +16588,8 @@
         "domain": "Robotics and Embodied AI",
         "application_topic": "robotics.scene-prediction"
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "arxiv260415483": {
     "functions": [
@@ -17271,7 +17540,8 @@
         "url": "https://github.com/facebookresearch/phyre",
         "rationale": "Agents rank candidate actions and solve held-out tasks in a 2D puzzle environment."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "yi2020clevrer": {
     "functions": [
@@ -17326,7 +17596,8 @@
         "url": "https://clevrer.csail.mit.edu/",
         "rationale": "Collision video questions probe temporal and causal physical reasoning."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "bear2021physion": {
     "functions": [
@@ -17371,14 +17642,15 @@
         "url": "https://physion-benchmark.github.io/",
         "rationale": "Simulated rigid and deformable objects support event-level tests of intuitive physics."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "huang2024vbench": {
     "functions": [
       "Envision"
     ],
     "subcategories": [
-      "Simulation"
+      "Forecasting"
     ],
     "domains": [],
     "sections": [
@@ -17398,14 +17670,14 @@
       },
       {
         "source": "Primary paper review",
-        "location": "Benchmark protocol",
+        "location": "Evaluation dimensions",
         "function": "Envision",
-        "subcategory": "Simulation",
-        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Huang_VBench_Comprehensive_Benchmark_Suite_for_Video_Generative_Models_CVPR_2024_paper.pdf",
-        "rationale": "Companion diagnostic for the visible output of video simulators. The original prompts score generated video, without testing action-conditioned transitions."
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2311.17982",
+        "rationale": "Provides a reference for temporal consistency and visual quality of generated videos. Scoring those proxies does not evaluate an action-to-state transition."
       }
     ],
-    "cross_domain_topic": "Visual dynamics and video prediction"
+    "function_basis": "benchmark"
   },
   "qin2025worldsimbench": {
     "functions": [
@@ -17470,7 +17742,8 @@
         "url": "https://iranqin.github.io/WorldSimBench.github.io/",
         "rationale": "In the open-ended game track, actions inferred from video plans are executed in a virtual environment."
       }
-    ]
+    ],
+    "function_basis": "benchmark"
   },
   "worldmodelbench2025": {
     "functions": [
@@ -17479,11 +17752,21 @@
     "subcategories": [
       "Forecasting"
     ],
-    "domains": [],
+    "domains": [
+      "Robotics and Embodied AI",
+      "Autonomous Driving and Transportation",
+      "Games and Virtual Environments",
+      "Scientific Discovery and Engineering"
+    ],
     "sections": [
       "9.3"
     ],
-    "application_topics": [],
+    "application_topics": [
+      "robotics.scene-prediction",
+      "8.2.2",
+      "8.4.2",
+      "science.physical-reasoning"
+    ],
     "context": [
       "Diagnostic study"
     ],
@@ -17502,8 +17785,1907 @@
         "subcategory": "Forecasting",
         "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4ec03ed08a3fcb59e1c815b5598beff1-Abstract-Datasets_and_Benchmarks_Track.html",
         "rationale": "Given a text prompt and optionally an initial image, the benchmark checks whether the depicted events follow the requested behavior and basic physical constraints."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.2, 350 conditioning pairs",
+        "url": "https://arxiv.org/html/2502.20694v1#S3.SS2",
+        "rationale": "The dataset has explicit robotics, driving, simulation gaming, and industrial groups. Graders score the visual plausibility of generated clips and their physical consistency.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "robotics.scene-prediction"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.2, 350 conditioning pairs",
+        "url": "https://arxiv.org/html/2502.20694v1#S3.SS2",
+        "rationale": "The dataset has explicit robotics, driving, simulation gaming, and industrial groups. Graders score the visual plausibility of generated clips and their physical consistency.",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.2, 350 conditioning pairs",
+        "url": "https://arxiv.org/html/2502.20694v1#S3.SS2",
+        "rationale": "The dataset has explicit robotics, driving, simulation gaming, and industrial groups. Graders score the visual plausibility of generated clips and their physical consistency.",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.2, 350 conditioning pairs",
+        "url": "https://arxiv.org/html/2502.20694v1#S3.SS2",
+        "rationale": "The dataset has explicit robotics, driving, simulation gaming, and industrial groups. Graders score the visual plausibility of generated clips and their physical consistency.",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "science.physical-reasoning"
       }
     ],
-    "cross_domain_topic": "Visual dynamics and video prediction"
+    "function_basis": "benchmark"
+  },
+  "survey260422748": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI",
+      "Autonomous Driving and Transportation",
+      "GUI, Web, and Software Agents",
+      "Games and Virtual Environments",
+      "Social, Economic, and Multi-Agent Worlds",
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "1"
+    ],
+    "application_topics": [
+      "8.1.1",
+      "8.2.3",
+      "8.3.3",
+      "8.4.2",
+      "8.7.3",
+      "8.5.4"
+    ],
+    "context": [
+      "Survey or perspective"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Evaluation principles",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2604.22748v1",
+        "rationale": "Surveys predictive, simulated, and self-revising regimes and proposes decision-centric evaluation principles across physical, digital, social, and scientific settings."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application regimes and Appendix C",
+        "url": "https://arxiv.org/html/2604.22748v1",
+        "rationale": "The paper synthesizes existing physical, digital, social, and scientific systems, including dedicated treatments of robots, driving, software agents, games, populations and science.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application regimes and Appendix C",
+        "url": "https://arxiv.org/html/2604.22748v1",
+        "rationale": "The paper synthesizes existing physical, digital, social, and scientific systems, including dedicated treatments of robots, driving, software agents, games, populations and science.",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application regimes and Appendix C",
+        "url": "https://arxiv.org/html/2604.22748v1",
+        "rationale": "The paper synthesizes existing physical, digital, social, and scientific systems, including dedicated treatments of robots, driving, software agents, games, populations and science.",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.3"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application regimes and Appendix C",
+        "url": "https://arxiv.org/html/2604.22748v1",
+        "rationale": "The paper synthesizes existing physical, digital, social, and scientific systems, including dedicated treatments of robots, driving, software agents, games, populations and science.",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application regimes and Appendix C",
+        "url": "https://arxiv.org/html/2604.22748v1",
+        "rationale": "The paper synthesizes existing physical, digital, social, and scientific systems, including dedicated treatments of robots, driving, software agents, games, populations and science.",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.3"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application regimes and Appendix C",
+        "url": "https://arxiv.org/html/2604.22748v1",
+        "rationale": "The paper synthesizes existing physical, digital, social, and scientific systems, including dedicated treatments of robots, driving, software agents, games, populations and science.",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.4"
+      }
+    ],
+    "function_basis": "analysis"
+  },
+  "balestriero2026counterfactualwm": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Counterfactual"
+    ],
+    "domains": [
+      "Robotics and Embodied AI",
+      "Scientific Discovery and Engineering",
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "5.1",
+      "5.4"
+    ],
+    "application_topics": [
+      "8.1.1",
+      "8.5.2",
+      "8.2.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Paired successor and hindsight experiments",
+        "function": "Envision",
+        "subcategory": "Counterfactual",
+        "url": "https://arxiv.org/abs/2611.24778v1",
+        "rationale": "Uses the factual successor and a change in action to predict alternate outcomes, with paired simulator data as the reference."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 4, physical simulators and hindsight planning",
+        "url": "https://arxiv.org/html/2611.24778v1#S4",
+        "rationale": "Uses paired action branches in HandReach, FetchReach, liquid transport and BlueROV2. Racetrack heading and lane offset are retained as diagnostic tests.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 4, physical simulators and hindsight planning",
+        "url": "https://arxiv.org/html/2611.24778v1#S4",
+        "rationale": "Uses paired action branches in HandReach, FetchReach, liquid transport and BlueROV2. Racetrack heading and lane offset are retained as diagnostic tests.",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 4, physical simulators and hindsight planning",
+        "url": "https://arxiv.org/html/2611.24778v1#S4",
+        "rationale": "Uses paired action branches in HandReach, FetchReach, liquid transport and BlueROV2. Racetrack heading and lane offset are retained as diagnostic tests.",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.1"
+      }
+    ]
+  },
+  "chen2026codewam": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.3"
+    ],
+    "application_topics": [
+      "8.2.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "NAVSIM and NAVHARD experiments",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2611.32483v1",
+        "rationale": "Combines executable ego motion with predicted visual consequences so the planner can compare candidate driving actions."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "NAVSIM and NAVHARD experiments",
+        "url": "https://arxiv.org/abs/2611.32483v1",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3"
+      }
+    ]
+  },
+  "mi2026economic": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting",
+      "Counterfactual"
+    ],
+    "domains": [
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
+    "sections": [
+      "8.7",
+      "8.7.3"
+    ],
+    "application_topics": [
+      "8.7.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Section 6, including Table 3",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/html/2611.32663v1#S6",
+        "rationale": "Links estimated household behavior with aggregate transitions. It checks observed forecasts and compares borrowing scenarios to a structural economic reference."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 6, including Table 3",
+        "function": "Envision",
+        "subcategory": "Counterfactual",
+        "url": "https://arxiv.org/html/2611.32663v1#S6",
+        "rationale": "Links estimated household behavior with aggregate transitions. It checks observed forecasts and compares borrowing scenarios to a structural economic reference."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 6, including Table 3",
+        "url": "https://arxiv.org/html/2611.32663v1#S6",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.3"
+      }
+    ]
+  },
+  "lee2026cia": {
+    "functions": [
+      "Encode"
+    ],
+    "subcategories": [
+      "Latent Code"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "4.5"
+    ],
+    "application_topics": [
+      "8.1.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Representation and planning experiments",
+        "function": "Encode",
+        "subcategory": "Latent Code",
+        "url": "https://arxiv.org/abs/2611.32776v1",
+        "rationale": "Contrastive action identification tests whether next-state latents preserve information relevant to goal-conditioned planning, including a frozen-feature probe in PushT."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Representation and planning experiments",
+        "url": "https://arxiv.org/abs/2611.32776v1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
+      }
+    ]
+  },
+  "tong2026playsmith": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Games and Virtual Environments"
+    ],
+    "sections": [
+      "8.4",
+      "8.4.1"
+    ],
+    "application_topics": [
+      "8.4.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Eight browser games",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2611.35702v1",
+        "rationale": "Uses an executable state predictor constructed from gameplay observations to simulate and rank candidate action sequences."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Eight browser games",
+        "url": "https://arxiv.org/abs/2611.35702v1",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.1"
+      }
+    ]
+  },
+  "mao2026worldmodelerrors": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Outer-Loop Self-Improvement"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.3"
+    ],
+    "application_topics": [
+      "8.3.3"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "WebShop training and selective execution checks",
+        "function": "Evaluate",
+        "subcategory": "Outer-Loop Self-Improvement",
+        "url": "https://arxiv.org/abs/2611.36982v1",
+        "rationale": "Measures which mismatches between simulated and executable outcomes reach the learning signal and tests correction through continued policy training."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "WebShop training and selective execution checks",
+        "url": "https://arxiv.org/abs/2611.36982v1",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.3"
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "zhao2026fane": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Games and Virtual Environments"
+    ],
+    "sections": [
+      "8.4",
+      "8.4.3"
+    ],
+    "application_topics": [
+      "8.4.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "DoomState experiments",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/abs/2611.37049v1",
+        "rationale": "Connects a learned state engine to video generation and measures action-induced rule-state changes on trained and entirely unseen maps."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "DoomState experiments",
+        "url": "https://arxiv.org/abs/2611.37049v1",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.3"
+      }
+    ]
+  },
+  "wu2026mwam": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "8.1",
+      "8.1.2"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "RoboTwin and robot experiments",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2611.37674v1",
+        "rationale": "Predicts dense future 3D motion as a training target for manipulation. At deployment, the policy outputs actions directly."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "RoboTwin and robot experiments",
+        "url": "https://arxiv.org/abs/2611.37674v1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2"
+      }
+    ]
+  },
+  "survey261141757": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3",
+      "9.3.1"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Benchmark and method"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Continuous Action Evaluation and results",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2611.41757v1",
+        "rationale": "Recovers continuous trajectories from rollout videos and measures path and velocity fidelity against reference demonstrations."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Continuous Action Evaluation and results",
+        "url": "https://arxiv.org/abs/2611.41757v1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2"
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "ning2026evogauss": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.1"
+    ],
+    "application_topics": [
+      "8.2.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Occ3D-nuScenes experiments",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2612.00716v1",
+        "rationale": "Predicts semantic scene occupancy and ego trajectories from recurrently evolved 3D Gaussians, checking geometry and forecast accuracy on recorded data."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Occ3D-nuScenes experiments",
+        "url": "https://arxiv.org/abs/2612.00716v1",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.1"
+      }
+    ]
+  },
+  "akbari2026contactwam": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "8.1",
+      "8.1.2"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Section 4, visuotactile benchmarks and physical insertion",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2612.01086v1",
+        "rationale": "Trains jointly on predicted visual, geometric, tactile and action sequences and measures the role of tactile information in physical manipulation."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 4, visuotactile benchmarks and physical insertion",
+        "url": "https://arxiv.org/abs/2612.01086v1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2"
+      }
+    ]
+  },
+  "survey261201237": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.1"
+    ],
+    "application_topics": [
+      "8.1.4"
+    ],
+    "context": [
+      "Benchmark and method"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Within-episode shift, planning and recovery results",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2612.01237v1",
+        "rationale": "Weights response hypotheses using recent prediction errors and compares action recovery with the model weights held fixed in simulated manipulation and navigation."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Within-episode shift, planning and recovery results",
+        "url": "https://arxiv.org/abs/2612.01237v1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.4"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "ShiftWM-Bench task and metric",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/html/2612.01237v1",
+        "rationale": "System success spans four tasks; selected controlled triggered handoff tests isolate recovery from reaching the trigger. Post-trigger claims apply only where measured."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "survey261201530": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.1"
+    ],
+    "application_topics": [
+      "8.1.4"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Section 3, Table 1",
+        "url": "https://arxiv.org/html/2612.01530v1#S3",
+        "rationale": "PushT, Reacher, Cube and TwoRoom test whether interaction history informs action-conditioned predictions after varied physical parameters or interaction rules.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.4"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Table 1 and Section 3.2",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/abs/2612.01530",
+        "rationale": "Holds future action sequences fixed and tests whether the dynamics model predicts the appropriate outcomes under different interaction histories."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "ContextWorld task and metric",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/2612.01530v1",
+        "rationale": "Section 3: future-selection accuracy and correct-history win rate on paired tasks, distinguished from unconditional predictive error."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "jiang2026ssilwam": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "8.1",
+      "8.1.3"
+    ],
+    "application_topics": [
+      "8.1.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Simulated manipulation experiments and readout probes",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/abs/2612.02020v1",
+        "rationale": "Learns future representations from video-only demonstrations and action readout from a smaller labeled subset."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Simulated manipulation experiments and readout probes",
+        "url": "https://arxiv.org/abs/2612.02020v1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.3"
+      }
+    ]
+  },
+  "xiao2026cohereworld": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Games and Virtual Environments"
+    ],
+    "sections": [
+      "5.3"
+    ],
+    "application_topics": [
+      "8.4.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "CohereBench branch and revisit tests",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/abs/2612.02452v1",
+        "rationale": "Uses camera actions to generate trajectories and tests whether observations remain spatially consistent across branches and return visits."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "CohereBench branch and revisit tests",
+        "url": "https://arxiv.org/abs/2612.02452v1",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.2"
+      }
+    ]
+  },
+  "hardygas2026observation": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "8.5",
+      "8.5.1"
+    ],
+    "application_topics": [
+      "8.5.1"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Sections 3 and 4",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/html/2612.02723v1#S3",
+        "rationale": "Checks simulated instrument measurements from 30-hour weather forecasts against observed measurements."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Sections 3 and 4",
+        "url": "https://arxiv.org/html/2612.02723v1#S3",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.1"
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "xie2026calico": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "9.2"
+    ],
+    "application_topics": [
+      "8.5.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Simulation, production-line and wind-farm data evaluations",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2612.03945v1",
+        "rationale": "Propagates uncertainty between frozen forecast components and compares risk and outcomes for selected plans."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Simulation, production-line and wind-farm data evaluations",
+        "url": "https://arxiv.org/abs/2612.03945v1",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.2"
+      }
+    ]
+  },
+  "li2026thermalwaam": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Digital Twins, Smart Cities, and Built Environments"
+    ],
+    "sections": [
+      "8.6",
+      "8.6.2"
+    ],
+    "application_topics": [
+      "8.6.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Sections 2 and 3, measured order completion",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/html/2612.04040v1#S3",
+        "rationale": "Uses a reduced physics model to compare deposition batches offline and adjusts the executed schedule with measured thermal feedback."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Sections 2 and 3, measured order completion",
+        "url": "https://arxiv.org/html/2612.04040v1#S3",
+        "domain": "Digital Twins, Smart Cities, and Built Environments",
+        "application_topic": "8.6.2"
+      }
+    ]
+  },
+  "wald2026competing": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Counterfactual"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "8.5",
+      "8.5.3"
+    ],
+    "application_topics": [
+      "8.5.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Section 6, simulator and retrospective prediction tests",
+        "function": "Envision",
+        "subcategory": "Counterfactual",
+        "url": "https://arxiv.org/html/2612.04199v1#S6",
+        "rationale": "Separates estimated effects of alternative intervention timing in simulation from risk prediction on retrospective hospital records."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 6, simulator and retrospective prediction tests",
+        "url": "https://arxiv.org/html/2612.04199v1#S6",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.3"
+      }
+    ]
+  },
+  "yang2026groundedpolicy": {
+    "functions": [
+      "Encode"
+    ],
+    "subcategories": [
+      "Feature Map"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.2"
+    ],
+    "application_topics": [
+      "8.3.2"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "CUASense and OSWorld-Verified experiments",
+        "function": "Encode",
+        "subcategory": "Feature Map",
+        "url": "https://arxiv.org/abs/2612.04357v1",
+        "rationale": "Tests whether the current screenshot contributes spatial interface information to the next action using matched visual states and interactive tasks."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "CUASense and OSWorld-Verified experiments",
+        "url": "https://arxiv.org/abs/2612.04357v1",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.2"
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "kaelbling1998planning": {
+    "functions": [
+      "Encode"
+    ],
+    "subcategories": [
+      "Latent Code"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "2.2"
+    ],
+    "application_topics": [
+      "8.1.1"
+    ],
+    "context": [
+      "Foundations and theory"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Section 4.3, belief-space control",
+        "function": "Encode",
+        "subcategory": "Latent Code",
+        "url": "https://doi.org/10.1016/S0004-3702(98)00023-X",
+        "rationale": "Belief-state sufficiency supplies a theoretical reference for what a learned representation may need to preserve under partial observability."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Sections 1, 5 and 7",
+        "url": "https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf",
+        "rationale": "The paper uses a robot hallway-navigation problem to motivate the formulation and reports a solution to an 89-state hallway instance. The worked policy example is the abstract Tiger problem.",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.1"
+      }
+    ]
+  },
+  "huang2026websimulated": {
+    "functions": [
+      "Evoke"
+    ],
+    "subcategories": [
+      "Reasoning"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "6.2"
+    ],
+    "application_topics": [
+      "8.3.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Structured reasoning and WebWorldBench evaluation",
+        "function": "Evoke",
+        "subcategory": "Reasoning",
+        "url": "https://aclanthology.org/2026.aacl-long.162.pdf",
+        "rationale": "Combines web evidence, spatial observations and intermediate plans to solve hierarchical reasoning tasks. The benchmark checks reasoning, geolocation and trip planning."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Structured reasoning and WebWorldBench evaluation",
+        "url": "https://aclanthology.org/2026.aacl-long.162.pdf",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.3"
+      }
+    ]
+  },
+  "mao2026w2p": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.2"
+    ],
+    "application_topics": [
+      "8.1.4"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Navigation and stopping evaluation",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/html/2612.03548v1#S4",
+        "rationale": "Uses instruction-conditioned task dynamics and scene evidence for candidate selection and stopping. R2R and REVERIE distinguish reaching the target region from successfully stopping there."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Navigation and stopping evaluation",
+        "url": "https://arxiv.org/html/2612.03548v1#S4",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.4"
+      }
+    ]
+  },
+  "platnick2026socialjepa": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
+    "sections": [
+      "8.7",
+      "8.7.2"
+    ],
+    "application_topics": [
+      "8.7.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "LID-Bench and oracle latent states",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/html/2612.01242v1#S4",
+        "rationale": "Compares latent and text-rendered predictions of social interaction dynamics against known states in a synthetic testbed."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "LID-Bench and oracle latent states",
+        "url": "https://arxiv.org/html/2612.01242v1#S4",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.2"
+      }
+    ]
+  },
+  "dosovitskiy2017carla": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.2.3"
+    ],
+    "context": [
+      "Benchmark environment"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.mlr.press/v78/dosovitskiy17a.html",
+        "rationale": "The driving simulator advances traffic and renders sensor observations after a vehicle control input. Task success and infractions compare driving policies.",
+        "context": [
+          "Benchmark environment"
+        ],
+        "function": "Envision",
+        "subcategory": "Simulation"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.mlr.press/v78/dosovitskiy17a.html",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3",
+        "rationale": "The driving simulator advances traffic and renders sensor observations after a vehicle control input. Task success and infractions compare driving policies."
+      }
+    ],
+    "function_basis": "environment"
+  },
+  "cobbe2020procgen": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Games and Virtual Environments"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.4.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.mlr.press/v119/cobbe20a.html",
+        "rationale": "Held-out procedurally generated levels test policy generalization. Normalized return summarizes behavior across games.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.mlr.press/v119/cobbe20a.html",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.2",
+        "rationale": "Held-out procedurally generated levels test policy generalization. Normalized return summarizes behavior across games."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Return on unseen levels",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/1912.01588",
+        "rationale": "Tests whether policy decisions remain effective on procedurally generated levels through normalized game return."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "vazquezcanteli2020citylearn": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Digital Twins, Smart Cities, and Built Environments"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.6.2"
+    ],
+    "context": [
+      "Benchmark environment"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://doi.org/10.1145/3408308.3431122",
+        "rationale": "The interactive building simulator computes district electricity demand after storage actions. Relative district costs evaluate the controller.",
+        "context": [
+          "Benchmark environment"
+        ],
+        "function": "Envision",
+        "subcategory": "Simulation"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://doi.org/10.1145/3408308.3431122",
+        "domain": "Digital Twins, Smart Cities, and Built Environments",
+        "application_topic": "8.6.2",
+        "rationale": "The interactive building simulator computes district electricity demand after storage actions. Relative district costs evaluate the controller."
+      }
+    ],
+    "function_basis": "environment"
+  },
+  "rasp2020weatherbench": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.5.1"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://doi.org/10.1029/2020MS002203",
+        "rationale": "The protocol compares predicted atmospheric fields with reanalysis at fixed lead times using latitude-weighted error.",
+        "context": [
+          "Diagnostic study"
+        ],
+        "function": "Envision",
+        "subcategory": "Forecasting"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://doi.org/10.1029/2020MS002203",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.1",
+        "rationale": "The protocol compares predicted atmospheric fields with reanalysis at fixed lead times using latitude-weighted error."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "karnchanachari2024nuplan": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.2.3"
+    ],
+    "context": [
+      "Benchmark environment"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://ieeexplore.ieee.org/document/10610077",
+        "rationale": "The closed-loop modes feed a planned trajectory back into a driving simulation. Progress, at-fault collisions and comfort evaluate the planner downstream.",
+        "context": [
+          "Benchmark environment"
+        ],
+        "function": "Envision",
+        "subcategory": "Simulation"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://ieeexplore.ieee.org/document/10610077",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3",
+        "rationale": "The closed-loop modes feed a planned trajectory back into a driving simulation. Progress, at-fault collisions and comfort evaluate the planner downstream."
+      }
+    ],
+    "function_basis": "environment"
+  },
+  "leibo2021meltingpot": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.7.1"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.mlr.press/v139/leibo21a.html",
+        "rationale": "Held-out agent populations change the social context and per-capita return measures how focal policies generalize.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.mlr.press/v139/leibo21a.html",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.1",
+        "rationale": "Held-out agent populations change the social context and per-capita return measures how focal policies generalize."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Scenario-defined focal group return",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2107.06857",
+        "rationale": "Uses goal or reward attainment with unfamiliar co-players to test social coordination decisions."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "mees2022calvin": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://ieeexplore.ieee.org/document/9788026",
+        "rationale": "The evaluator counts consecutive language instructions completed in a five-task sequence. That score does not identify the policy mechanism.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://ieeexplore.ieee.org/document/9788026",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "rationale": "The evaluator counts consecutive language instructions completed in a five-task sequence. That score does not identify the policy mechanism."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Language-conditioned task chains",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2112.03227",
+        "rationale": "Tests whether actions complete chained language-instructed manipulation tasks, with the number of consecutive completions as evidence."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "takamoto2022pdebench": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.5.1"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0a9747136d411fb83f0cf81820d44afb-Abstract-Datasets_and_Benchmarks.html",
+        "rationale": "Reference solutions at later times enable field-wise errors for prediction of physical dynamics, including normalized and boundary errors.",
+        "context": [
+          "Diagnostic study"
+        ],
+        "function": "Envision",
+        "subcategory": "Forecasting"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0a9747136d411fb83f0cf81820d44afb-Abstract-Datasets_and_Benchmarks.html",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.1",
+        "rationale": "Reference solutions at later times enable field-wise errors for prediction of physical dynamics, including normalized and boundary errors."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "liu2023libero": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Outer-Loop Self-Improvement"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html",
+        "rationale": "Success and backward transfer after sequential manipulation training test retention across tasks. The benchmark accepts several learning algorithms.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "rationale": "Success and backward transfer after sequential manipulation training test retention across tasks. The benchmark accepts several learning algorithms."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Lifelong knowledge-transfer protocol",
+        "function": "Evaluate",
+        "subcategory": "Outer-Loop Self-Improvement",
+        "url": "https://arxiv.org/abs/2306.03310",
+        "rationale": "Measures the improvement, retention and transfer of policies across a sequence of tasks after learning each task."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "zhou2024webarena": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.3.3"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/4410c0711e9154a7a2d26f9b3816d1ef-Abstract-Conference.html",
+        "rationale": "Functional evaluators check that an agent achieved its objective on an operating website. The outcome is a downstream task score.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/4410c0711e9154a7a2d26f9b3816d1ef-Abstract-Conference.html",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.3",
+        "rationale": "Functional evaluators check that an agent achieved its objective on an operating website. The outcome is a downstream task score."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Task-specific execution evaluators",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2307.13854",
+        "rationale": "Tests the effects of agent decisions against task-specific predicates in executable benchmark websites."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "zhou2024sotopia": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.7.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b3075b88e583a0e98d8b24338a613060-Abstract-Conference.html",
+        "rationale": "Social dialogue episodes with assigned goals are scored along several dimensions, including goal completion and relationships.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/b3075b88e583a0e98d8b24338a613060-Abstract-Conference.html",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.2",
+        "rationale": "Social dialogue episodes with assigned goals are scored along several dimensions, including goal completion and relationships."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Interaction and goal attainment",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2310.11667",
+        "rationale": "Uses conversational episodes to assess social goal attainment alongside relationship and other behavior measures."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "xie2024osworld": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.3.3"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
+        "rationale": "Execution-based checks measure completion of desktop tasks in real computer environments.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.3",
+        "rationale": "Execution-based checks measure completion of desktop tasks in real computer environments."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Execution-based outcome checks",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2404.07972",
+        "rationale": "Tests whether computer-use decisions complete desktop tasks by checking post-execution application or system state."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "mu2025robotwin": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Mu_RoboTwin_Dual-Arm_Robot_Benchmark_with_Generative_Digital_Twins_CVPR_2025_paper.html",
+        "rationale": "Bimanual manipulation tasks evaluate task success across object and scene configurations.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Mu_RoboTwin_Dual-Arm_Robot_Benchmark_with_Generative_Digital_Twins_CVPR_2025_paper.html",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "rationale": "Bimanual manipulation tasks evaluate task success across object and scene configurations."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Simulated and physical bimanual task evaluation",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2504.13059",
+        "rationale": "Tests whether bimanual policy action sequences complete specified manipulation goals."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "chen2026robotwin2": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://proceedings.mlr.press/v306/chen26j.html",
+        "rationale": "Clean and randomized conditions test how manipulation policies perform as scene and task factors vary.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://proceedings.mlr.press/v306/chen26j.html",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "rationale": "Clean and randomized conditions test how manipulation policies perform as scene and task factors vary."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Bimanual tasks under domain randomization",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2506.18088",
+        "rationale": "Measures completion of manipulation tasks within the generated bimanual environments and under varied conditions."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "chen2026robodojo": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Downstream task benchmark"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Environment, task and evaluation protocol",
+        "url": "https://arxiv.org/abs/2607.04434",
+        "rationale": "Simulation and physical manipulation trials report progress alongside completion, distinguishing partial execution from success.",
+        "context": [
+          "Downstream task benchmark"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark application",
+        "url": "https://arxiv.org/abs/2607.04434",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "rationale": "Simulation and physical manipulation trials report progress alongside completion, distinguishing partial execution from success."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Simulated and physical trial outcomes",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/abs/2607.04434",
+        "rationale": "Measures the task success and robustness of manipulation policies across simulation and physical test trials."
+      }
+    ],
+    "function_basis": "benchmark"
+  },
+  "cadene2026lerobot": {
+    "functions": [],
+    "subcategories": [],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Evaluation software"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Library and evaluation documentation",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c702175bc31584c52c28cc20731db371-Abstract-Conference.html",
+        "rationale": "The software supplies robot-learning data, policy training and execution tools. The RoboTwin adapter exposes evaluation conditions and episode settings.",
+        "context": [
+          "Evaluation software"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Evaluation adapter",
+        "url": "https://huggingface.co/docs/lerobot/en/robotwin",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "rationale": "The software supplies robot-learning data, policy training and execution tools. The RoboTwin adapter exposes evaluation conditions and episode settings."
+      }
+    ],
+    "function_basis": "software"
+  },
+  "ahmed2021causalworld": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3.1"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Benchmark environment"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "CausalWorld task and metric",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://openreview.net/pdf?id=SK7A5pdrgov",
+        "rationale": "Sections 2, 3: 12 intervention protocols and mean final fractional success over 200 simulated episodes."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "CausalWorld benchmark task",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "url": "https://openreview.net/pdf?id=SK7A5pdrgov",
+        "rationale": "Robotics · in simulation the authors vary object or scene properties and measure final target-shape occupancy. This tests transfer under controlled changes."
+      }
+    ],
+    "function_basis": "environment"
+  },
+  "quevedo2026worldgym": {
+    "functions": [
+      "Envision",
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Simulation",
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3.1"
+    ],
+    "application_topics": [
+      "8.1.3"
+    ],
+    "context": [
+      "Benchmark and method"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "WorldGym task and metric",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://arxiv.org/html/2506.00613v3",
+        "rationale": "Section 4.1: Pearson correlation of simulated and real policy success. Section 4.2 additionally tests rankings across training variants."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "WorldGym task and metric",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://arxiv.org/html/2506.00613v3",
+        "rationale": "Section 4.1: Pearson correlation of simulated and real policy success. Section 4.2 additionally tests rankings across training variants."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "WorldGym benchmark task",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.3",
+        "url": "https://arxiv.org/html/2506.00613v3",
+        "rationale": "Robotics · policy-conditioned video rollouts use a learned reward. Per-policy, per-task success rates are compared with real trials."
+      }
+    ],
+    "function_basis": "environment"
+  },
+  "chu2026worldphy": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "9.3",
+      "9.3.1"
+    ],
+    "application_topics": [
+      "8.1.2"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Sections 3.1–3.2 and Appendix C",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://arxiv.org/html/2611.34130v2",
+        "rationale": "The benchmark measures the physical plausibility of video continuations from an initial robot image and a natural-language instruction. A scorer trained on human ratings assesses six physical dimensions and separately scores instruction following. The benchmark neither compares candidate control sequences nor measures physical robot task success."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Section 3.1.1",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "url": "https://arxiv.org/html/2611.34130v2#S3.SS1.SSS1",
+        "rationale": "The 300 initial-image and instruction pairs cover multiple viewpoints, end-effectors, and robotics manipulation tasks including grasping, stacking, and cloth folding."
+      }
+    ],
+    "function_basis": "benchmark"
   }
 }

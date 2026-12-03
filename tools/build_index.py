@@ -155,20 +155,33 @@ def function_links(c, prefix="", function=None):
             for leaf in c["subcategories"] if leaf in FUNCTIONS[f][2]]
 
 
+FUNCTION_BASES = {
+    "benchmark": "Measured capability",
+    "environment": "Benchmark task interface",
+    "analysis": "Function discussed",
+    "software": "Supporting software",
+}
+
+
+def reading_roles(classification):
+    roles = list(classification["context"])
+    basis = classification.get("function_basis")
+    if basis:
+        roles.append(FUNCTION_BASES[basis])
+    return roles
+
+
 def application_links(c, prefix=""):
     links = []
     for section, domain in enumerate(DOMAINS, 1):
         for key, task in domain_tasks(section, domain).items():
             if key in c["application_topics"]:
                 links.append(f"[{task}]({prefix}domains/{DOMAINS[domain][0]}.md#{slug(task)})")
-    if c.get("cross_domain_topic"):
-        name = c["cross_domain_topic"]
-        links.append(f"[{name}]({prefix}README.md#{slug(name)})")
     return links
 
 
 def rows(papers, classes, view, function=None):
-    column = {"function": "Application task / cross-domain topic", "domain": "4E subcategory", "task": "4E subcategory", "all": "4E subcategory / application task"}[view]
+    column = {"function": "Application task", "domain": "4E subcategory", "task": "4E subcategory", "all": "4E subcategory / application task"}[view]
     lines = [f"| First public | Paper | {column} |", "|---|---|---|"]
     for p in sorted_papers(papers):
         c = classes[p["id"]]
@@ -180,13 +193,14 @@ def rows(papers, classes, view, function=None):
             if view == "all":
                 tags += application_links(c)
         link = paper_link(p)
-        if c["context"]:
-            link += " · " + join_labels(c["context"])
+        roles = reading_roles(c)
+        if roles:
+            link += " · " + join_labels(roles)
         if view == "all" and p.get("alternate_titles"):
             link += "<br>Earlier title: " + join_labels(p["alternate_titles"])
         if view == "all" and p.get("publication_title"):
             link += "<br>Venue lists “" + cell(p["publication_title"]) + "”"
-        lines.append(f"| {public_month(p)} | {link} | {' · '.join(tags) or '—'} |")
+        lines.append(f"| {public_month(p)} | {link} | {' · '.join(tags)} |")
     return "\n".join(lines)
 
 
@@ -198,7 +212,7 @@ def homepage_table(papers, classes):
             family, given = author.split(", ")
             author = f"{given} {family}"
         title = paper_link(paper)
-        roles = classes[paper["id"]]["context"]
+        roles = reading_roles(classes[paper["id"]])
         if roles:
             title += " · " + join_labels(roles)
         date = f"[{public_month(paper)}]({paper['first_public_source']})"
@@ -225,14 +239,23 @@ def build():
     papers = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
     classes = json.loads((ROOT / "data/classifications.json").read_text(encoding="utf-8"))
     assert len(papers) == len(classes) and {p["id"] for p in papers} == set(classes)
+    papers_by_id = {p["id"]: p for p in papers}
     for key, item in classes.items():
         functions, domains = item["functions"], item["domains"]
         leaves, topics = set(item["subcategories"]), set(item["application_topics"])
-        assert functions and set(functions) <= FUNCTIONS.keys(), (key, functions)
+        basis = item.get("function_basis")
+        assert basis is None or basis in FUNCTION_BASES, (key, basis)
+        assert set(functions) <= FUNCTIONS.keys(), (key, functions)
+        if not functions:
+            assert basis == "software" and papers_by_id[key].get("evaluation_resource"), key
+        else:
+            assert basis != "software", key
         assert all(leaves.intersection(FUNCTIONS[f][2]) for f in functions), (key, functions, leaves)
         assert leaves <= {s for f in functions for s in FUNCTIONS[f][2]}, (key, leaves)
         assert set(domains) <= DOMAINS.keys(), (key, domains)
-        assert bool(domains) != bool(item.get("cross_domain_topic")), (key, domains)
+        assert "cross_domain_topic" not in item, key
+        evidenced = {(e.get("function"), e.get("subcategory")) for e in item["evidence"]}
+        assert all((function, leaf) in evidenced for function in functions for leaf in leaves if leaf in FUNCTIONS[function][2]), key
         allowed = [domain_tasks(n, d) for n, d in enumerate(DOMAINS, 1) if d in domains]
         assert all(topics.intersection(group) for group in allowed), (key, topics, domains)
         assert topics <= {k for group in allowed for k in group}, (key, topics)
@@ -266,12 +289,6 @@ def build():
         matrix.append("| " + " | ".join(row) + " |")
         write(target, parts)
 
-    cross_domain = [p for p in papers if not classes[p["id"]]["domains"]]
-    if cross_domain:
-        applications += ["### Cross-domain reading", "这些论文研究跨领域的共同问题，可按下列主题查找。"]
-        for name in sorted({classes[p["id"]]["cross_domain_topic"] for p in cross_domain}):
-            group = [p for p in cross_domain if classes[p["id"]]["cross_domain_topic"] == name]
-            applications += [f"#### {name}", homepage_table(group, classes)]
     navigation = ["| 4E function | Guiding question | Subcategories / 子类 |", "|---|---|---|"]
     taxonomy = ["## 4E Taxonomy"]
     for func, (zh, question, leaves) in FUNCTIONS.items():
@@ -330,14 +347,14 @@ def build():
         "# World Models for Decision-Making: A Cross-Domain Survey",
         f"**{len(papers)} papers · 4 functions · 11 subcategories · 7 application domains**",
         "一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。",
-        "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [研究路线图](ROADMAP.md) · [去重总目录](CATALOG.md)",
+        "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [研究路线图](ROADMAP.md) · [去重总目录](CATALOG.md) · [学术插图 · Figures](figures/README.md)",
         "## Contents",
         "点击功能、子类或领域名称可跳到对应清单。各组按论文首次公开年月从早到晚排列，同月按题名字母顺序排列。点击日期可核对来源，点击题名可阅读原文。",
         "\n".join(navigation),
         "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
-        "[背景与评测论文](CONTEXT.md) · [跨领域阅读](#cross-domain-reading) · [通用评测基准](#general-benchmarks)",
-        "方法论文按采用的机制归类，综述和诊断研究按其讨论或检验的机制归类，题名后标明阅读角色。应用任务沿用第 8 章的小节；补充主题单独注明。各组也收录来自调研底稿的相关论文。",
+        "[背景与评测论文](CONTEXT.md) · [评测基准与工具](#evaluation-benchmarks)",
+        "方法论文的 4E 标签对应其机制。基准标签对应测量能力或提供的交互接口，综述标签对应其讨论的功能，工具标明支持用途。应用任务沿用第 8 章的小节，补充主题单独注明。各组也收录来自调研底稿的相关论文。",
         f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，综述路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
         f"**发表记录（2026-12-03）**　{venue_counts['documented']} 篇有可追溯的会刊、会议日程或书目记录，{venue_counts['author_reported']} 篇采用作者披露的会场信息，{venue_counts['preprint_record']} 篇目前仅核实到预印本。点击会刊名可查看依据。",
         "**首次公开年月**　同一工作的预印本、公开审稿稿件、作者公开的技术报告和正式论文合并计数，取可核实的最早公开时间。arXiv 采用 v1 提交年月。会刊栏单列正式发表或接收年份。Workshop 和 Findings 单独标明。",
@@ -351,15 +368,23 @@ def build():
         "Edit the paper and classification records in `data/` to update the reading lists. Additional application benchmarks and evaluation software are in [the benchmark supplement](data/benchmark_supplement.json). Rebuild with `python tools/build_index.py`.",
     ]
     supplement = json.loads((ROOT / "data/benchmark_supplement.json").read_text(encoding="utf-8"))
+    indexed_resources = {p.get("evaluation_resource"): p for p in papers if p.get("evaluation_resource")}
+    indexed_titles = {p["title"].casefold() for p in papers}
+    supplement_by_label = {b["label"]: b for b in supplement["benchmarks"]}
     benchmark_rows = []
     for p in papers:
         if not p.get("benchmark"):
             continue
         b = p["benchmark"]
+        if b["label"] in supplement_by_label:
+            named = supplement_by_label[b["label"]]
+            assert named["paper_url"] in (p["url"], p.get("publication_url")), b["label"]
+            continue
         name = f"[{cell(b['label'])}]({b['project_url']}) · {paper_link(p)}"
         benchmark_rows.append((public_month(p), b["label"], p["first_public_source"],
                                name, b["task"], b["metric"], b["caveat"]))
     for b in supplement["benchmarks"]:
+        assert b["title"].casefold() in indexed_titles, b["label"]
         label = cell(b["label"])
         if b.get("project_url"):
             label = f"[{label}]({b['project_url']})"
@@ -375,11 +400,12 @@ def build():
     for month, label, source, name, task, metric, scope in sorted(benchmark_rows):
         table.append(f"| [{month}]({source}) | {name} | {cell(task)} | {cell(metric)} | {cell(scope)} |")
     benchmarks = [
-        "## General benchmarks",
-        f"第 9.3 节列出 {len(benchmark_rows)} 项评测，涵盖通用世界模型任务和七个应用领域。日期链接指向相应版本最早可核实的论文、公告或数据发布。正式发表记录见论文链接。",
+        "## Evaluation benchmarks",
+        f"此处收录 {len(benchmark_rows)} 项评测。日期链接指向相应版本最早可核实的论文、公告、模型或数据发布。正式发表记录见论文链接。",
         "\n".join(table), "### Evaluation software",
     ]
     for tool in supplement["tools"]:
+        assert tool["label"] in indexed_resources, tool["label"]
         benchmarks.append(f"**{cell(tool['label'])}** · {tool['description']} "
                           f"[{cell(tool['paper'])} ({cell(tool['venue'])})]({tool['publication_url']}) · "
                           f"[Evaluation guide]({tool['docs']})")
