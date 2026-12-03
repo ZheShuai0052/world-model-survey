@@ -62,6 +62,10 @@ TASKS = {
     "8.7.1": "Cooperative control and partially observed games",
     "8.7.2": "Others’ states and social interaction",
     "8.7.3": "Population response and social mechanisms",
+    "digital-twins.object-scene": "Interactive object and scene twins",
+    "robotics.scene-prediction": "Scene prediction and robot simulation",
+    "science.physical-reasoning": "Visual reasoning about physical systems",
+    "science.earth-observation": "Spatial inference from Earth observations",
 }
 
 
@@ -98,6 +102,11 @@ def sorted_papers(papers):
     return sorted(papers, key=lambda p: (p["year"] is None, p["year"] or 0, p["title"].casefold()))
 
 
+def domain_tasks(section, domain):
+    prefixes = (f"8.{section}.", DOMAINS[domain][0] + ".")
+    return {key: title for key, title in TASKS.items() if key.startswith(prefixes)}
+
+
 def join_labels(items):
     return " · ".join(map(cell, items)) or "—"
 
@@ -124,19 +133,36 @@ def venue_link(paper):
     return f"[{cell(venue)}]({source})" if source else cell(venue)
 
 
+def function_links(c, prefix="", function=None):
+    return [f"[{f} · {leaf}]({prefix}taxonomy/{slug(f)}.md#{slug(leaf)})"
+            for f in ([function] if function else c["functions"])
+            for leaf in c["subcategories"] if leaf in FUNCTIONS[f][2]]
+
+
+def application_links(c, prefix=""):
+    links = []
+    for section, domain in enumerate(DOMAINS, 1):
+        for key, task in domain_tasks(section, domain).items():
+            if key in c["application_topics"]:
+                links.append(f"[{task}]({prefix}domains/{DOMAINS[domain][0]}.md#{slug(task)})")
+    if c.get("cross_domain_topic"):
+        name = c["cross_domain_topic"]
+        links.append(f"[{name}]({prefix}README.md#{slug(name)})")
+    return links
+
+
 def rows(papers, classes, view, function=None):
-    column = {"function": "Application domain", "domain": "Subcategory", "all": "4E function / domain"}[view]
+    column = {"function": "Application task / cross-domain topic", "domain": "4E subcategory", "task": "4E subcategory", "all": "4E subcategory / application task"}[view]
     lines = [f"| Year | Paper | {column} |", "|---|---|---|"]
     for p in sorted_papers(papers):
         c = classes[p["id"]]
         if view == "function":
-            tags = [f"[{name}](../domains/{DOMAINS[name][0]}.md)" for name in c["domains"]]
-        elif view == "domain":
-            leaves = FUNCTIONS[function][2] if function else {}
-            tags = [f"[{name}](../taxonomy/{slug(function)}.md#{slug(name)})" for name in c["subcategories"] if name in leaves]
+            tags = application_links(c, "../")
         else:
-            tags = [f"[{f}](taxonomy/{slug(f)}.md)" for f in c["functions"]]
-            tags += [f"[{name}](domains/{DOMAINS[name][0]}.md)" for name in c["domains"]]
+            prefix = "" if view == "all" else "../"
+            tags = function_links(c, prefix, function)
+            if view == "all":
+                tags += application_links(c)
         link = paper_link(p)
         if c["context"]:
             link += " · " + join_labels(c["context"])
@@ -148,25 +174,51 @@ def rows(papers, classes, view, function=None):
     return "\n".join(lines)
 
 
-def homepage_table(papers):
+def homepage_table(papers, classes):
     lines = ["| Year | Paper | First author | Venue / source |", "|---|---|---|---|"]
     for paper in sorted_papers(papers):
         author = next(iter(paper["authors"]), "—")
         if author.count(", ") == 1:
             family, given = author.split(", ")
             author = f"{given} {family}"
-        lines.append(f"| {paper['year'] or '—'} | {paper_link(paper)} | {cell(author)} | {venue_link(paper)} |")
+        title = paper_link(paper)
+        roles = classes[paper["id"]]["context"]
+        if roles:
+            title += " · " + join_labels(roles)
+        lines.append(f"| {paper['year'] or '—'} | {title} | {cell(author)} | {venue_link(paper)} |")
     return "\n".join(lines)
+
+
+def paper_review_notes(papers, classes, function):
+    lines = ["| Paper | Subcategory | 归类依据 · Rationale |", "|---|---|---|"]
+    for paper in sorted_papers(papers):
+        for evidence in classes[paper["id"]]["evidence"]:
+            if evidence.get("function") != function or not evidence.get("rationale"):
+                continue
+            leaf = evidence["subcategory"]
+            source = f"[{cell(evidence['location'])}]({evidence['url']})"
+            lines.append(
+                f"| {paper_link(paper)} | [{leaf}](#{slug(leaf)}) | "
+                f"{cell(evidence['rationale'])} {source} |"
+            )
+    return "\n".join(lines) if len(lines) > 2 else None
 
 
 def build():
     papers = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
     classes = json.loads((ROOT / "data/classifications.json").read_text(encoding="utf-8"))
     assert len(papers) == len(classes) and {p["id"] for p in papers} == set(classes)
-    for item in classes.values():
-        assert set(item["functions"]) <= FUNCTIONS.keys()
-        assert set(item["domains"]) <= DOMAINS.keys()
-        assert set(item["subcategories"]) <= {s for f in item["functions"] for s in FUNCTIONS[f][2]}
+    for key, item in classes.items():
+        functions, domains = item["functions"], item["domains"]
+        leaves, topics = set(item["subcategories"]), set(item["application_topics"])
+        assert functions and set(functions) <= FUNCTIONS.keys(), (key, functions)
+        assert all(leaves.intersection(FUNCTIONS[f][2]) for f in functions), (key, functions, leaves)
+        assert leaves <= {s for f in functions for s in FUNCTIONS[f][2]}, (key, leaves)
+        assert set(domains) <= DOMAINS.keys(), (key, domains)
+        assert bool(domains) != bool(item.get("cross_domain_topic")), (key, domains)
+        allowed = [domain_tasks(n, d) for n, d in enumerate(DOMAINS, 1) if d in domains]
+        assert all(topics.intersection(group) for group in allowed), (key, topics, domains)
+        assert topics <= {k for group in allowed for k in group}, (key, topics)
     def select(group, tag, candidates=papers):
         return [p for p in candidates if tag in classes[p["id"]][group]]
 
@@ -177,26 +229,15 @@ def build():
         selected = select("domains", domain)
         target = f"domains/{path}.md"
         applications += [f"### {domain}", f"**{zh}** · {len(selected)} works. {desc} [Browse this domain by 4E]({target})."]
-        topic_papers = set()
-        parts = [f"# {domain} · {zh}", home, desc, f"{len(selected)} distinct works. Each heading gathers papers associated with that function. A paper can appear under several headings."]
-        tasks = ["| Survey section | Task | Papers discussed |", "|---|---|---|"]
-        for number, task in TASKS.items():
-            if not number.startswith(f"8.{section}."):
-                continue
+        parts = [f"# {domain} · {zh}", home, desc, f"{len(selected)} distinct works. Browse by application task or 4E function."]
+        task_sections = []
+        for number, task in domain_tasks(section, domain).items():
             works = select("application_topics", number, selected)
             if works:
-                applications += [f"#### {task}", f"Survey §{number}", homepage_table(works)]
-                topic_papers.update(p["id"] for p in works)
-                links = []
-                for p in sorted_papers(works):
-                    label = p["roadmap"][0]["label"] if p["roadmap"] else p["title"]
-                    links.append(f"[{cell(label)}]({p['url']})")
-                tasks.append(f"| §{number} | {task} | {' · '.join(links)} |")
-        if len(tasks) > 2:
-            parts += ["## 本领域的研究任务 · Tasks in the survey", "\n".join(tasks)]
-        further = [p for p in selected if p["id"] not in topic_papers]
-        if further:
-            applications += ["#### More papers in this domain", homepage_table(further)]
+                scope = f"Task from survey §{number}" if number.startswith("8.") else "Additional reading topic"
+                applications += [f"#### {task}", scope, homepage_table(works, classes)]
+                task_sections += [f"## {task}", scope, rows(works, classes, "task")]
+        parts += task_sections
         applications.append("[↑ 返回目录 · Contents](#contents)")
         row = [f"[{domain} · {zh}](#{slug(domain)})"]
         for func in FUNCTIONS:
@@ -204,16 +245,16 @@ def build():
             row.append(f"[{len(subset)}]({target}#{slug(func)})" if subset else "0")
             if subset:
                 parts += ["## " + func, rows(subset, classes, "domain", function=func)]
-        other = [p for p in selected if not classes[p["id"]]["functions"]]
-        if other:
-            parts += ["## Additional domain reading", "These works have a domain assignment only.", rows(other, classes, "domain")]
         row.append(str(len(selected)))
         matrix.append("| " + " | ".join(row) + " |")
         write(target, parts)
 
     cross_domain = [p for p in papers if not classes[p["id"]]["domains"]]
     if cross_domain:
-        applications += ["### Cross-domain reading", "这些论文讨论通用原理、表征或评测，综述未指定单一应用领域。", homepage_table(cross_domain)]
+        applications += ["### Cross-domain reading", "这些论文研究跨领域的共同问题，可按下列主题查找。"]
+        for name in sorted({classes[p["id"]]["cross_domain_topic"] for p in cross_domain}):
+            group = [p for p in cross_domain if classes[p["id"]]["cross_domain_topic"] == name]
+            applications += [f"#### {name}", homepage_table(group, classes)]
     navigation = ["| 4E function | Guiding question | Subcategories / 子类 |", "|---|---|---|"]
     taxonomy = ["## 4E Taxonomy"]
     for func, (zh, question, leaves) in FUNCTIONS.items():
@@ -226,19 +267,15 @@ def build():
         for leaf, blurb in leaves.items():
             subset = select("subcategories", leaf, selected)
             parts += [f"## {leaf}", blurb, rows(subset, classes, "function")]
-            taxonomy += [f"#### {leaf}", blurb, homepage_table(subset)]
-        other = [p for p in selected if not set(classes[p["id"]]["subcategories"]).intersection(leaves)]
-        if other:
-            parts += ["## Function-level reading", "The classification evidence places these works at the function level.", rows(other, classes, "function")]
-            taxonomy += [f"#### Other {func} papers", "综述将以下工作归入本功能，未进一步指定子类。", homepage_table(other)]
+            taxonomy += [f"#### {leaf}", blurb, homepage_table(subset, classes)]
+        review = paper_review_notes(selected, classes, func)
+        if review:
+            parts += ["## Classification notes", review]
+            taxonomy.append(f"[逐篇归类依据 · Classification notes]({path}#classification-notes)")
         taxonomy.append("[↑ 返回目录 · Contents](#contents)")
         write(path, parts)
         links = [f"[{name}](#{slug(name)})" for name in leaves]
         navigation.append(f"| [{func} · {zh}](#{slug(func)}) | {question} | {' · '.join(links)} |")
-
-    contextual = [p for p in papers if not classes[p["id"]]["functions"]]
-    if contextual:
-        taxonomy += ["### Background and evaluation", "这里收录提供理论基础、领域综述或诊断评测的工作。", homepage_table(contextual)]
 
     coverage = Counter(source_group(p) for p in papers)
     venue_counts = Counter(p.get("venue_status") for p in papers)
@@ -265,9 +302,10 @@ def build():
     roadmap = ["# 研究路线图 · Survey roadmap", "[首页 · Home](README.md) · [全部文献 · Complete catalog](CATALOG.md)",
                "The roadmap groups methods by their principal role and first-public date. The six companion diagnostic studies examine where the evidence for a model’s decision value holds. I-JEPA and V-JEPA are representation-learning precursors."]
     for track, group in tracks.items():
-        lines = ["| First public / release | Figure label | Paper |", "|---|---|---|"]
+        lines = ["| First public / release | Figure label | Paper | 4E subcategory |", "|---|---|---|---|"]
         for item, p in sorted(group, key=lambda pair: pair[0]["date"]):
-            lines.append(f"| {cell(item['date'])} | {cell(item['label'])} | [{cell(p['title'])}]({item['url']}) |")
+            tags = function_links(classes[p["id"]], function=track if track in FUNCTIONS else None)
+            lines.append(f"| {cell(item['date'])} | {cell(item['label'])} | [{cell(p['title'])}]({item['url']}) | {' · '.join(tags)} |")
         roadmap += [f"## {track}", "\n".join(lines)]
     write("ROADMAP.md", roadmap)
 
@@ -281,7 +319,8 @@ def build():
         "\n".join(navigation),
         "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
-        "[背景与评测论文](#background-and-evaluation) · [跨领域阅读](#cross-domain-reading)",
+        "[背景与评测论文](CONTEXT.md) · [跨领域阅读](#cross-domain-reading)",
+        "方法论文按采用的机制归类，综述和诊断研究按其讨论或检验的机制归类，题名后标明阅读角色。应用任务沿用第 8 章的小节；补充主题单独注明。各组也收录来自调研底稿的相关论文。",
         f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，综述路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
         f"**发表记录（2026-12-03）**　{venue_counts['documented']} 篇有可追溯的会刊、会议日程或书目记录，{venue_counts['author_reported']} 篇采用作者披露的会场信息，{venue_counts['preprint_record']} 篇目前仅核实到预印本。点击会刊名可查看依据。",
         "**年份**　会议采用举办年份，期刊采用所引正式版本的年份。只有作者接收公告时采用已知的会议或接收年份。只有预印本记录时采用首次公开年份。已接收但会议尚在未来年份的条目采用首次公开年份，并在会名旁注明届次。Workshop 和 Findings 单独标明。",

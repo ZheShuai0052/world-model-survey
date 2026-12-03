@@ -4,69 +4,96 @@
 
 From inferring another agent’s state to simulating the response of a population.
 
-18 distinct works. Each heading gathers papers associated with that function. A paper can appear under several headings.
+19 distinct works. Browse by application task or 4E function.
 
-## 本领域的研究任务 · Tasks in the survey
+## Cooperative control and partially observed games
 
-| Survey section | Task | Papers discussed |
+Task from survey §8.7.1
+
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| §8.7.1 | Cooperative control and partially observed games | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) · [PIANIST: Learning Partially Observable World Models with LLMs for Multi-Agent Decision Making](https://arxiv.org/abs/2411.15998) · [GAWM: Global-Aware World Model for Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2501.10116) · [Djaffal et al.](https://arxiv.org/abs/2611.14419) |
-| §8.7.2 | Others’ states and social interaction | [MetaMind](https://arxiv.org/abs/2603.00808) · [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) · [Social World Models](https://arxiv.org/abs/2509.00559) |
-| §8.7.3 | Population response and social mechanisms | [SWM-AP](https://arxiv.org/abs/2510.19270) · [SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users](https://arxiv.org/abs/2504.10157) |
+| 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2023 | [Understanding the World to Solve Social Dilemmas Using Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2305.11358) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2024 | [Co-Learning Empirical Games & World Models](https://rlj.cs.umass.edu/2024/papers/Paper2.html) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2024 | [Grounded Answers for Multi-agent Decision-making Problem through Generative World Model](https://arxiv.org/abs/2410.02664) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2024 | [PIANIST: Learning Partially Observable World Models with LLMs for Multi-Agent Decision Making](https://arxiv.org/abs/2411.15998) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Encode · Token Embedding](../taxonomy/encode.md#token-embedding) · [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2025 | [GAWM: Global-Aware World Model for Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2501.10116) | [Encode · Latent Code](../taxonomy/encode.md#latent-code) |
+| 2025 | [Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective](https://arxiv.org/abs/2505.20922) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | [Transformer World Model for Sample Efficient Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2506.18537) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | **Djaffal et al.** · [Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning](https://arxiv.org/abs/2611.14419) · Diagnostic study | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+
+## Others’ states and social interaction
+
+Task from survey §8.7.2
+
+| Year | Paper | 4E subcategory |
+|---|---|---|
+| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Encode · Latent Code](../taxonomy/encode.md#latent-code) · [Envision · Forecasting](../taxonomy/envision.md#forecasting) · [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Encode · Token Embedding](../taxonomy/encode.md#token-embedding) · [Envision · Forecasting](../taxonomy/envision.md#forecasting) |
+| 2023 | [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | [Evoke · Enriching](../taxonomy/evoke.md#enriching) · [Evoke · Reflecting](../taxonomy/evoke.md#reflecting) · [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | [MetaMind: General and Cognitive World Models in Multi-Agent Systems by Meta-Theory of Mind](https://arxiv.org/abs/2603.00808) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Encode · Token Embedding](../taxonomy/encode.md#token-embedding) · [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) · [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+
+## Population response and social mechanisms
+
+Task from survey §8.7.3
+
+| Year | Paper | 4E subcategory |
+|---|---|---|
+| 2023 | [Understanding the World to Solve Social Dilemmas Using Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2305.11358) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) · [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2025 | [SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users](https://arxiv.org/abs/2504.10157) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Envision · Forecasting](../taxonomy/envision.md#forecasting) · [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
 
 ## Encode
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Latent Code](../taxonomy/encode.md#latent-code) |
-| 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | — |
-| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Token Embedding](../taxonomy/encode.md#token-embedding) |
-| 2025 | [GAWM: Global-Aware World Model for Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2501.10116) | [Latent Code](../taxonomy/encode.md#latent-code) |
-| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | — |
+| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Encode · Latent Code](../taxonomy/encode.md#latent-code) |
+| 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Encode · Token Embedding](../taxonomy/encode.md#token-embedding) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Encode · Token Embedding](../taxonomy/encode.md#token-embedding) |
+| 2025 | [GAWM: Global-Aware World Model for Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2501.10116) | [Encode · Latent Code](../taxonomy/encode.md#latent-code) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Encode · Token Embedding](../taxonomy/encode.md#token-embedding) |
 
 ## Envision
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Forecasting](../taxonomy/envision.md#forecasting) |
-| 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Forecasting](../taxonomy/envision.md#forecasting) |
-| 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2025 | [Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective](https://arxiv.org/abs/2505.20922) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2025 | [SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users](https://arxiv.org/abs/2504.10157) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2025 | [Transformer World Model for Sample Efficient Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2506.18537) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Forecasting](../taxonomy/envision.md#forecasting) · [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Simulation](../taxonomy/envision.md#simulation) |
+| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Envision · Forecasting](../taxonomy/envision.md#forecasting) |
+| 2018 | [Neural Relational Inference for Interacting Systems](https://arxiv.org/abs/1802.04687) | [Envision · Forecasting](../taxonomy/envision.md#forecasting) |
+| 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | [Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective](https://arxiv.org/abs/2505.20922) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | [SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users](https://arxiv.org/abs/2504.10157) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | [Transformer World Model for Sample Efficient Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2506.18537) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Envision · Forecasting](../taxonomy/envision.md#forecasting) · [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Social World Model for Lifelong Social Intelligence](https://arxiv.org/abs/2606.21315) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
 
 ## Evoke
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2023 | [Understanding the World to Solve Social Dilemmas Using Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2305.11358) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2024 | [Co-Learning Empirical Games & World Models](https://rlj.cs.umass.edu/2024/papers/Paper2.html) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2024 | [Grounded Answers for Multi-agent Decision-making Problem through Generative World Model](https://arxiv.org/abs/2410.02664) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2026 | [MetaMind: General and Cognitive World Models in Multi-Agent Systems by Meta-Theory of Mind](https://arxiv.org/abs/2603.00808) | [Reasoning](../taxonomy/evoke.md#reasoning) |
-| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2018 | [Machine Theory of Mind](https://arxiv.org/abs/1802.07740) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2023 | [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) | [Evoke · Enriching](../taxonomy/evoke.md#enriching) · [Evoke · Reflecting](../taxonomy/evoke.md#reflecting) · [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2023 | [Understanding the World to Solve Social Dilemmas Using Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2305.11358) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2024 | [Co-Learning Empirical Games & World Models](https://rlj.cs.umass.edu/2024/papers/Paper2.html) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2024 | [Grounded Answers for Multi-agent Decision-making Problem through Generative World Model](https://arxiv.org/abs/2410.02664) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | [Building Social World Models with Large Language Models](https://arxiv.org/abs/2606.11482) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | **Djaffal et al.** · [Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning](https://arxiv.org/abs/2611.14419) · Diagnostic study | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | [MetaMind: General and Cognitive World Models in Multi-Agent Systems by Meta-Theory of Mind](https://arxiv.org/abs/2603.00808) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Evoke · Reasoning](../taxonomy/evoke.md#reasoning) |
 
 ## Evaluate
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2024 | [PIANIST: Learning Partially Observable World Models with LLMs for Multi-Agent Decision Making](https://arxiv.org/abs/2411.15998) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-
-## Additional domain reading
-
-These works have a domain assignment only.
-
-| Year | Paper | Subcategory |
-|---|---|---|
-| 2026 | **Djaffal et al.** · [Evaluating LLM-Generated World Models for Neuro-Symbolic Reasoning](https://arxiv.org/abs/2611.14419) · Diagnostic study | — |
+| 2022 | [Scalable Multi-Agent Model-Based Reinforcement Learning](https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p381.pdf) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2024 | [PIANIST: Learning Partially Observable World Models with LLMs for Multi-Agent Decision Making](https://arxiv.org/abs/2411.15998) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2025 | [Decentralized Transformers with Centralized Aggregation are Sample-Efficient Multi-Agent World Models](https://arxiv.org/abs/2406.15836) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2025 | **SWM-AP** · [Social World Model-Augmented Mechanism Design Policy Learning](https://arxiv.org/abs/2510.19270) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [Social World Models](https://arxiv.org/abs/2509.00559) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |

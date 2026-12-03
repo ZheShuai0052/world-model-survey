@@ -4,58 +4,105 @@
 
 From modeling urban space to choosing controls for buildings and infrastructure.
 
-22 distinct works. Each heading gathers papers associated with that function. A paper can appear under several headings.
+24 distinct works. Browse by application task or 4E function.
 
-## 本领域的研究任务 · Tasks in the survey
+## Understanding and predicting urban space
 
-| Survey section | Task | Papers discussed |
+Task from survey §8.6.1
+
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| §8.6.1 | Understanding and predicting urban space | [CityGPT](https://arxiv.org/abs/2406.13948) · [A 3D Isovist World Model – Revealing a City's Unseen Geometry and Its Emergent Cross-City Signature](https://arxiv.org/abs/2606.03609) |
-| §8.6.2 | Facility operation and equipment control | [Learning Actionable World Models for Industrial Process Control](https://arxiv.org/abs/2503.01411) · [HVAC CAL](https://arxiv.org/abs/2611.33764) · [ThermoForce](https://arxiv.org/abs/2607.03942) |
-| §8.6.3 | Communication and road-infrastructure resources | [Beyond Static Forecasting: Unleashing the Power of World Models for Mobile Traffic Extrapolation](https://arxiv.org/abs/2604.08199) · [Dual Mind WM](https://arxiv.org/abs/2602.04566) · [Mobile Network Control with a World Model](https://arxiv.org/abs/2607.17747) · [Safe Urban Traffic Control via Uncertainty-Aware Conformal Prediction and World-Model Reinforcement Learning](https://arxiv.org/abs/2602.04821) |
+| 2025 | [Citygpt: Empowering urban spatial cognition of large language models](https://arxiv.org/abs/2406.13948) | [Evoke · Enriching](../taxonomy/evoke.md#enriching) |
+| 2026 | [A 3D Isovist World Model – Revealing a City's Unseen Geometry and Its Emergent Cross-City Signature](https://arxiv.org/abs/2606.03609) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) · [Envision · Simulation](../taxonomy/envision.md#simulation) |
+
+## Facility operation and equipment control
+
+Task from survey §8.6.2
+
+| Year | Paper | 4E subcategory |
+|---|---|---|
+| 2019 | [Building HVAC Scheduling Using Reinforcement Learning via Neural Network Based Model Approximation](https://arxiv.org/abs/1910.05313) | [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2020 | [NeurOpt: Neural Network Based Optimization for Building Energy Management and Climate Control](https://arxiv.org/abs/2001.07831) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2025 | [Learning Actionable World Models for Industrial Process Control](https://arxiv.org/abs/2503.01411) | [Encode · Latent Code](../taxonomy/encode.md#latent-code) |
+| 2026 | [A World Model framework with digital twin for scheduling demand-side resources under systemic complexity](https://doi.org/10.1016/j.egyai.2025.100660) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [Autonomous Model Lifecycle Management for Digital Twin-Based Manufacturing Control](https://arxiv.org/abs/2609.22701) | [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [Graph Spatiotemporal World-Model-Driven Rolling MPC for Low-Carbon Economic Dispatch of Industrial-Park Integrated Electricity–Heat–Hydrogen Energy Systems](https://www.mdpi.com/2079-9292/15/11/2231) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | **HVAC CAL** · [Improving Building Energy Efficiency with an Indoor Environmental World Model and Counterfactual Adaptive Learning](https://arxiv.org/abs/2611.33764) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Optimal microgrid operation considering accurate battery degradation–-World model-based reinforcement learning approach](https://doi.org/10.1016/j.est.2025.119151) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [Reduced-Order Models: The Mother of World Models](https://arxiv.org/abs/2607.03198) · Survey or perspective | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [ThermoForce: A Physics-Structured Interventional World Model for Building HVAC Control](https://arxiv.org/abs/2607.03942) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+
+## Communication and road-infrastructure resources
+
+Task from survey §8.6.3
+
+| Year | Paper | 4E subcategory |
+|---|---|---|
+| 2025 | [MobiWorld: World Models for Mobile Wireless Network](https://arxiv.org/abs/2507.09462) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Beyond Static Forecasting: Unleashing the Power of World Models for Mobile Traffic Extrapolation](https://arxiv.org/abs/2604.08199) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | **Dual Mind WM** · [Dual mind world model inspired network digital twin for access scheduling](https://arxiv.org/abs/2602.04566) | [Envision · Simulation](../taxonomy/envision.md#simulation) · [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Learning Ad Hoc Network Dynamics via Graph-Structured World Models](https://arxiv.org/abs/2604.14811) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Mobile Network Control with a World Model](https://arxiv.org/abs/2607.17747) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Safe Urban Traffic Control via Uncertainty-Aware Conformal Prediction and World-Model Reinforcement Learning](https://arxiv.org/abs/2602.04821) | [Envision · Forecasting](../taxonomy/envision.md#forecasting) · [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+
+## Interactive object and scene twins
+
+Additional reading topic
+
+| Year | Paper | 4E subcategory |
+|---|---|---|
+| 2025 | **CWMDT** · [Counterfactual World Models via Digital Twin-conditioned Video Diffusion](https://arxiv.org/abs/2511.17481) | [Envision · Counterfactual](../taxonomy/envision.md#counterfactual) |
+| 2025 | [PIN-WM: Learning Physics-INformed World Models for Non-Prehensile Manipulation](https://arxiv.org/abs/2504.16693) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
+| 2025 | [Prompting with the Future: Open-World Model Predictive Control with Interactive Digital Twins](https://arxiv.org/abs/2506.13761) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Embodied tree of thoughts: Deliberate manipulation planning with embodied world model](https://arxiv.org/abs/2512.08188) | [Evoke · Reflecting](../taxonomy/evoke.md#reflecting) |
+| 2026 | [Mirage2Matter: A Physically Grounded Gaussian World Model from Video](https://arxiv.org/abs/2602.00096) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
+| 2026 | [WorldString: Actionable World Representation](https://arxiv.org/abs/2605.18743) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
 
 ## Encode
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2025 | [Learning Actionable World Models for Industrial Process Control](https://arxiv.org/abs/2503.01411) | [Latent Code](../taxonomy/encode.md#latent-code) |
-| 2025 | [PIN-WM: Learning Physics-INformed World Models for Non-Prehensile Manipulation](https://arxiv.org/abs/2504.16693) | [Feature Map](../taxonomy/encode.md#feature-map) |
-| 2026 | [A 3D Isovist World Model – Revealing a City's Unseen Geometry and Its Emergent Cross-City Signature](https://arxiv.org/abs/2606.03609) | [Feature Map](../taxonomy/encode.md#feature-map) |
-| 2026 | [Mirage2Matter: A Physically Grounded Gaussian World Model from Video](https://arxiv.org/abs/2602.00096) | [Feature Map](../taxonomy/encode.md#feature-map) |
-| 2026 | [WorldString: Actionable World Representation](https://arxiv.org/abs/2605.18743) | [Feature Map](../taxonomy/encode.md#feature-map) |
+| 2025 | [Learning Actionable World Models for Industrial Process Control](https://arxiv.org/abs/2503.01411) | [Encode · Latent Code](../taxonomy/encode.md#latent-code) |
+| 2025 | [PIN-WM: Learning Physics-INformed World Models for Non-Prehensile Manipulation](https://arxiv.org/abs/2504.16693) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
+| 2026 | [A 3D Isovist World Model – Revealing a City's Unseen Geometry and Its Emergent Cross-City Signature](https://arxiv.org/abs/2606.03609) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
+| 2026 | [Mirage2Matter: A Physically Grounded Gaussian World Model from Video](https://arxiv.org/abs/2602.00096) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
+| 2026 | [WorldString: Actionable World Representation](https://arxiv.org/abs/2605.18743) | [Encode · Feature Map](../taxonomy/encode.md#feature-map) |
 
 ## Envision
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2025 | **CWMDT** · [Counterfactual World Models via Digital Twin-conditioned Video Diffusion](https://arxiv.org/abs/2511.17481) | [Counterfactual](../taxonomy/envision.md#counterfactual) |
-| 2025 | [MobiWorld: World Models for Mobile Wireless Network](https://arxiv.org/abs/2507.09462) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [A 3D Isovist World Model – Revealing a City's Unseen Geometry and Its Emergent Cross-City Signature](https://arxiv.org/abs/2606.03609) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [Autonomous Model Lifecycle Management for Digital Twin-Based Manufacturing Control](https://arxiv.org/abs/2609.22701) | — |
-| 2026 | [Beyond Static Forecasting: Unleashing the Power of World Models for Mobile Traffic Extrapolation](https://arxiv.org/abs/2604.08199) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | **Dual Mind WM** · [Dual mind world model inspired network digital twin for access scheduling](https://arxiv.org/abs/2602.04566) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [Learning Ad Hoc Network Dynamics via Graph-Structured World Models](https://arxiv.org/abs/2604.14811) | [Simulation](../taxonomy/envision.md#simulation) |
-| 2026 | [Safe Urban Traffic Control via Uncertainty-Aware Conformal Prediction and World-Model Reinforcement Learning](https://arxiv.org/abs/2602.04821) | [Forecasting](../taxonomy/envision.md#forecasting) |
+| 2019 | [Building HVAC Scheduling Using Reinforcement Learning via Neural Network Based Model Approximation](https://arxiv.org/abs/1910.05313) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2025 | **CWMDT** · [Counterfactual World Models via Digital Twin-conditioned Video Diffusion](https://arxiv.org/abs/2511.17481) | [Envision · Counterfactual](../taxonomy/envision.md#counterfactual) |
+| 2025 | [MobiWorld: World Models for Mobile Wireless Network](https://arxiv.org/abs/2507.09462) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [A 3D Isovist World Model – Revealing a City's Unseen Geometry and Its Emergent Cross-City Signature](https://arxiv.org/abs/2606.03609) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Autonomous Model Lifecycle Management for Digital Twin-Based Manufacturing Control](https://arxiv.org/abs/2609.22701) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Beyond Static Forecasting: Unleashing the Power of World Models for Mobile Traffic Extrapolation](https://arxiv.org/abs/2604.08199) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | **Dual Mind WM** · [Dual mind world model inspired network digital twin for access scheduling](https://arxiv.org/abs/2602.04566) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Learning Ad Hoc Network Dynamics via Graph-Structured World Models](https://arxiv.org/abs/2604.14811) | [Envision · Simulation](../taxonomy/envision.md#simulation) |
+| 2026 | [Safe Urban Traffic Control via Uncertainty-Aware Conformal Prediction and World-Model Reinforcement Learning](https://arxiv.org/abs/2602.04821) | [Envision · Forecasting](../taxonomy/envision.md#forecasting) |
 
 ## Evoke
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2025 | [Citygpt: Empowering urban spatial cognition of large language models](https://arxiv.org/abs/2406.13948) | [Enriching](../taxonomy/evoke.md#enriching) |
-| 2026 | [Embodied tree of thoughts: Deliberate manipulation planning with embodied world model](https://arxiv.org/abs/2512.08188) | [Reflecting](../taxonomy/evoke.md#reflecting) |
+| 2025 | [Citygpt: Empowering urban spatial cognition of large language models](https://arxiv.org/abs/2406.13948) | [Evoke · Enriching](../taxonomy/evoke.md#enriching) |
+| 2026 | [Embodied tree of thoughts: Deliberate manipulation planning with embodied world model](https://arxiv.org/abs/2512.08188) | [Evoke · Reflecting](../taxonomy/evoke.md#reflecting) |
 
 ## Evaluate
 
-| Year | Paper | Subcategory |
+| Year | Paper | 4E subcategory |
 |---|---|---|
-| 2025 | [Prompting with the Future: Open-World Model Predictive Control with Interactive Digital Twins](https://arxiv.org/abs/2506.13761) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-| 2026 | [A World Model framework with digital twin for scheduling demand-side resources under systemic complexity](https://doi.org/10.1016/j.egyai.2025.100660) | — |
-| 2026 | [Autonomous Model Lifecycle Management for Digital Twin-Based Manufacturing Control](https://arxiv.org/abs/2609.22701) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2026 | **Dual Mind WM** · [Dual mind world model inspired network digital twin for access scheduling](https://arxiv.org/abs/2602.04566) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-| 2026 | [Graph Spatiotemporal World-Model-Driven Rolling MPC for Low-Carbon Economic Dispatch of Industrial-Park Integrated Electricity–Heat–Hydrogen Energy Systems](https://www.mdpi.com/2079-9292/15/11/2231) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-| 2026 | **HVAC CAL** · [Improving Building Energy Efficiency with an Indoor Environmental World Model and Counterfactual Adaptive Learning](https://arxiv.org/abs/2611.33764) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-| 2026 | [Mobile Network Control with a World Model](https://arxiv.org/abs/2607.17747) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
-| 2026 | [Optimal microgrid operation considering accurate battery degradation–-World model-based reinforcement learning approach](https://doi.org/10.1016/j.est.2025.119151) | — |
-| 2026 | [Reduced-Order Models: The Mother of World Models](https://arxiv.org/abs/2607.03198) · Survey or perspective | — |
-| 2026 | [Safe Urban Traffic Control via Uncertainty-Aware Conformal Prediction and World-Model Reinforcement Learning](https://arxiv.org/abs/2602.04821) | [Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
-| 2026 | [ThermoForce: A Physics-Structured Interventional World Model for Building HVAC Control](https://arxiv.org/abs/2607.03942) | [Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2019 | [Building HVAC Scheduling Using Reinforcement Learning via Neural Network Based Model Approximation](https://arxiv.org/abs/1910.05313) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2020 | [NeurOpt: Neural Network Based Optimization for Building Energy Management and Climate Control](https://arxiv.org/abs/2001.07831) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2025 | [Prompting with the Future: Open-World Model Predictive Control with Interactive Digital Twins](https://arxiv.org/abs/2506.13761) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [A World Model framework with digital twin for scheduling demand-side resources under systemic complexity](https://doi.org/10.1016/j.egyai.2025.100660) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [Autonomous Model Lifecycle Management for Digital Twin-Based Manufacturing Control](https://arxiv.org/abs/2609.22701) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | **Dual Mind WM** · [Dual mind world model inspired network digital twin for access scheduling](https://arxiv.org/abs/2602.04566) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Graph Spatiotemporal World-Model-Driven Rolling MPC for Low-Carbon Economic Dispatch of Industrial-Park Integrated Electricity–Heat–Hydrogen Energy Systems](https://www.mdpi.com/2079-9292/15/11/2231) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | **HVAC CAL** · [Improving Building Energy Efficiency with an Indoor Environmental World Model and Counterfactual Adaptive Learning](https://arxiv.org/abs/2611.33764) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Mobile Network Control with a World Model](https://arxiv.org/abs/2607.17747) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Optimal microgrid operation considering accurate battery degradation–-World model-based reinforcement learning approach](https://doi.org/10.1016/j.est.2025.119151) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [Reduced-Order Models: The Mother of World Models](https://arxiv.org/abs/2607.03198) · Survey or perspective | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |
+| 2026 | [Safe Urban Traffic Control via Uncertainty-Aware Conformal Prediction and World-Model Reinforcement Learning](https://arxiv.org/abs/2602.04821) | [Evaluate · Outer-Loop Self-Improvement](../taxonomy/evaluate.md#outer-loop-self-improvement) |
+| 2026 | [ThermoForce: A Physics-Structured Interventional World Model for Building HVAC Control](https://arxiv.org/abs/2607.03942) | [Evaluate · Inner-Loop Assessment and Optimization](../taxonomy/evaluate.md#inner-loop-assessment-and-optimization) |

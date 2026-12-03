@@ -315,13 +315,17 @@
   },
   {
     "id": "arxiv180207740",
-    "citation_keys": [],
+    "citation_keys": [
+      "pmlr-v80-rabinowitz18a"
+    ],
     "title": "Machine Theory of Mind",
     "year": 2018,
     "url": "https://arxiv.org/abs/1802.07740",
     "url_type": "arXiv",
     "sources": [
-      "research_evidence"
+      "research_evidence",
+      "manuscript",
+      "bibliography"
     ],
     "authors": [
       "Neil C. Rabinowitz",
@@ -371,6 +375,33 @@
     "venue_status": "documented"
   },
   {
+    "id": "ebert2018visualforesight",
+    "citation_keys": [
+      "ebert2018visualforesight"
+    ],
+    "title": "Visual Foresight: Model-Based Deep Reinforcement Learning for Vision-Based Robotic Control",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1812.00568",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Ebert, Frederik",
+      "Finn, Chelsea",
+      "Dasari, Sudeep",
+      "Xie, Annie",
+      "Lee, Alex",
+      "Levine, Sergey"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "1812.00568",
+    "arxiv_first_posted": "2018-12-03",
+    "roadmap": [],
+    "venue_status": "preprint_record"
+  },
+  {
     "id": "arxiv180310122",
     "citation_keys": [
       "arxiv180310122",
@@ -416,6 +447,32 @@
     "venue_status": "documented",
     "publication_title": "Recurrent World Models Facilitate Policy Evolution",
     "venue_evidence_url": "https://worldmodels.github.io/"
+  },
+  {
+    "id": "zhang2019hvacscheduling",
+    "citation_keys": [
+      "zhang2019hvacscheduling"
+    ],
+    "title": "Building HVAC Scheduling Using Reinforcement Learning via Neural Network Based Model Approximation",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1910.05313",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Zhang, Chi",
+      "Kuppannagari, Sanmukh R.",
+      "Kannan, Rajgopal",
+      "Prasanna, Viktor K."
+    ],
+    "venue": "ACM BuildSys",
+    "arxiv_id": "1910.05313",
+    "arxiv_first_posted": "2019-10-11",
+    "roadmap": [],
+    "venue_status": "documented",
+    "publication_url": "https://doi.org/10.1145/3360322.3360861"
   },
   {
     "id": "pmlr-v97-hafner19a",
@@ -661,13 +718,17 @@
   },
   {
     "id": "arxiv200209405",
-    "citation_keys": [],
+    "citation_keys": [
+      "pmlr-v119-sanchez-gonzalez20a"
+    ],
     "title": "Learning to Simulate Complex Physics with Graph Networks",
     "year": 2020,
     "url": "https://arxiv.org/abs/2002.09405",
     "url_type": "arXiv",
     "sources": [
-      "research_evidence"
+      "research_evidence",
+      "manuscript",
+      "bibliography"
     ],
     "authors": [
       "Alvaro Sanchez-Gonzalez",
@@ -779,7 +840,8 @@
     "url_type": "arXiv",
     "sources": [
       "bibliography",
-      "database"
+      "database",
+      "manuscript"
     ],
     "authors": [
       "Kaiser, Lukasz",
@@ -813,6 +875,33 @@
     "venue_evidence_url": "https://iclr.cc/virtual/2020/papers.html"
   },
   {
+    "id": "pmlr-v120-jain20a",
+    "citation_keys": [
+      "pmlr-v120-jain20a"
+    ],
+    "title": "NeurOpt: Neural Network Based Optimization for Building Energy Management and Climate Control",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2001.07831",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Jain, Achin",
+      "Smarra, Francesco",
+      "Reticcioli, Enrico",
+      "D'Innocenzo, Alessandro",
+      "Morari, Manfred"
+    ],
+    "venue": "L4DC",
+    "arxiv_id": "2001.07831",
+    "arxiv_first_posted": "2020-01-22",
+    "roadmap": [],
+    "venue_status": "documented",
+    "publication_url": "https://proceedings.mlr.press/v120/jain20a.html"
+  },
+  {
     "id": "arxiv201103506",
     "citation_keys": [],
     "title": "The Value Equivalence Principle for Model-Based Reinforcement Learning",
@@ -841,13 +930,17 @@
   },
   {
     "id": "arxiv201008895",
-    "citation_keys": [],
+    "citation_keys": [
+      "li2021fourieroperator"
+    ],
     "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
     "year": 2021,
     "url": "https://arxiv.org/abs/2010.08895",
     "url_type": "arXiv",
     "sources": [
-      "research_evidence"
+      "research_evidence",
+      "manuscript",
+      "bibliography"
     ],
     "authors": [
       "Zongyi Li",
@@ -972,6 +1065,32 @@
     "venue_evidence_url": "https://iclr.cc/virtual/2021/papers.html"
   },
   {
+    "id": "suo2021trafficsim",
+    "citation_keys": [
+      "suo2021trafficsim"
+    ],
+    "title": "TrafficSim: Learning to Simulate Realistic Multi-Agent Behaviors",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2101.06557",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Suo, Simon",
+      "Regalado, Sebastian",
+      "Casas, Sergio",
+      "Urtasun, Raquel"
+    ],
+    "venue": "CVPR",
+    "arxiv_id": "2101.06557",
+    "arxiv_first_posted": "2021-01-17",
+    "roadmap": [],
+    "venue_status": "documented",
+    "publication_url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Suo_TrafficSim_Learning_To_Simulate_Realistic_Multi-Agent_Behaviors_CVPR_2021_paper.pdf"
+  },
+  {
     "id": "pmlr-v205-wu23c",
     "citation_keys": [
       "pmlr-v205-wu23c"
@@ -1046,6 +1165,40 @@
     ],
     "publication_url": "https://proceedings.mlr.press/v162/deng22a.html",
     "venue_status": "documented"
+  },
+  {
+    "id": "pathak2022fourcastnet",
+    "citation_keys": [
+      "pathak2022fourcastnet"
+    ],
+    "title": "FourCastNet: A Global Data-driven High-resolution Weather Model using Adaptive Fourier Neural Operators",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2202.11214",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Pathak, Jaideep",
+      "Subramanian, Shashank",
+      "Harrington, Peter",
+      "Raja, Sanjeev",
+      "Chattopadhyay, Ashesh",
+      "Mardani, Morteza",
+      "Kurth, Thorsten",
+      "Hall, David",
+      "Li, Zongyi",
+      "Azizzadenesheli, Kamyar",
+      "Hassanzadeh, Pedram",
+      "Kashinath, Karthik",
+      "Anandkumar, Animashree"
+    ],
+    "venue": "arXiv",
+    "arxiv_id": "2202.11214",
+    "arxiv_first_posted": "2022-02-22",
+    "roadmap": [],
+    "venue_status": "preprint_record"
   },
   {
     "id": "seo2023maskedworldmodels",
@@ -1249,6 +1402,34 @@
       }
     ],
     "venue_status": "preprint_record"
+  },
+  {
+    "id": "park2023generativeagents",
+    "citation_keys": [
+      "park2023generativeagents"
+    ],
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2304.03442",
+    "url_type": "arXiv",
+    "sources": [
+      "manuscript",
+      "bibliography"
+    ],
+    "authors": [
+      "Park, Joon Sung",
+      "O'Brien, Joseph C.",
+      "Cai, Carrie J.",
+      "Morris, Meredith Ringel",
+      "Liang, Percy",
+      "Bernstein, Michael S."
+    ],
+    "venue": "ACM UIST",
+    "arxiv_id": "2304.03442",
+    "arxiv_first_posted": "2023-04-07",
+    "roadmap": [],
+    "venue_status": "documented",
+    "publication_url": "https://doi.org/10.1145/3586183.3606763"
   },
   {
     "id": "lam2023graphcastlearningskillfulmediumrange",
@@ -2632,13 +2813,17 @@
   },
   {
     "id": "arxiv240412377",
-    "citation_keys": [],
+    "citation_keys": [
+      "pmlr-v235-zhou24f"
+    ],
     "title": "RoboDreamer: Learning Compositional World Models for Robot Imagination",
     "year": 2024,
     "url": "https://arxiv.org/abs/2404.12377",
     "url_type": "arXiv",
     "sources": [
-      "database"
+      "database",
+      "manuscript",
+      "bibliography"
     ],
     "authors": [
       "Zhou, Siyuan",
@@ -4713,7 +4898,8 @@
     "sources": [
       "bibliography",
       "database",
-      "research_evidence"
+      "research_evidence",
+      "manuscript"
     ],
     "authors": [
       "Gu, Yu",
@@ -8987,13 +9173,17 @@
   },
   {
     "id": "work-a511ef9db1e1",
-    "citation_keys": [],
+    "citation_keys": [
+      "liao2025genieenvisioner"
+    ],
     "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
     "year": 2026,
     "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/8e773e9e463e97b930c47621b6777159-Abstract-Conference.html",
     "url_type": "source",
     "sources": [
-      "database"
+      "database",
+      "manuscript",
+      "bibliography"
     ],
     "authors": [
       "Yue Liao",
