@@ -2,7 +2,6 @@
 
 import json
 import re
-from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -104,20 +103,6 @@ def sorted_papers(papers):
 
 def public_month(paper):
     return paper["first_public_date"][:7]
-
-
-def monthly_counts(papers):
-    counts = Counter(public_month(p) for p in papers)
-    months = [f"{month:02d}" for month in range(1, 13)]
-    years = sorted({date[:4] for date in counts})
-    labels = months + (["Unknown month"] if any(len(date) == 4 for date in counts) else [])
-    lines = ["| Year | " + " | ".join(labels) + " | Total |", "|---|" + "---:|" * (len(labels) + 1)]
-    for year in years:
-        values = [counts[f"{year}-{month}"] for month in months]
-        if len(labels) > 12:
-            values.append(counts[year])
-        lines.append(f"| {year} | " + " | ".join(str(n) for n in [*values, sum(values)]) + " |")
-    return "<details>\n<summary>按首次公开年月统计 · Monthly counts (one entry per paper)</summary>\n\n" + "\n".join(lines) + "\n\n</details>"
 
 
 def domain_tasks(section, domain):
@@ -311,10 +296,6 @@ def build():
         links = [f"[{name}](#{slug(name)})" for name in leaves]
         navigation.append(f"| [{func} · {zh}](#{slug(func)}) | {question} | {' · '.join(links)} |")
 
-    coverage = Counter(source_group(p) for p in papers)
-    venue_counts = Counter(p.get("venue_status") for p in papers)
-    latest_year = max(public_month(p)[:4] for p in papers)
-    latest_counts = Counter(p["venue_status"] for p in papers if public_month(p)[:4] == latest_year)
     catalog = ["# 全部文献 · Complete catalog", "[首页 · Home](README.md) · [入门导读 · Reading guide](START-HERE.md)",
                f"{len(papers)} unique records. Each group is ordered by the earliest documented public version of the work (YYYY-MM), then by title. The README links each date to its source and gives the venue year separately."]
     for group, label in SOURCE_GROUPS.items():
@@ -346,26 +327,14 @@ def build():
     intro = [
         "# World Models for Decision-Making: A Cross-Domain Survey",
         f"**{len(papers)} papers · 4 functions · 11 subcategories · 7 application domains**",
-        "一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。",
+        "本数据库收录世界模型用于决策的研究、相关综述、评测基准和工具。可以按 **4E 子类** 比较相近的方法，也可以按**应用领域**查找解决同类任务的论文。论文条目包含题名、第一作者、首次公开年月、发表渠道和原文链接。评测清单列出各基准的任务、指标和适用范围。",
         "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [研究路线图](ROADMAP.md) · [去重总目录](CATALOG.md) · [学术插图 · Figures](figures/README.md)",
         "## Contents",
-        "点击功能、子类或领域名称可跳到对应清单。各组按论文首次公开年月从早到晚排列，同月按题名字母顺序排列。点击日期可核对来源，点击题名可阅读原文。",
+        "点击功能、子类或领域名称可跳到对应清单。论文按首次公开年月从早到晚排列。",
         "\n".join(navigation),
         "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
         "[背景与评测论文](CONTEXT.md) · [评测基准与工具](#evaluation-benchmarks)",
-        "方法论文的 4E 标签对应其机制。基准标签对应测量能力或提供的交互接口，综述标签对应其讨论的功能，工具标明支持用途。应用任务沿用第 8 章的小节，补充主题单独注明。各组也收录来自调研底稿的相关论文。",
-        f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，综述路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
-        f"**发表记录（2026-12-03）**　{venue_counts['documented']} 篇有可追溯的会刊、会议日程或书目记录，{venue_counts['author_reported']} 篇采用作者披露的会场信息，{venue_counts['preprint_record']} 篇目前仅核实到预印本。点击会刊名可查看依据。",
-        "**首次公开年月**　同一工作的预印本、公开审稿稿件、作者公开的技术报告和正式论文合并计数，取可核实的最早公开时间。arXiv 采用 v1 提交年月。会刊栏单列正式发表或接收年份。Workshop 和 Findings 单独标明。",
-        f"{latest_year} 年首次公开的论文有 {sum(latest_counts.values())} 篇。其中 {latest_counts['documented']} 篇有会刊、会议日程或书目记录，{latest_counts['author_reported']} 篇有作者披露的会场信息，{latest_counts['preprint_record']} 篇目前仅核实到预印本。",
-        monthly_counts(papers),
-        "Select a paper title for the version used in the survey, or a venue name for the publication record, conference program or acceptance evidence. *Author-reported* marks a venue documented by the authors. A preprint label means this index has yet to verify a formal venue. The first author corresponds to the linked manuscript.",
-    ]
-    notes = [
-        "## Data and maintenance",
-        "正文的比较表、专题讨论和研究路线图提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。",
-        "Edit the paper and classification records in `data/` to update the reading lists. Additional application benchmarks and evaluation software are in [the benchmark supplement](data/benchmark_supplement.json). Rebuild with `python tools/build_index.py`.",
     ]
     supplement = json.loads((ROOT / "data/benchmark_supplement.json").read_text(encoding="utf-8"))
     indexed_resources = {p.get("evaluation_resource"): p for p in papers if p.get("evaluation_resource")}
@@ -401,7 +370,7 @@ def build():
         table.append(f"| [{month}]({source}) | {name} | {cell(task)} | {cell(metric)} | {cell(scope)} |")
     benchmarks = [
         "## Evaluation benchmarks",
-        f"此处收录 {len(benchmark_rows)} 项评测。日期链接指向相应版本最早可核实的论文、公告、模型或数据发布。正式发表记录见论文链接。",
+        f"收录 {len(benchmark_rows)} 项基准，覆盖通用世界模型评测和七个应用领域。",
         "\n".join(table), "### Evaluation software",
     ]
     for tool in supplement["tools"]:
@@ -409,7 +378,7 @@ def build():
         benchmarks.append(f"**{cell(tool['label'])}** · {tool['description']} "
                           f"[{cell(tool['paper'])} ({cell(tool['venue'])})]({tool['publication_url']}) · "
                           f"[Evaluation guide]({tool['docs']})")
-    write("README.md", intro + taxonomy + applications + notes + benchmarks)
+    write("README.md", intro + taxonomy + applications + benchmarks)
 
 
 if __name__ == "__main__":

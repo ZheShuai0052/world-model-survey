@@ -2,13 +2,13 @@
 
 **434 papers · 4 functions · 11 subcategories · 7 application domains**
 
-一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。
+本数据库收录世界模型用于决策的研究、相关综述、评测基准和工具。可以按 **4E 子类** 比较相近的方法，也可以按**应用领域**查找解决同类任务的论文。论文条目包含题名、第一作者、首次公开年月、发表渠道和原文链接。评测清单列出各基准的任务、指标和适用范围。
 
 [双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [研究路线图](ROADMAP.md) · [去重总目录](CATALOG.md) · [学术插图 · Figures](figures/README.md)
 
 ## Contents
 
-点击功能、子类或领域名称可跳到对应清单。各组按论文首次公开年月从早到晚排列，同月按题名字母顺序排列。点击日期可核对来源，点击题名可阅读原文。
+点击功能、子类或领域名称可跳到对应清单。论文按首次公开年月从早到晚排列。
 
 | 4E function | Guiding question | Subcategories / 子类 |
 |---|---|---|
@@ -30,43 +30,6 @@
 | [Social, Economic, and Multi-Agent Worlds · 社会、经济与多智能体世界](#social-economic-and-multi-agent-worlds) | [6](domains/multi-agent.md#encode) | [14](domains/multi-agent.md#envision) | [11](domains/multi-agent.md#evoke) | [8](domains/multi-agent.md#evaluate) | 27 |
 
 [背景与评测论文](CONTEXT.md) · [评测基准与工具](#evaluation-benchmarks)
-
-方法论文的 4E 标签对应其机制。基准标签对应测量能力或提供的交互接口，综述标签对应其讨论的功能，工具标明支持用途。应用任务沿用第 8 章的小节，补充主题单独注明。各组也收录来自调研底稿的相关论文。
-
-**文献来源（2026-12-03）**　正文引用 193 篇，综述路线图另收 13 篇，参考文献库和调研底稿补充 228 篇。跨类论文在各相关位置展示，总数按论文去重。
-
-**发表记录（2026-12-03）**　281 篇有可追溯的会刊、会议日程或书目记录，6 篇采用作者披露的会场信息，147 篇目前仅核实到预印本。点击会刊名可查看依据。
-
-**首次公开年月**　同一工作的预印本、公开审稿稿件、作者公开的技术报告和正式论文合并计数，取可核实的最早公开时间。arXiv 采用 v1 提交年月。会刊栏单列正式发表或接收年份。Workshop 和 Findings 单独标明。
-
-2026 年首次公开的论文有 182 篇。其中 69 篇有会刊、会议日程或书目记录，3 篇有作者披露的会场信息，110 篇目前仅核实到预印本。
-
-<details>
-<summary>按首次公开年月统计 · Monthly counts (one entry per paper)</summary>
-
-| Year | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1990 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| 1996 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| 2001 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| 2007 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| 2011 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| 2015 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| 2016 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 3 |
-| 2017 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 2 |
-| 2018 | 0 | 2 | 1 | 2 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 2 | 12 |
-| 2019 | 0 | 0 | 1 | 0 | 2 | 3 | 0 | 1 | 1 | 1 | 2 | 2 | 13 |
-| 2020 | 1 | 2 | 1 | 0 | 2 | 0 | 0 | 0 | 0 | 3 | 3 | 2 | 14 |
-| 2021 | 1 | 1 | 0 | 0 | 1 | 1 | 2 | 2 | 0 | 2 | 0 | 1 | 11 |
-| 2022 | 1 | 1 | 1 | 0 | 1 | 2 | 0 | 0 | 1 | 5 | 0 | 1 | 13 |
-| 2023 | 3 | 1 | 1 | 1 | 3 | 1 | 2 | 1 | 3 | 8 | 5 | 1 | 30 |
-| 2024 | 0 | 4 | 2 | 3 | 6 | 6 | 1 | 3 | 3 | 13 | 4 | 8 | 53 |
-| 2025 | 10 | 2 | 7 | 9 | 11 | 11 | 4 | 5 | 5 | 16 | 4 | 11 | 95 |
-| 2026 | 6 | 23 | 19 | 11 | 22 | 23 | 14 | 15 | 11 | 4 | 20 | 14 | 182 |
-
-</details>
-
-Select a paper title for the version used in the survey, or a venue name for the publication record, conference program or acceptance evidence. *Author-reported* marks a venue documented by the authors. A preprint label means this index has yet to verify a formal venue. The first author corresponds to the linked manuscript.
 
 ## 4E Taxonomy
 
@@ -1506,15 +1469,9 @@ Task from survey §8.7.3
 
 [↑ 返回目录 · Contents](#contents)
 
-## Data and maintenance
-
-正文的比较表、专题讨论和研究路线图提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。
-
-Edit the paper and classification records in `data/` to update the reading lists. Additional application benchmarks and evaluation software are in [the benchmark supplement](data/benchmark_supplement.json). Rebuild with `python tools/build_index.py`.
-
 ## Evaluation benchmarks
 
-此处收录 30 项评测。日期链接指向相应版本最早可核实的论文、公告、模型或数据发布。正式发表记录见论文链接。
+收录 30 项基准，覆盖通用世界模型评测和七个应用领域。
 
 | Year/Month | Benchmark / paper | Task | Metric | Scope |
 |---|---|---|---|---|
