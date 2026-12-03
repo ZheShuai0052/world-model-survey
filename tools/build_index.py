@@ -4,6 +4,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,6 +127,19 @@ def rows(papers, classes, view, function=None):
     return "\n".join(lines)
 
 
+def homepage_table(papers):
+    lines = ["| Year | Paper | First author | Venue / source | Collection |", "|---|---|---|---|---|"]
+    for paper in sorted(papers, key=lambda p: (-(p["year"] or 0), p["title"].casefold())):
+        author = next(iter(paper["authors"]), "—")
+        if author.count(", ") == 1:
+            family, given = author.split(", ")
+            author = f"{given} {family}"
+        venue = paper.get("venue") or urlsplit(paper["url"]).hostname or "—"
+        source = region(paper).split(" · ")[-1]
+        lines.append(f"| {paper['year'] or '—'} | {paper_link(paper)} | {cell(author)} | {cell(venue)} | {source} |")
+    return "\n".join(lines)
+
+
 def build():
     papers = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
     classes = json.loads((ROOT / "data/classifications.json").read_text(encoding="utf-8"))
@@ -138,10 +152,13 @@ def build():
         return [p for p in candidates if tag in classes[p["id"]][group]]
 
     home = "[首页 · Home](../README.md) · [新手导读 · Reading guide](../START-HERE.md) · [全部文献 · All works](../CATALOG.md)"
-    matrix = ["| Domain / 领域 | " + " | ".join(FUNCTIONS) + " | All |", "|---|---:|---:|---:|---:|---:|"]
+    matrix = ["| Application / 应用领域 | " + " | ".join(FUNCTIONS) + " | All |", "|---|---:|---:|---:|---:|---:|"]
+    applications = ["## Applications"]
     for section, (domain, (path, zh, desc)) in enumerate(DOMAINS.items(), start=1):
         selected = select("domains", domain)
         target = f"domains/{path}.md"
+        applications += [f"### {domain}", f"**{zh}** · {len(selected)} works. {desc} [Browse this domain by 4E]({target})."]
+        topic_papers = set()
         parts = [f"# {domain} · {zh}", home, desc, f"{len(selected)} distinct works. Each heading gathers papers associated with that function. A paper can appear under several headings."]
         tasks = ["| Survey section | Task | Papers discussed |", "|---|---|---|"]
         for number, task in TASKS.items():
@@ -149,6 +166,8 @@ def build():
                 continue
             works = select("application_topics", number, selected)
             if works:
+                applications += [f"#### {task}", f"Survey §{number}", homepage_table(works)]
+                topic_papers.update(p["id"] for p in works)
                 links = []
                 for p in sorted_papers(works):
                     label = p["roadmap"][0]["label"] if p["roadmap"] else p["title"]
@@ -156,7 +175,11 @@ def build():
                 tasks.append(f"| §{number} | {task} | {' · '.join(links)} |")
         if len(tasks) > 2:
             parts += ["## 本领域的研究任务 · Tasks in the survey", "\n".join(tasks)]
-        row = [f"[{domain} · {zh}]({target})"]
+        further = [p for p in selected if p["id"] not in topic_papers]
+        if further:
+            applications += ["#### More papers in this domain", homepage_table(further)]
+        applications.append("[↑ 返回目录 · Contents](#contents)")
+        row = [f"[{domain} · {zh}](#{slug(domain)})"]
         for func in FUNCTIONS:
             subset = select("functions", func, selected)
             row.append(f"[{len(subset)}]({target}#{slug(func)})" if subset else "0")
@@ -169,22 +192,34 @@ def build():
         matrix.append("| " + " | ".join(row) + " |")
         write(target, parts)
 
+    cross_domain = [p for p in papers if not classes[p["id"]]["domains"]]
+    if cross_domain:
+        applications += ["### Cross-domain reading", "这些论文讨论通用原理、表征或评测，综述未指定单一应用领域。", homepage_table(cross_domain)]
     navigation = ["| 4E function | Guiding question | Subcategories / 子类 |", "|---|---|---|"]
+    taxonomy = ["## 4E Taxonomy"]
     for func, (zh, question, leaves) in FUNCTIONS.items():
         selected = select("functions", func)
         path = f"taxonomy/{slug(func)}.md"
+        taxonomy += [f"### {func}", f"**{zh}** · {question} · {len(selected)} works"]
         parts = [f"# {func} · {zh}", home, question, f"{len(selected)} distinct works. Jump to a subcategory to compare papers that share a mechanism."]
         links = [f"[{name}](#{slug(name)})" for name in leaves]
         parts += [" · ".join(links)]
         for leaf, blurb in leaves.items():
             subset = select("subcategories", leaf, selected)
             parts += [f"## {leaf}", blurb, rows(subset, classes, "function")]
+            taxonomy += [f"#### {leaf}", blurb, homepage_table(subset)]
         other = [p for p in selected if not set(classes[p["id"]]["subcategories"]).intersection(leaves)]
         if other:
             parts += ["## Function-level reading", "The classification evidence places these works at the function level.", rows(other, classes, "function")]
+            taxonomy += [f"#### Other {func} papers", "综述将以下工作归入本功能，未进一步指定子类。", homepage_table(other)]
+        taxonomy.append("[↑ 返回目录 · Contents](#contents)")
         write(path, parts)
-        links = [f"[{name}]({path}#{slug(name)})" for name in leaves]
-        navigation.append(f"| [{func} · {zh}]({path}) | {question} | {' · '.join(links)} |")
+        links = [f"[{name}](#{slug(name)})" for name in leaves]
+        navigation.append(f"| [{func} · {zh}](#{slug(func)}) | {question} | {' · '.join(links)} |")
+
+    contextual = [p for p in papers if not classes[p["id"]]["functions"]]
+    if contextual:
+        taxonomy += ["### Background and evaluation", "这里收录提供理论基础、领域综述或诊断评测的工作。", homepage_table(contextual)]
 
     coverage = Counter(region(p) for p in papers)
     source_labels = ["正文 · Text", "路线图 · Roadmap", "延伸 · Further reading"]
@@ -217,20 +252,24 @@ def build():
 
     intro = [
         "# World Models for Decision-Making: A Cross-Domain Survey",
-        f"**世界模型论文导航** · {len(papers)} works across seven application domains. Browse by what a world model does for a decision, or start with the environment where the agent acts.",
-        "[第一次读世界模型？从这里开始 · Start here](START-HERE.md)　|　[完整论文目录 · All works](CATALOG.md)　|　[Figure 2 路线图 · Roadmap](ROADMAP.md)　|　[背景与评测 · Background](CONTEXT.md)",
-        "## 从研究问题出发 · Browse by function",
-        "读一篇论文时，可以先问模型交给智能体的是什么：当前状态、可能的未来、任务知识，还是选择或改进行为的依据？同一篇论文可以回答多个问题。",
+        f"**{len(papers)} papers · 4 functions · 11 subcategories · 7 application domains**",
+        "一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。",
+        "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [Figure 2 路线图](ROADMAP.md) · [去重总目录](CATALOG.md)",
+        "## Contents",
+        "选择功能、子类或领域名称，可跳到本页的论文列表。Follow a function to compare mechanisms, or choose an application to compare tasks. Each list starts with the newest papers. Select a title to read the paper.",
         "\n".join(navigation),
-        "## 从应用领域出发 · Browse by domain",
-        "点击领域名称可看该领域的全部论文，点击数字可看同时带有该领域和功能标签的工作。例如，想看自动驾驶中如何模拟候选动作，就点驾驶一行的 Envision。Counts are distinct works per cell. A work can appear in more than one cell.",
+        "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
-        "## 收录范围 · Coverage",
-        f"The index follows the survey materials dated 3 December 2026. It includes **{coverage[source_labels[0]]}** works cited in the manuscript, **{coverage[source_labels[1]]}** additional works in the Figure 2 companion index, and **{coverage[source_labels[2]]}** further readings from the bibliography and research collection. The complete catalog counts each work once.",
+        "[背景与评测论文](#background-and-evaluation) · [跨领域阅读](#cross-domain-reading)",
+        f"**收录口径（2026-12-03）**　Text 为正文引用的 {coverage[source_labels[0]]} 篇，Roadmap 为 Figure 2 另收的 {coverage[source_labels[1]]} 篇，Further reading 为参考文献库和调研底稿补充的 {coverage[source_labels[2]]} 篇。跨类论文在各相关位置展示，总数按论文去重。",
+        "Years follow the recorded publication or preprint year. Venue / source identifies the outlet or source recorded for that work. The first author is shown for quick identification.",
+    ]
+    notes = [
+        "## Data and maintenance",
         "正文的比较表、专题讨论和 Figure 2 提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。",
         "To update the reading lists, edit the two JSON files and run `python tools/build_index.py`.",
     ]
-    write("README.md", intro)
+    write("README.md", intro + taxonomy + applications + notes)
 
 
 if __name__ == "__main__":
