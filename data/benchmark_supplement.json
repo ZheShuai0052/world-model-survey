@@ -19,7 +19,7 @@
       "venue": "ICML 2020",
       "publication_url": "https://proceedings.mlr.press/v119/cobbe20a.html",
       "first_public_month": "2019-12",
-      "first_public_source": "https://arxiv.org/abs/1912.01588v1",
+      "first_public_source": "https://openai.com/index/procgen-benchmark/",
       "task": "Play unseen levels of procedural games",
       "metric": "Mean normalized return on test levels",
       "scope": "Games · generalization from training levels to unseen procedurally generated levels."
@@ -67,7 +67,7 @@
       "venue": "ICML 2021",
       "publication_url": "https://proceedings.mlr.press/v139/leibo21a.html",
       "first_public_month": "2021-07",
-      "first_public_source": "https://arxiv.org/abs/2107.06857v1",
+      "first_public_source": "https://deepmind.google/blog/melting-pot-an-evaluation-suite-for-multi-agent-reinforcement-learning/",
       "task": "Interact with unfamiliar agent populations",
       "metric": "Mean return of the evaluated agents",
       "scope": "Social and multi-agent systems · unfamiliar combinations of partners and opponents."
@@ -163,7 +163,7 @@
       "venue": "ICML 2026",
       "publication_url": "https://proceedings.mlr.press/v306/chen26j.html",
       "first_public_month": "2025-06",
-      "first_public_source": "https://arxiv.org/abs/2506.18088v1",
+      "first_public_source": "https://github.com/RoboTwin-Platform/RoboTwin",
       "task": "Manipulate objects under scene changes",
       "metric": "Success under clean and randomized conditions",
       "scope": "Robotics · report the clean and domain-randomized test conditions separately.",
