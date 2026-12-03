@@ -658,7 +658,10 @@
       "Scientific Discovery and Engineering",
       "Social, Economic, and Multi-Agent Worlds"
     ],
-    "sections": [],
+    "sections": [
+      "8.5",
+      "8.5.1"
+    ],
     "application_topics": [
       "8.5.1",
       "8.7.2"
@@ -709,6 +712,16 @@
         "rationale": "Motion and sports tracking experiments infer who interacts with whom and predict the resulting movements of multiple individuals.",
         "domain": "Social, Economic, and Multi-Agent Worlds",
         "application_topic": "8.7.2"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "§§3–4, Fig. 3; experiments on interacting physical systems.",
+        "function": "Encode",
+        "subcategory": "Token Embedding",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.1",
+        "url": "https://proceedings.mlr.press/v80/kipf18a/kipf18a.pdf",
+        "rationale": "Infers discrete edge types between objects from trajectories and uses the inferred graph to predict coupled physical motion."
       }
     ]
   },
@@ -1681,7 +1694,10 @@
       "Robotics and Embodied AI",
       "Games and Virtual Environments"
     ],
-    "sections": [],
+    "sections": [
+      "8.4",
+      "8.4.1"
+    ],
     "application_topics": [
       "8.1.1",
       "8.4.1"
@@ -1731,6 +1747,16 @@
         "rationale": "EfficientZero combines learned latent dynamics and tree search to learn from a limited number of interactions on Atari 100k.",
         "domain": "Games and Virtual Environments",
         "application_topic": "8.4.1"
+      },
+      {
+        "source": "Primary paper review",
+        "location": "§§3–4, model-based search and evaluation on Atari 100k.",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.1",
+        "url": "https://arxiv.org/pdf/2111.00210v1",
+        "rationale": "Uses a learned dynamics model and value estimates in Monte Carlo tree search to compare Atari actions under a limited interaction budget."
       }
     ]
   },
@@ -16704,5 +16730,780 @@
         "rationale": "Residents use memories and reflections to construct and update plans for their activities."
       }
     ]
+  },
+  "smarra2018dpc": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Digital Twins, Smart Cities, and Built Environments"
+    ],
+    "sections": [
+      "8.6",
+      "8.6.2"
+    ],
+    "application_topics": [
+      "8.6.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Publisher PDF, abstract and three case studies; first page records online publication on 21 April 2018.",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "domain": "Digital Twins, Smart Cities, and Built Environments",
+        "application_topic": "8.6.2",
+        "url": "https://fileserver-az.core.ac.uk/download/pdf/219380331.pdf#page=3",
+        "rationale": "Fits predictive models to building data and uses them to optimize climate controls over a receding horizon. The case studies include a multizone EnergyPlus building and data from an off-grid house."
+      }
+    ]
+  },
+  "koroglu2018qbe": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.2"
+    ],
+    "application_topics": [
+      "8.3.2"
+    ],
+    "context": [
+      "Model-based UI testing precursor"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "IEEE paper, p. 105 title block and Figure 1, §IV Algorithms 1–2 on automata induction, §V-B Algorithm 4 on traversing modeled transitions, and §VI on held-out applications. The institutional record gives the April 9–13 conference and May 25 proceedings publication.",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.2",
+        "url": "https://www.academia.edu/79195097/QBE_QLearning_Based_Exploration_of_Android_Applications",
+        "rationale": "Induces symbolic event-labeled transition systems from interactions with Android apps. Offline Q-learning advances through the induced transition relations to learn action priorities, which then guide exploration of held-out apps. The study evaluates the resulting behavior on 100 held-out F-Droid apps."
+      }
+    ]
+  },
+  "zeng2019neuralmotionplanner": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.3"
+    ],
+    "application_topics": [
+      "8.2.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "CVF proceedings date the publication to June 2019 and the CVPR 3D Scene Understanding workshop lists a June 17 talk (https://scene-understanding.com/2019/program.html); the arXiv deposit followed on 2021-01-17. CVF PDF author block and Fig. 1, §3.1–3.2 and §4.1. Wenyuan Zeng lists Uber ATG before the University of Toronto.",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Zeng_End-To-End_Interpretable_Neural_Motion_Planner_CVPR_2019_paper.pdf#page=2",
+        "rationale": "Jointly predicts surrounding actors' future boxes and learns a time-indexed spatial cost volume from LiDAR and map inputs. Samples physically feasible ego trajectories and chooses the one with minimum cumulative learned cost. The paper evaluates planning on real-world driving logs."
+      }
+    ]
+  },
+  "greydanus2019hnn": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "8.5",
+      "8.5.1"
+    ],
+    "application_topics": [
+      "8.5.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "§§2–4 and Fig. 1; the authors’ project article predates the June arXiv posting.",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "8.5.1",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/26cd8ecadce0d4efd6cc8a8725cbd1f8-Paper.pdf",
+        "rationale": "Learns a scalar Hamiltonian from observations and integrates its derivatives to predict motion in springs, pendulums and a two-body system."
+      }
+    ]
+  },
+  "gu2019ape": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.1"
+    ],
+    "application_topics": [
+      "8.3.1"
+    ],
+    "context": [
+      "Model-based UI testing precursor"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Published-paper title block for authors and affiliation. §§III-A and III-C, Algorithms 1–2, give model construction and refinement. §III-D gives connected-subgraph exploration and the failed-replay rule. §IV evaluates coverage on real apps. The official ICSE program lists the presentation on May 29, 2019.",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.1",
+        "url": "https://cs.uwaterloo.ca/~cnsun/public/publication/icse19/icse19.pdf",
+        "rationale": "Builds an action-labeled finite-state GUI model from device interactions and revises its symbolic abstraction when observed outcomes disagree. The explorer uses connected subgraphs to decide which actions to test and detaches targets when predicted transitions fail on replay. The main controlled comparison covers 15 Google Play apps."
+      }
+    ]
+  },
+  "rhinehart2019precog": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.1"
+    ],
+    "application_topics": [
+      "8.2.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "First public arXiv v1 submitted 2019-05-03 (https://arxiv.org/abs/1905.01296v1); v1 author block, §3 Deep Multi-Agent Forecasting including §3.5 Multi-Agent Planning, and §4.5.2 CARLA and nuScenes PRECOG; official proceedings paper: https://openaccess.thecvf.com/content_ICCV_2019/html/Rhinehart_PRECOG_PREdiction_Conditioned_on_Goals_in_Visual_Multi-Agent_Settings_ICCV_2019_paper.html.",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.1",
+        "url": "https://arxiv.org/html/1905.01296v1#S3.SS5",
+        "rationale": "Fits a joint generative distribution of vehicle futures, then conditions the other vehicles' predicted responses on an ego goal through a planned ego trajectory. It evaluates offline planning and conditional forecasts on held-out CARLA and nuScenes scenes using known ego endpoints."
+      }
+    ]
+  },
+  "rhinehart2020deepimitative": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.3"
+    ],
+    "application_topics": [
+      "8.2.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "First public arXiv v1 submitted 2018-10-15 (https://arxiv.org/abs/1810.06544v1); v1 author block, §2.1 Imitative Planning to Goals and §4 Experiments (CARLA); conference record and camera-ready paper: https://openreview.net/forum?id=Skl4mRNYDr and https://openreview.net/pdf?id=Skl4mRNYDr. DOI is the arXiv DOI.",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3",
+        "url": "https://arxiv.org/html/1810.06544v1#S2.SS1",
+        "rationale": "Learns a conditional distribution of expert ego-vehicle trajectories from demonstrations, then uses it as a prior to optimize a trajectory for a specified navigation goal. The original paper tests the resulting closed-loop driving controller in CARLA. The learned prior models ego behavior, so this is a decision-oriented precursor rather than a full multi-agent dynamics model."
+      }
+    ]
+  },
+  "xie2021latentinteraction": {
+    "functions": [
+      "Encode"
+    ],
+    "subcategories": [
+      "Latent Code"
+    ],
+    "domains": [
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
+    "sections": [
+      "8.7",
+      "8.7.2"
+    ],
+    "application_topics": [
+      "8.7.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "§4, Fig. 2; simulated interactions and an air-hockey experiment. CoRL 2020, PMLR volume published in 2021.",
+        "function": "Encode",
+        "subcategory": "Latent Code",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.2",
+        "url": "https://proceedings.mlr.press/v155/xie21a/xie21a.pdf",
+        "rationale": "Infers a latent strategy from interaction history and models how the other agent's strategy changes across episodes in response to the ego agent."
+      }
+    ]
+  },
+  "song2020pip": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.1"
+    ],
+    "application_topics": [
+      "8.2.1"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "First public arXiv v1 submitted 2020-03-25 (https://arxiv.org/abs/2003.11476v1); official proceedings PDF author block, Fig. 1, §3.1 Problem Formulation and §4 interactive planning examples; DOI confirmed by the HKUST research portal, https://researchportal.hkust.edu.hk/en/publications/pip-planning-informed-trajectory-prediction-for-autonomous-drivin/.",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.1",
+        "url": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123660596.pdf#page=5",
+        "rationale": "Uses the controllable vehicle's planned trajectory as an explicit model input; querying with different candidate ego plans produces different predicted trajectories for nearby vehicles. It tests trajectory forecast accuracy on highway datasets and illustrates interactive plan-dependent forecasts."
+      }
+    ]
+  },
+  "sekar2020plan2explore": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Outer-Loop Self-Improvement"
+    ],
+    "domains": [
+      "Robotics and Embodied AI"
+    ],
+    "sections": [
+      "8.1",
+      "8.1.3"
+    ],
+    "application_topics": [
+      "8.1.3"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "§§3–4, Algorithms 1–2. First authors Sekar and Rybkin contributed equally.",
+        "function": "Evaluate",
+        "subcategory": "Outer-Loop Self-Improvement",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.3",
+        "url": "https://proceedings.mlr.press/v119/sekar20a/sekar20a.pdf",
+        "rationale": "Trains an exploration policy in imagination using expected disagreement among latent predictors, then learns task policies for simulated continuous control."
+      }
+    ]
+  },
+  "yasin2021droidbotx": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.2"
+    ],
+    "application_topics": [
+      "8.3.2"
+    ],
+    "context": [
+      "Model-based UI testing precursor"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "Publisher heading dates the paper Feb. 12, 2021 and gives the byline. §6, Algorithm 2, lines 5–15 separates Q-value action selection from graph-based path recovery and observed transition recording. The results compare 30 apps in Table 4.",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.2",
+        "url": "https://www.mdpi.com/2073-8994/13/2/310",
+        "rationale": "Updates a symbolic UI transition graph with observed state-action-successor triples. When the current screen has no untried actions, it finds a shortest graph path to a known screen with remaining actions and executes the first action on that path. The study compares test coverage across 30 Android apps."
+      }
+    ]
+  },
+  "ngo2022atua": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.2"
+    ],
+    "application_topics": [
+      "8.3.2"
+    ],
+    "context": [
+      "Model-based UI testing precursor"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "arXiv submission history records the Dec. 4, 2020 first preprint. Journal title page gives affiliation and July 2022 publication. Journal §§3.1 and 3.5, Algorithm 1, explain graph construction, target path search and checking each successor during execution. §4 gives the app-version evaluation.",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.2",
+        "url": "https://orbilu.uni.lu/bitstream/10993/48809/1/3502297.pdf#page=15",
+        "rationale": "Combines a static window graph with GUI transition graphs refined from app execution. For a test target tied to modified code, breadth-first traversal proposes a sequence and its expected successor states. Execution checks those states and requests a different path after a mismatch. The published study evaluates 72 versions of nine Android apps."
+      }
+    ]
+  },
+  "liu2022navidroid": {
+    "functions": [
+      "Evoke",
+      "Envision"
+    ],
+    "subcategories": [
+      "Reasoning",
+      "Simulation"
+    ],
+    "domains": [
+      "GUI, Web, and Software Agents"
+    ],
+    "sections": [
+      "8.3",
+      "8.3.2"
+    ],
+    "application_topics": [
+      "8.3.2"
+    ],
+    "context": [
+      "Model-based UI testing precursor"
+    ],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "arXiv submission history dates the first preprint Jan. 28, 2022. CHI title block gives authors and affiliations. §§4.1–4.3 and Algorithm 1 establish static extraction, runtime refinement, path planning, and GUI guidance. §5 reports automated evaluation and the user study.",
+        "function": "Evoke",
+        "subcategory": "Reasoning",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.2",
+        "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/434739307/381855910_oa.pdf",
+        "rationale": "Uses an Android interface transition graph to infer multi-step action sequences toward uncovered states and presents the inferred next actions as hints to human testers. The evaluation includes an automated comparison and a user study."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "arXiv submission history dates the first preprint Jan. 28, 2022. CHI title block gives authors and affiliations. §§4.1–4.3 and Algorithm 1 establish static extraction, runtime refinement, path planning, and GUI guidance. §5 reports automated evaluation and the user study.",
+        "domain": "GUI, Web, and Software Agents",
+        "application_topic": "8.3.2",
+        "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/434739307/381855910_oa.pdf",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "rationale": "Enriches a statically extracted Android state graph with events observed during dynamic interaction. It computes shortest paths through the action-labeled graph, uses dynamic programming to plan a sequence toward uncovered states, and displays the resulting action hints to human testers. Both automated tests and a user study evaluate the approach."
+      }
+    ]
+  },
+  "sun2022intersim": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [
+      "Autonomous Driving and Transportation"
+    ],
+    "sections": [
+      "8.2",
+      "8.2.2"
+    ],
+    "application_topics": [
+      "8.2.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "IROS 2022 proceedings and arXiv v1 of 2022-10-26 (https://arxiv.org/abs/2210.14413v1); proceedings PDF author block, §III including the one-step simulation subsection, and §IV, especially Table II (responsive simulation).",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.2",
+        "url": "https://mers-papers.csail.mit.edu/Conference/2022/IROS_Sun/E18a_IROS_2022_InterSim.pdf#page=4",
+        "rationale": "Rolls out multiple traffic agents in response to a supplied ego plan, predicting influencer–reactor relations and revising affected trajectories when that plan changes. Evaluates realism and reactive behavior in Waymo Open Motion Dataset-based scenarios."
+      }
+    ]
+  },
+  "yu2022mbom": {
+    "functions": [
+      "Evoke"
+    ],
+    "subcategories": [
+      "Reasoning"
+    ],
+    "domains": [
+      "Social, Economic, and Multi-Agent Worlds"
+    ],
+    "sections": [
+      "8.7",
+      "8.7.2"
+    ],
+    "application_topics": [
+      "8.7.2"
+    ],
+    "context": [],
+    "evidence": [
+      {
+        "source": "Primary paper review",
+        "location": "§§4.1–4.2, recursive imagination and Bayesian mixing.",
+        "function": "Evoke",
+        "subcategory": "Reasoning",
+        "domain": "Social, Economic, and Multi-Agent Worlds",
+        "application_topic": "8.7.2",
+        "url": "https://arxiv.org/html/2108.01843#S4",
+        "rationale": "Uses an environment model to reason recursively about possible opponent policies, then weights those hypotheses against the opponent's observed behavior."
+      }
+    ]
+  },
+  "bakhtin2019phyre": {
+    "functions": [
+      "Evaluate"
+    ],
+    "subcategories": [
+      "Inner-Loop Assessment and Optimization"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering",
+      "Games and Virtual Environments"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "science.physical-reasoning",
+      "8.4.1"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Survey section",
+        "location": "9.3",
+        "context": [
+          "Diagnostic study"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Evaluate",
+        "subcategory": "Inner-Loop Assessment and Optimization",
+        "url": "https://proceedings.neurips.cc/paper/2019/hash/4191ef5f6c1576762869ac49281130c9-Abstract.html",
+        "rationale": "The benchmark measures how efficiently an agent selects and tests actions for the current puzzle."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "science.physical-reasoning",
+        "url": "https://github.com/facebookresearch/phyre",
+        "rationale": "Object placements must exploit the physical interactions in a simulated puzzle."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.1",
+        "url": "https://github.com/facebookresearch/phyre",
+        "rationale": "Agents rank candidate actions and solve held-out tasks in a 2D puzzle environment."
+      }
+    ]
+  },
+  "yi2020clevrer": {
+    "functions": [
+      "Envision",
+      "Evoke"
+    ],
+    "subcategories": [
+      "Counterfactual",
+      "Reasoning"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "science.physical-reasoning"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Survey section",
+        "location": "9.3",
+        "context": [
+          "Diagnostic study"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Envision",
+        "subcategory": "Counterfactual",
+        "url": "https://openreview.net/forum?id=HkxYzANYDB",
+        "rationale": "Questions ask how collisions would change if an object were removed from the observed scene."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Evoke",
+        "subcategory": "Reasoning",
+        "url": "https://openreview.net/forum?id=HkxYzANYDB",
+        "rationale": "Explanatory questions ask which earlier events caused an observed collision."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "science.physical-reasoning",
+        "url": "https://clevrer.csail.mit.edu/",
+        "rationale": "Collision video questions probe temporal and causal physical reasoning."
+      }
+    ]
+  },
+  "bear2021physion": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Scientific Discovery and Engineering"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "science.physical-reasoning"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Survey section",
+        "location": "9.3",
+        "context": [
+          "Diagnostic study"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/d09bf41544a3365a46c9077ebb5e35c3-Abstract-round1.html",
+        "rationale": "Models infer a future object-contact event from the observed beginning of a scene."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Scientific Discovery and Engineering",
+        "application_topic": "science.physical-reasoning",
+        "url": "https://physion-benchmark.github.io/",
+        "rationale": "Simulated rigid and deformable objects support event-level tests of intuitive physics."
+      }
+    ]
+  },
+  "huang2024vbench": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Simulation"
+    ],
+    "domains": [],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Survey section",
+        "location": "9.3",
+        "context": [
+          "Diagnostic study"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Envision",
+        "subcategory": "Simulation",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Huang_VBench_Comprehensive_Benchmark_Suite_for_Video_Generative_Models_CVPR_2024_paper.pdf",
+        "rationale": "Companion diagnostic for the visible output of video simulators. The original prompts score generated video, without testing action-conditioned transitions."
+      }
+    ],
+    "cross_domain_topic": "Visual dynamics and video prediction"
+  },
+  "qin2025worldsimbench": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [
+      "Robotics and Embodied AI",
+      "Autonomous Driving and Transportation",
+      "Games and Virtual Environments"
+    ],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [
+      "8.1.2",
+      "8.2.3",
+      "8.4.2"
+    ],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Survey section",
+        "location": "9.3",
+        "context": [
+          "Diagnostic study"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://proceedings.mlr.press/v267/qin25f.html",
+        "rationale": "Given an instruction and a current observation, models generate future frames; the benchmark measures the fidelity and downstream use of those predictions."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Robotics and Embodied AI",
+        "application_topic": "8.1.2",
+        "url": "https://iranqin.github.io/WorldSimBench.github.io/",
+        "rationale": "The manipulation track converts generated frames into robot actions and measures task success."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Autonomous Driving and Transportation",
+        "application_topic": "8.2.3",
+        "url": "https://iranqin.github.io/WorldSimBench.github.io/",
+        "rationale": "The driving track decodes video into controls and evaluates completed routes and infractions in CARLA."
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Application task",
+        "domain": "Games and Virtual Environments",
+        "application_topic": "8.4.2",
+        "url": "https://iranqin.github.io/WorldSimBench.github.io/",
+        "rationale": "In the open-ended game track, actions inferred from video plans are executed in a virtual environment."
+      }
+    ]
+  },
+  "worldmodelbench2025": {
+    "functions": [
+      "Envision"
+    ],
+    "subcategories": [
+      "Forecasting"
+    ],
+    "domains": [],
+    "sections": [
+      "9.3"
+    ],
+    "application_topics": [],
+    "context": [
+      "Diagnostic study"
+    ],
+    "evidence": [
+      {
+        "source": "Survey section",
+        "location": "9.3",
+        "context": [
+          "Diagnostic study"
+        ]
+      },
+      {
+        "source": "Primary paper review",
+        "location": "Benchmark protocol",
+        "function": "Envision",
+        "subcategory": "Forecasting",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4ec03ed08a3fcb59e1c815b5598beff1-Abstract-Datasets_and_Benchmarks_Track.html",
+        "rationale": "Given a text prompt and optionally an initial image, the benchmark checks whether the depicted events follow the requested behavior and basic physical constraints."
+      }
+    ],
+    "cross_domain_topic": "Visual dynamics and video prediction"
   }
 }

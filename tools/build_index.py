@@ -99,7 +99,25 @@ def source_group(paper):
 
 
 def sorted_papers(papers):
-    return sorted(papers, key=lambda p: (p["year"] is None, p["year"] or 0, p["title"].casefold()))
+    return sorted(papers, key=lambda p: (p["first_public_date"][:7], p["title"].casefold()))
+
+
+def public_month(paper):
+    return paper["first_public_date"][:7]
+
+
+def monthly_counts(papers):
+    counts = Counter(public_month(p) for p in papers)
+    months = [f"{month:02d}" for month in range(1, 13)]
+    years = sorted({date[:4] for date in counts})
+    labels = months + (["Unknown month"] if any(len(date) == 4 for date in counts) else [])
+    lines = ["| Year | " + " | ".join(labels) + " | Total |", "|---|" + "---:|" * (len(labels) + 1)]
+    for year in years:
+        values = [counts[f"{year}-{month}"] for month in months]
+        if len(labels) > 12:
+            values.append(counts[year])
+        lines.append(f"| {year} | " + " | ".join(str(n) for n in [*values, sum(values)]) + " |")
+    return "<details>\n<summary>按首次公开年月统计 · Monthly counts (one entry per paper)</summary>\n\n" + "\n".join(lines) + "\n\n</details>"
 
 
 def domain_tasks(section, domain):
@@ -124,10 +142,8 @@ def venue_link(paper):
     status = paper.get("venue_status")
     if status == "preprint_record":
         return f"{cell(venue)} preprint"
+    venue += f" {paper.get('venue_year') or paper['year']}"
     if status == "author_reported":
-        edition = paper.get("venue_year")
-        if edition and edition != paper["year"]:
-            venue += f" {edition}"
         venue += " (author-reported)"
     source = paper.get("publication_url") or paper.get("venue_evidence_url")
     return f"[{cell(venue)}]({source})" if source else cell(venue)
@@ -153,7 +169,7 @@ def application_links(c, prefix=""):
 
 def rows(papers, classes, view, function=None):
     column = {"function": "Application task / cross-domain topic", "domain": "4E subcategory", "task": "4E subcategory", "all": "4E subcategory / application task"}[view]
-    lines = [f"| Year | Paper | {column} |", "|---|---|---|"]
+    lines = [f"| First public | Paper | {column} |", "|---|---|---|"]
     for p in sorted_papers(papers):
         c = classes[p["id"]]
         if view == "function":
@@ -170,12 +186,12 @@ def rows(papers, classes, view, function=None):
             link += "<br>Earlier title: " + join_labels(p["alternate_titles"])
         if view == "all" and p.get("publication_title"):
             link += "<br>Venue lists “" + cell(p["publication_title"]) + "”"
-        lines.append(f"| {p['year'] or '—'} | {link} | {' · '.join(tags) or '—'} |")
+        lines.append(f"| {public_month(p)} | {link} | {' · '.join(tags) or '—'} |")
     return "\n".join(lines)
 
 
 def homepage_table(papers, classes):
-    lines = ["| Year | Paper | First author | Venue / source |", "|---|---|---|---|"]
+    lines = ["| First public | Paper | First author | Venue / source |", "|---|---|---|---|"]
     for paper in sorted_papers(papers):
         author = next(iter(paper["authors"]), "—")
         if author.count(", ") == 1:
@@ -185,7 +201,8 @@ def homepage_table(papers, classes):
         roles = classes[paper["id"]]["context"]
         if roles:
             title += " · " + join_labels(roles)
-        lines.append(f"| {paper['year'] or '—'} | {title} | {cell(author)} | {venue_link(paper)} |")
+        date = f"[{public_month(paper)}]({paper['first_public_source']})"
+        lines.append(f"| {date} | {title} | {cell(author)} | {venue_link(paper)} |")
     return "\n".join(lines)
 
 
@@ -279,10 +296,10 @@ def build():
 
     coverage = Counter(source_group(p) for p in papers)
     venue_counts = Counter(p.get("venue_status") for p in papers)
-    latest_year = max(p["year"] for p in papers if p["year"])
-    latest_counts = Counter(p["venue_status"] for p in papers if p["year"] == latest_year)
+    latest_year = max(public_month(p)[:4] for p in papers)
+    latest_counts = Counter(p["venue_status"] for p in papers if public_month(p)[:4] == latest_year)
     catalog = ["# 全部文献 · Complete catalog", "[首页 · Home](README.md) · [入门导读 · Reading guide](START-HERE.md)",
-               f"{len(papers)} unique records. Use your browser’s Find command for a title or acronym. Years follow the conference edition or journal record when known, otherwise the first public posting. Forthcoming editions are identified separately. The survey roadmap follows first-public or release dates."]
+               f"{len(papers)} unique records. Each group is ordered by the earliest documented public version of the work (YYYY-MM), then by title. The README links each date to its source and gives the venue year separately."]
     for group, label in SOURCE_GROUPS.items():
         catalog += [f"## {label}", rows([p for p in papers if source_group(p) == group], classes, "all")]
     write("CATALOG.md", catalog)
@@ -300,12 +317,12 @@ def build():
             role = item["role"] if item["role"] in FUNCTIONS else "Diagnostics"
             tracks[role].append((item, p))
     roadmap = ["# 研究路线图 · Survey roadmap", "[首页 · Home](README.md) · [全部文献 · Complete catalog](CATALOG.md)",
-               "The roadmap groups methods by their principal role and first-public date. The six companion diagnostic studies examine where the evidence for a model’s decision value holds. I-JEPA and V-JEPA are representation-learning precursors."]
+               "The roadmap groups studies by role and orders each group by the first public month of the paper. The figure index records the dates used in the original roadmap. I-JEPA and V-JEPA are representation-learning precursors."]
     for track, group in tracks.items():
-        lines = ["| First public / release | Figure label | Paper | 4E subcategory |", "|---|---|---|---|"]
-        for item, p in sorted(group, key=lambda pair: pair[0]["date"]):
+        lines = ["| First public | Figure label | Paper | 4E subcategory |", "|---|---|---|---|"]
+        for item, p in sorted(group, key=lambda pair: (public_month(pair[1]), pair[1]["title"].casefold())):
             tags = function_links(classes[p["id"]], function=track if track in FUNCTIONS else None)
-            lines.append(f"| {cell(item['date'])} | {cell(item['label'])} | [{cell(p['title'])}]({item['url']}) | {' · '.join(tags)} |")
+            lines.append(f"| {public_month(p)} | {cell(item['label'])} | [{cell(p['title'])}]({item['url']}) | {' · '.join(tags)} |")
         roadmap += [f"## {track}", "\n".join(lines)]
     write("ROADMAP.md", roadmap)
 
@@ -315,16 +332,17 @@ def build():
         "一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。",
         "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [研究路线图](ROADMAP.md) · [去重总目录](CATALOG.md)",
         "## Contents",
-        "点击功能、子类或领域名称可跳到本页对应的论文列表。每组按年份从早到晚排列，同年按题名字母顺序排列。Follow a function or application to browse papers from earliest to latest. Select a title to read the paper.",
+        "点击功能、子类或领域名称可跳到对应清单。各组按论文首次公开年月从早到晚排列，同月按题名字母顺序排列。点击日期可核对来源，点击题名可阅读原文。",
         "\n".join(navigation),
         "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
-        "[背景与评测论文](CONTEXT.md) · [跨领域阅读](#cross-domain-reading)",
+        "[背景与评测论文](CONTEXT.md) · [跨领域阅读](#cross-domain-reading) · [通用评测基准](#general-benchmarks)",
         "方法论文按采用的机制归类，综述和诊断研究按其讨论或检验的机制归类，题名后标明阅读角色。应用任务沿用第 8 章的小节；补充主题单独注明。各组也收录来自调研底稿的相关论文。",
         f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，综述路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
         f"**发表记录（2026-12-03）**　{venue_counts['documented']} 篇有可追溯的会刊、会议日程或书目记录，{venue_counts['author_reported']} 篇采用作者披露的会场信息，{venue_counts['preprint_record']} 篇目前仅核实到预印本。点击会刊名可查看依据。",
-        "**年份**　会议采用举办年份，期刊采用所引正式版本的年份。只有作者接收公告时采用已知的会议或接收年份。只有预印本记录时采用首次公开年份。已接收但会议尚在未来年份的条目采用首次公开年份，并在会名旁注明届次。Workshop 和 Findings 单独标明。",
-        f"{latest_year} 年的 {sum(latest_counts.values())} 篇中，{latest_counts['documented']} 篇有会刊、会议日程或书目记录，{latest_counts['author_reported']} 篇有作者披露的会场信息，{latest_counts['preprint_record']} 篇目前仅核实到预印本。",
+        "**首次公开年月**　同一工作的预印本、公开审稿稿件、作者公开的技术报告和正式论文合并计数，取可核实的最早公开时间。arXiv 采用 v1 提交年月。会刊栏单列正式发表或接收年份。Workshop 和 Findings 单独标明。",
+        f"{latest_year} 年首次公开的论文有 {sum(latest_counts.values())} 篇。其中 {latest_counts['documented']} 篇有会刊、会议日程或书目记录，{latest_counts['author_reported']} 篇有作者披露的会场信息，{latest_counts['preprint_record']} 篇目前仅核实到预印本。",
+        monthly_counts(papers),
         "Select a paper title for the version used in the survey, or a venue name for the publication record, conference program or acceptance evidence. *Author-reported* marks a venue documented by the authors. A preprint label means this index has yet to verify a formal venue. The first author corresponds to the linked manuscript.",
     ]
     notes = [
@@ -332,7 +350,15 @@ def build():
         "正文的比较表、专题讨论和研究路线图提供分类依据，调研底稿补充扩展阅读的标签。诊断研究和相关背景资料保留各自的阅读角色。逐条分类依据及章节号见 [分类数据](data/classifications.json)，题名、年份、来源及原文入口见 [论文数据](data/papers.json)。",
         "To update the reading lists, edit the two JSON files and run `python tools/build_index.py`.",
     ]
-    write("README.md", intro + taxonomy + applications + notes)
+    benchmarks = ["## General benchmarks",
+                  "第 9.3 节的通用评测基准按论文首次公开年月排列。各行给出基准的测试任务、评分方式及结果的适用范围。",
+                  "| First public | Benchmark / paper | Task | Metric | Scope |\n|---|---|---|---|---|"]
+    for p in sorted_papers(p for p in papers if p.get("benchmark")):
+        b = p["benchmark"]
+        date = f"[{public_month(p)}]({p['first_public_source']})"
+        name = f"[{cell(b['label'])}]({b['project_url']}) · {paper_link(p)}"
+        benchmarks[-1] += f"\n| {date} | {name} | {cell(b['task'])} | {cell(b['metric'])} | {cell(b['caveat'])} |"
+    write("README.md", intro + taxonomy + applications + notes + benchmarks)
 
 
 if __name__ == "__main__":
