@@ -79,12 +79,19 @@ def cell(text):
     return str(text).replace("|", r"\|").replace("[", r"\[").replace("]", r"\]").replace("\n", " ")
 
 
-def region(paper):
+SOURCE_GROUPS = {
+    "manuscript": "正文引用 · Cited in the survey text",
+    "roadmap": "路线图补充 · Additional works in the Figure 2 index",
+    "supplement": "调研补充 · Additional works from the bibliography and research notes",
+}
+
+
+def source_group(paper):
     if "manuscript" in paper["sources"]:
-        return "正文 · Text"
+        return "manuscript"
     if "roadmap" in paper["sources"]:
-        return "路线图 · Roadmap"
-    return "延伸 · Further reading"
+        return "roadmap"
+    return "supplement"
 
 
 def sorted_papers(papers):
@@ -105,7 +112,7 @@ def paper_link(paper):
 
 def rows(papers, classes, view, function=None):
     column = {"function": "Application domain", "domain": "Subcategory", "all": "4E function / domain"}[view]
-    lines = [f"| Year | Paper | {column} | In the survey collection |", "|---|---|---|---|"]
+    lines = [f"| Year | Paper | {column} |", "|---|---|---|"]
     for p in sorted_papers(papers):
         c = classes[p["id"]]
         if view == "function":
@@ -116,27 +123,24 @@ def rows(papers, classes, view, function=None):
         else:
             tags = [f"[{f}](taxonomy/{slug(f)}.md)" for f in c["functions"]]
             tags += [f"[{name}](domains/{DOMAINS[name][0]}.md)" for name in c["domains"]]
-        details = list(c["context"])
-        coverage = region(p)
-        if details:
-            coverage += " · " + join_labels(details)
         link = paper_link(p)
+        if c["context"]:
+            link += " · " + join_labels(c["context"])
         if view == "all" and p.get("alternate_titles"):
             link += "<br>Earlier title: " + join_labels(p["alternate_titles"])
-        lines.append(f"| {p['year'] or '—'} | {link} | {' · '.join(tags) or '—'} | {coverage} |")
+        lines.append(f"| {p['year'] or '—'} | {link} | {' · '.join(tags) or '—'} |")
     return "\n".join(lines)
 
 
 def homepage_table(papers):
-    lines = ["| Year | Paper | First author | Venue / source | Collection |", "|---|---|---|---|---|"]
-    for paper in sorted(papers, key=lambda p: (-(p["year"] or 0), p["title"].casefold())):
+    lines = ["| Year | Paper | First author | Venue / source |", "|---|---|---|---|"]
+    for paper in sorted_papers(papers):
         author = next(iter(paper["authors"]), "—")
         if author.count(", ") == 1:
             family, given = author.split(", ")
             author = f"{given} {family}"
         venue = paper.get("venue") or urlsplit(paper["url"]).hostname or "—"
-        source = region(paper).split(" · ")[-1]
-        lines.append(f"| {paper['year'] or '—'} | {paper_link(paper)} | {cell(author)} | {cell(venue)} | {source} |")
+        lines.append(f"| {paper['year'] or '—'} | {paper_link(paper)} | {cell(author)} | {cell(venue)} |")
     return "\n".join(lines)
 
 
@@ -221,12 +225,11 @@ def build():
     if contextual:
         taxonomy += ["### Background and evaluation", "这里收录提供理论基础、领域综述或诊断评测的工作。", homepage_table(contextual)]
 
-    coverage = Counter(region(p) for p in papers)
-    source_labels = ["正文 · Text", "路线图 · Roadmap", "延伸 · Further reading"]
+    coverage = Counter(source_group(p) for p in papers)
     catalog = ["# 全部文献 · Complete catalog", "[首页 · Home](README.md) · [入门导读 · Reading guide](START-HERE.md)",
                f"{len(papers)} unique records. Use your browser’s Find command for a title or acronym. Each work appears once in this list. The year is the recorded publication year where available, the first posting for arXiv-only records, or the year in the survey collection. Figure 2 uses its own first-public or release dates."]
-    for label in source_labels:
-        catalog += [f"## {label}", rows([p for p in papers if region(p) == label], classes, "all")]
+    for group, label in SOURCE_GROUPS.items():
+        catalog += [f"## {label}", rows([p for p in papers if source_group(p) == group], classes, "all")]
     write("CATALOG.md", catalog)
 
     topics = sorted({topic for c in classes.values() for topic in c["context"]})
@@ -256,12 +259,12 @@ def build():
         "一个机器人如何从图像判断当前状态，推演不同动作的后果，再决定下一步？用 **4E** 追踪世界模型在决策中承担的功能，或选择一个应用领域，直接比较解决相似问题的论文。",
         "[双语入门导读 · Start here](START-HERE.md) · [4E 论文清单](#4e-taxonomy) · [应用领域论文清单](#applications) · [Figure 2 路线图](ROADMAP.md) · [去重总目录](CATALOG.md)",
         "## Contents",
-        "选择功能、子类或领域名称，可跳到本页的论文列表。Follow a function to compare mechanisms, or choose an application to compare tasks. Each list starts with the newest papers. Select a title to read the paper.",
+        "点击功能、子类或领域名称可跳到本页对应的论文列表。每组按年份从早到晚排列，同年按题名字母顺序排列。Follow a function or application to browse papers from earliest to latest. Select a title to read the paper.",
         "\n".join(navigation),
         "按领域阅读时，点击左列可查看该领域的研究任务和论文；点击数字可打开该领域与对应 4E 功能的交叉清单。",
         "\n".join(matrix),
         "[背景与评测论文](#background-and-evaluation) · [跨领域阅读](#cross-domain-reading)",
-        f"**收录口径（2026-12-03）**　Text 为正文引用的 {coverage[source_labels[0]]} 篇，Roadmap 为 Figure 2 另收的 {coverage[source_labels[1]]} 篇，Further reading 为参考文献库和调研底稿补充的 {coverage[source_labels[2]]} 篇。跨类论文在各相关位置展示，总数按论文去重。",
+        f"**文献来源（2026-12-03）**　正文引用 {coverage['manuscript']} 篇，Figure 2 路线图另收 {coverage['roadmap']} 篇，参考文献库和调研底稿补充 {coverage['supplement']} 篇。跨类论文在各相关位置展示，总数按论文去重。",
         "Years follow the recorded publication or preprint year. Venue / source identifies the outlet or source recorded for that work. The first author is shown for quick identification.",
     ]
     notes = [
